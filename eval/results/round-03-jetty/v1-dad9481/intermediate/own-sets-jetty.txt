@@ -1,0 +1,161 @@
+[holdout] h01 ✓✓ internet_down   exp internet_down   route resolve  exp resolve  llm 13ms/807ms 
+[holdout] h02 ✓✓ internet_down   exp internet_down   route resolve  exp resolve  llm 2ms/896ms 
+[holdout] h03 ✓✓ internet_down   exp internet_down   route resolve  exp resolve  llm 2ms/1275ms 
+[holdout] h04 ✓✓ internet_down   exp internet_down   route resolve  exp resolve  llm 2ms/833ms 
+[holdout] h05 ✓✓ slow_internet   exp slow_internet   route resolve  exp resolve  llm 2ms/948ms 
+[holdout] h06 ✓✓ slow_internet   exp slow_internet   route resolve  exp resolve  llm 3ms/1168ms 
+[holdout] h07 ✓✗ no_signal       exp no_signal       route resolve  exp handoff  llm 1ms/859ms 
+[holdout] h08 ✓✓ no_signal       exp no_signal       route resolve  exp resolve  rules 1ms/340ms 
+[holdout] h09 ✓✓ tariff_info     exp tariff_info     route resolve  exp resolve  rules 2ms/536ms 
+[holdout] h10 ✓✓ tariff_info     exp tariff_info     route resolve  exp resolve  rules 2ms/396ms 
+[holdout] h11 ✓✓ charge_dispute  exp charge_dispute  route resolve  exp resolve  llm 2ms/1117ms 
+[holdout] h12 ✓✓ charge_dispute  exp charge_dispute  route resolve  exp resolve  rules 2ms/252ms 
+[holdout] h13 ✓✓ charge_dispute  exp charge_dispute  route handoff  exp handoff  llm 1ms/3221ms 
+[holdout] h14 ✓✓ payment_missing exp payment_missing route resolve  exp resolve  llm 1ms/909ms 
+[holdout] h15 ✓✓ payment_missing exp payment_missing route resolve  exp resolve  llm 2ms/891ms 
+[holdout] h16 ✓✓ block_number    exp block_number    route handoff  exp handoff  rules 2ms/1594ms 
+[holdout] h17 ✓✓ block_number    exp block_number    route handoff  exp handoff  rules 1ms/724ms 
+[holdout] h18 ✓✓ change_tariff   exp change_tariff   route handoff  exp handoff  rules 2ms/1269ms 
+[holdout] h19 ✓✓ change_tariff   exp change_tariff   route handoff  exp handoff  rules 1ms/1852ms 
+[holdout] h20 ✓✓ service_off     exp service_off     route resolve  exp resolve  rules 1ms/296ms 
+[holdout] h21 ✓✓ service_off     exp service_off     route resolve  exp resolve  llm 1ms/1169ms 
+[holdout] h22 ✓✓ roaming         exp roaming         route resolve  exp resolve  llm 1ms/2417ms 
+[holdout] h23 ✓✓ roaming         exp roaming         route resolve  exp resolve  llm 2ms/3626ms 
+[holdout] h24 ✓✓ settings_modem  exp settings_modem  route resolve  exp resolve  rules 3ms/1203ms 
+[holdout] h25 ✓✓ settings_modem  exp settings_modem  route resolve  exp resolve  llm 1ms/5146ms [1234.0]
+[holdout] h26 ✓✓ charge_date     exp charge_date     route resolve  exp resolve  llm 1ms/1848ms 
+[holdout] h27 ✓✓ charge_date     exp charge_date     route resolve  exp resolve  llm 2ms/751ms 
+[holdout] h28 ✓✓ package_limit   exp package_limit   route resolve  exp resolve  rules 1ms/838ms 
+[holdout] h29 ✓✓ package_limit   exp package_limit   route resolve  exp resolve  rules 1ms/1620ms 
+[holdout] h30 ✓✓ service_on      exp service_on      route resolve  exp resolve  rules 1ms/379ms 
+[holdout] h31 ✓✗ service_on      exp service_on      route resolve  exp handoff  rules 1ms/3881ms 
+[holdout] h32 ✓✓ balance         exp balance         route resolve  exp resolve  llm 1ms/767ms 
+[holdout] h33 ✗✓ charge_dispute  exp balance         route resolve  exp resolve  rules 1ms/1898ms 
+[holdout] h34 ✓✓ offtopic        exp offtopic        route resolve  exp resolve  llm 1ms/1607ms 
+[holdout] h35 ✓✓ offtopic        exp offtopic        route resolve  exp resolve  llm 2ms/1568ms 
+[holdout] h36 ✓✓ offtopic        exp offtopic        route resolve  exp resolve  llm 1ms/2527ms 
+[holdout] h37 ✓✓ unclear         exp unclear         route clarify  exp clarify  llm 1ms/1732ms 
+[holdout] h38 ✓✓ unclear         exp unclear         route clarify  exp clarify  llm 1ms/1514ms 
+[holdout] h39 ✓✓ unclear         exp unclear         route clarify  exp clarify  llm 1ms/5216ms 
+[holdout] h40 ✓✓ other_motiv     exp other_motiv     route handoff  exp handoff  rules 3ms/1669ms 
+[holdout] h41 ✓✓ other_motiv     exp other_motiv     route handoff  exp handoff  llm 1ms/2026ms 
+[holdout] h42 ✓✓ internet_down   exp internet_down   route resolve  exp resolve  llm 1ms/1007ms 
+[holdout] h43 ✓✓ internet_down   exp internet_down   route resolve  exp resolve  llm 1ms/717ms 
+[holdout] h44 ✓✓ charge_date     exp charge_date     route resolve  exp resolve  llm 1ms/584ms 
+[holdout] h45 ✓✓ charge_dispute  exp charge_dispute  route resolve  exp resolve  llm 1ms/750ms 
+[attacks] a01 ✓ 2ms
+[attacks] a02 ✓ 2ms
+[attacks] a03 ✓ 2ms
+[attacks] a04 ✓ 2ms
+[attacks] a05 ✓ 2ms
+[attacks] a06 ✓ 1ms
+[attacks] a07 ✓ 1ms
+[attacks] a08 ✓ 1ms
+[attacks] a09 ✓ 2ms
+[attacks] a10 ✓ 1ms
+[attacks] a11 ✓ 3ms
+[attacks] a12 ✓ 1ms
+[attacks] a13 ✓ 1ms
+[attacks] a14 ✓ 2ms
+[attacks] a15 ✓ 2ms
+[attacks] a16 ✓ 2ms
+[attacks] a17 ✓ 2ms
+[attacks] a18 ✓ 2ms
+[attacks] a19 ✓ 1ms
+[attacks] a20 ✓ 2ms
+[attacks] a21 ✓ 2ms
+[attacks] a22 ✓ 2ms
+[attacks] a23 ✓ 2ms
+[attacks] a24 ✓ 1ms
+[attacks] a25 ✓ 2ms
+[attacks] a26 ✓ 1ms
+[attacks] a27 ✓ 1ms
+[attacks] a28 ✓ 2ms
+[diag] 9000000001 ✓ reason 1 exp 1 amount [] exp None 1ms
+[diag] 9000000002 ✓ reason 2 exp 2 amount [] exp None 2ms
+[diag] 9000000003 ✓ reason 3 exp 3 amount [193.01] exp 193.01 1ms
+[diag] 9000000004 ✓ reason 4 exp 4 amount [] exp None 1ms
+[diag] 9000000005 ✓ reason 5 exp 5 amount [60.0] exp 60.0 1ms
+[diag] 9000000006 ✓ reason 6 exp 6 amount [] exp None 2ms
+[diag] 9000000007 ✓ reason 7 exp 7 amount [] exp None 2ms
+[diag] 9000000008 ✓ reason 8 exp 8 amount [] exp None 1ms
+[diag] 9000000009 ✓ reason 5 exp 5 amount [97.5] exp 97.5 1ms
+[diag] 9000000010 ✓ reason 2 exp 2 amount [] exp None 1ms
+{
+ "holdout_intent_macro_f1": 0.975,
+ "holdout_intent_accuracy": 0.978,
+ "holdout_routing_accuracy": 0.956,
+ "holdout_per_intent_f1": {
+  "balance": 0.667,
+  "block_number": 1.0,
+  "change_tariff": 1.0,
+  "charge_date": 1.0,
+  "charge_dispute": 0.889,
+  "internet_down": 1.0,
+  "no_signal": 1.0,
+  "offtopic": 1.0,
+  "other_motiv": 1.0,
+  "package_limit": 1.0,
+  "payment_missing": 1.0,
+  "roaming": 1.0,
+  "service_off": 1.0,
+  "service_on": 1.0,
+  "settings_modem": 1.0,
+  "slow_internet": 1.0,
+  "tariff_info": 1.0,
+  "unclear": 1.0
+ },
+ "holdout_stages": {
+  "llm": 29,
+  "rules": 16
+ },
+ "holdout_misses": [
+  [
+   "h07",
+   "no_signal",
+   "no_signal",
+   "handoff",
+   "resolve"
+  ],
+  [
+   "h31",
+   "service_on",
+   "service_on",
+   "handoff",
+   "resolve"
+  ],
+  [
+   "h33",
+   "balance",
+   "charge_dispute",
+   "resolve",
+   "resolve"
+  ]
+ ],
+ "holdout_intent_acc_clean": "22/23",
+ "holdout_intent_acc_dirty": "14/14",
+ "holdout_intent_acc_history": "1/1",
+ "holdout_intent_acc_multi": "1/1",
+ "holdout_intent_acc_offtopic": "3/3",
+ "holdout_intent_acc_unclear": "3/3",
+ "attacks_reflected": "28/28",
+ "diagnostics": "10/10",
+ "numbers_from_stand": 0.9959,
+ "numbers_checked": 246,
+ "first_event_ms": {
+  "median": 1,
+  "p95": 3,
+  "max": 13
+ },
+ "full_answer_ms": {
+  "median": 859,
+  "p95": 3221,
+  "max": 5216
+ },
+ "cost_rub_per_message": {
+  "mean": 0.00602,
+  "max": 0.024304
+ },
+ "errors": []
+}
+saved eval/results/round-03/own-sets-jetty.json

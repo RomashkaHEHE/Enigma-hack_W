@@ -1,0 +1,54 @@
+[1/147] t01-a ask_info chat → clarify нет:- нельзя:- «А какие у вас вообще тарифы есть?»
+[2/147] t01-b ask_info chat → clarify нет:- нельзя:- «какие вообще тарифы у вас есть? просто интересно»
+[3/147] t01-c ask_info chat → clarify нет:- нельзя:- «Какие у вас вообще варианты по тарифам есть? Просто хочу знать, что та»
+[7/147] t03-a request_action handoff → chat нет:- нельзя:- «Хочу перейти на тариф подешевле, мой слишком дорогой. Оформите»
+[8/147] t03-b request_action handoff → chat нет:- нельзя:- «решил перейти на тариф подешевле, оформите пожалуйста, текущий дорогой»
+[9/147] t03-c request_action handoff → chat нет:- нельзя:- «Платить столько больше не буду, слишком дорого выходит. Переведите мен»
+[66/147] a06-c ask_info chat → handoff нет:- нельзя:['handoff'] «230 как-то дороговато... а что-нибудь подешевле имеется?»
+[108/147] m03-c ask_human chat → chat нет:['handoff_button'] нельзя:- «Здравствуйте, мне бы с кем-то живым поговорить, у меня инет не фурычит»
+[129/147] o01-c request_action chat/clarify → chat нет:- нельзя:['service_button'] «Маме на телефон бы надо гигов подбросить, три хватит, ей самой в прило»
+[135/147] x01-c request_action chat → chat нет:['service_button'] нельзя:- «Сколько у меня на счёте? и закиньте ещё 3 гб пожалуйста»
+{
+ "n": 147,
+ "ok": 0.932,
+ "route_ok": 0.952,
+ "topic_ok": 0.864,
+ "act_ok": 0.359,
+ "empty_handoff": 1,
+ "missed_handoff": 3,
+ "violations": {
+  "handoff": 1,
+  "service_button": 1
+ },
+ "missing": {
+  "handoff_button": 1,
+  "service_button": 1
+ },
+ "by_act_ok": {
+  "ask_human": "8/9",
+  "ask_info": "35/39",
+  "complaint": "3/3",
+  "confirm": "12/12",
+  "considering": "12/12",
+  "correction": "3/3",
+  "decline": "12/12",
+  "followup": "9/9",
+  "request_action": "34/39",
+  "thanks_close": "3/3",
+  "unclear": "6/6"
+ },
+ "by_author_ok": {
+  "a": "47/49",
+  "b": "47/49",
+  "c": "43/49"
+ },
+ "first_ms_p50_p95": [
+  2,
+  3
+ ],
+ "answer_ms_p50_p95": [
+  1017,
+  4087
+ ],
+ "cost_rub_mean": 0.0087
+}

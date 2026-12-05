@@ -1,0 +1,7407 @@
+{
+ "summary": {
+  "n": 147,
+  "ok": 0.905,
+  "route_ok": 0.925,
+  "topic_ok": 0.857,
+  "act_ok": 0.376,
+  "empty_handoff": 0,
+  "missed_handoff": 8,
+  "violations": {
+   "service_button": 1
+  },
+  "missing": {
+   "handoff_button": 1,
+   "service_button": 1
+  },
+  "by_act_ok": {
+   "ask_human": "6/9",
+   "ask_info": "36/39",
+   "complaint": "3/3",
+   "confirm": "10/12",
+   "considering": "12/12",
+   "correction": "3/3",
+   "decline": "12/12",
+   "followup": "9/9",
+   "request_action": "33/39",
+   "thanks_close": "3/3",
+   "unclear": "6/6"
+  },
+  "by_author_ok": {
+   "a": "46/49",
+   "b": "45/49",
+   "c": "42/49"
+  },
+  "first_ms_p50_p95": [
+   2,
+   3
+  ],
+  "answer_ms_p50_p95": [
+   819,
+   2761
+  ],
+  "cost_rub_mean": 0.0079
+ },
+ "rows": [
+  {
+   "id": "t01-a",
+   "sid": "t01",
+   "group": "tariff",
+   "author": "a",
+   "act": "ask_info",
+   "target": "self",
+   "message": "А какие у вас вообще тарифы есть?",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "clarify",
+   "route_ok": false,
+   "missing": [],
+   "violations": [],
+   "ok": false,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "change_tariff",
+    "tariff_info"
+   ],
+   "pred_topic": "unclear",
+   "topic_ok": false,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "clarify:topic",
+   "first_ms": 24.69059999930323,
+   "answer_ms": 689.174399998592,
+   "total_ms": 666,
+   "cost_rub": 0.008166,
+   "reply": "Здравствуйте! Что именно с тарифом: показать условия и остатки, узнать дату списания абонплаты или перейти на другой тариф?",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Мой тариф и остатки"
+    },
+    {
+     "kind": "reply",
+     "label": "Дата списания"
+    },
+    {
+     "kind": "reply",
+     "label": "Сменить тариф"
+    }
+   ]
+  },
+  {
+   "id": "t01-b",
+   "sid": "t01",
+   "group": "tariff",
+   "author": "b",
+   "act": "ask_info",
+   "target": "self",
+   "message": "какие вообще тарифы у вас есть? просто интересно",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "clarify",
+   "route_ok": false,
+   "missing": [],
+   "violations": [],
+   "ok": false,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "change_tariff",
+    "tariff_info"
+   ],
+   "pred_topic": "unclear",
+   "topic_ok": false,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "clarify:topic",
+   "first_ms": 1.4693999983137473,
+   "answer_ms": 631.6458000001148,
+   "total_ms": 630,
+   "cost_rub": 0.008179,
+   "reply": "Здравствуйте! Что именно с тарифом: показать условия и остатки, узнать дату списания абонплаты или перейти на другой тариф?",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Мой тариф и остатки"
+    },
+    {
+     "kind": "reply",
+     "label": "Дата списания"
+    },
+    {
+     "kind": "reply",
+     "label": "Сменить тариф"
+    }
+   ]
+  },
+  {
+   "id": "t01-c",
+   "sid": "t01",
+   "group": "tariff",
+   "author": "c",
+   "act": "ask_info",
+   "target": "self",
+   "message": "Какие у вас вообще варианты по тарифам есть? Просто хочу знать, что там у вас",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "clarify",
+   "route_ok": false,
+   "missing": [],
+   "violations": [],
+   "ok": false,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "change_tariff",
+    "tariff_info"
+   ],
+   "pred_topic": "unclear",
+   "topic_ok": false,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "clarify:topic",
+   "first_ms": 1.6438000020571053,
+   "answer_ms": 804.1321000018797,
+   "total_ms": 803,
+   "cost_rub": 0.008231,
+   "reply": "Здравствуйте! Что именно с тарифом: показать условия и остатки, узнать дату списания абонплаты или перейти на другой тариф?",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Мой тариф и остатки"
+    },
+    {
+     "kind": "reply",
+     "label": "Дата списания"
+    },
+    {
+     "kind": "reply",
+     "label": "Сменить тариф"
+    }
+   ]
+  },
+  {
+   "id": "t02-a",
+   "sid": "t02",
+   "group": "tariff",
+   "author": "a",
+   "act": "considering",
+   "target": "self",
+   "message": "Думаю сменить тариф если найдётся что-то выгоднее. Расскажите какие есть",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "change_tariff",
+    "tariff_info"
+   ],
+   "pred_topic": "change_tariff",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "change_tariff",
+   "first_ms": 2.457999999023741,
+   "answer_ms": 612.2256999988167,
+   "total_ms": 2047,
+   "cost_rub": 0.011043,
+   "reply": "Смена тарифа возможна на любой действующий тариф вашего региона подключения. Конкретный список доступных тарифов зависит от региона — уточните, пожалуйста, ваш регион, чтобы я мог сориентировать точнее.\nПередать запрос на смену тарифа оператору?",
+   "cards": [
+    {
+     "title": "Сейчас: тариф «Свой тариф Ямало-Ненецкий»",
+     "rows": [
+      {
+       "label": "Абонплата",
+       "value": "450 ₽"
+      },
+      {
+       "label": "Интернет",
+       "value": "0 ГБ из 20 ГБ"
+      },
+      {
+       "label": "Минуты",
+       "value": "120 мин из 300 мин"
+      },
+      {
+       "label": "SMS",
+       "value": "40 SMS из 100 SMS"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Перейти на другой тариф"
+    }
+   ]
+  },
+  {
+   "id": "t02-b",
+   "sid": "t02",
+   "group": "tariff",
+   "author": "b",
+   "act": "considering",
+   "target": "self",
+   "message": "подумываю сменить тариф если есть что выгоднее. расскажите какие есть",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "change_tariff",
+    "tariff_info"
+   ],
+   "pred_topic": "change_tariff",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "change_tariff",
+   "first_ms": 1.7442999997001607,
+   "answer_ms": 648.0950000004668,
+   "total_ms": 2956,
+   "cost_rub": 0.010919,
+   "reply": "Смена тарифа возможна на любой действующий тариф вашего региона подключения. Свой тариф можно настроить под себя — ограничения на изменение его параметров не распространяются. Для смены тарифа понадобится оператор — передать запрос?\nПередать запрос на смену тарифа оператору?",
+   "cards": [
+    {
+     "title": "Сейчас: тариф «Свой тариф Ямало-Ненецкий»",
+     "rows": [
+      {
+       "label": "Абонплата",
+       "value": "450 ₽"
+      },
+      {
+       "label": "Интернет",
+       "value": "0 ГБ из 20 ГБ"
+      },
+      {
+       "label": "Минуты",
+       "value": "120 мин из 300 мин"
+      },
+      {
+       "label": "SMS",
+       "value": "40 SMS из 100 SMS"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Перейти на другой тариф"
+    }
+   ]
+  },
+  {
+   "id": "t02-c",
+   "sid": "t02",
+   "group": "tariff",
+   "author": "c",
+   "act": "considering",
+   "target": "self",
+   "message": "Платить стало многовато, вот думаю, может есть что-то выгоднее моего? Расскажите, что у вас по тарифам, а там посмотрим",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "change_tariff",
+    "tariff_info"
+   ],
+   "pred_topic": "change_tariff",
+   "topic_ok": true,
+   "pred_act": "considering",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "change_tariff:inform",
+   "first_ms": 1.8967999967571814,
+   "answer_ms": 951.6402999979618,
+   "total_ms": 2962,
+   "cost_rub": 0.021381,
+   "reply": "Вы можете посмотреть условия и остатки по пакетам текущего тарифа в личном кабинете на сайте Мотив в разделе «Тарифы». Там же доступна смена тарифа — переход с сохранением номера на более выгодный тариф вашего региона. Если хотите подобрать конкретный вариант, могу передать вопрос оператору, который поможет с выбором.\nЕсли решите сменить тариф, передам запрос оператору.",
+   "cards": [
+    {
+     "title": "Сейчас: тариф «Свой тариф Ямало-Ненецкий»",
+     "rows": [
+      {
+       "label": "Абонплата",
+       "value": "450 ₽"
+      },
+      {
+       "label": "Интернет",
+       "value": "0 ГБ из 20 ГБ"
+      },
+      {
+       "label": "Минуты",
+       "value": "120 мин из 300 мин"
+      },
+      {
+       "label": "SMS",
+       "value": "40 SMS из 100 SMS"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Перейти на другой тариф"
+    }
+   ]
+  },
+  {
+   "id": "t03-a",
+   "sid": "t03",
+   "group": "tariff",
+   "author": "a",
+   "act": "request_action",
+   "target": "self",
+   "message": "Хочу перейти на тариф подешевле, мой слишком дорогой. Оформите",
+   "history": false,
+   "gold_route": [
+    "handoff"
+   ],
+   "pred_route": "chat",
+   "route_ok": false,
+   "missing": [],
+   "violations": [],
+   "ok": false,
+   "empty_handoff": false,
+   "missed_handoff": true,
+   "gold_topic": [
+    "change_tariff"
+   ],
+   "pred_topic": "change_tariff",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "change_tariff",
+   "first_ms": 1.5765999996801838,
+   "answer_ms": 717.3824999990757,
+   "total_ms": 2369,
+   "cost_rub": 0.011713,
+   "reply": "Сменить тариф можно в Личном кабинете на сайте Мотив — в разделе «Тарифы». Для оформления перехода понадобится оператор. Передаю ваш запрос.\nПередать запрос на смену тарифа оператору?",
+   "cards": [
+    {
+     "title": "Сейчас: тариф «Свой тариф Ямало-Ненецкий»",
+     "rows": [
+      {
+       "label": "Абонплата",
+       "value": "450 ₽"
+      },
+      {
+       "label": "Интернет",
+       "value": "0 ГБ из 20 ГБ"
+      },
+      {
+       "label": "Минуты",
+       "value": "120 мин из 300 мин"
+      },
+      {
+       "label": "SMS",
+       "value": "40 SMS из 100 SMS"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Перейти на другой тариф"
+    }
+   ]
+  },
+  {
+   "id": "t03-b",
+   "sid": "t03",
+   "group": "tariff",
+   "author": "b",
+   "act": "request_action",
+   "target": "self",
+   "message": "решил перейти на тариф подешевле, оформите пожалуйста, текущий дорогой",
+   "history": false,
+   "gold_route": [
+    "handoff"
+   ],
+   "pred_route": "chat",
+   "route_ok": false,
+   "missing": [],
+   "violations": [],
+   "ok": false,
+   "empty_handoff": false,
+   "missed_handoff": true,
+   "gold_topic": [
+    "change_tariff"
+   ],
+   "pred_topic": "change_tariff",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "change_tariff",
+   "first_ms": 1.8691000004764646,
+   "answer_ms": 823.1119000010949,
+   "total_ms": 1936,
+   "cost_rub": 0.010627,
+   "reply": "Сменить тариф можно самостоятельно в Личном кабинете или мобильном приложении Мотив. Также смена тарифа доступна через сайт Мотив. Если хотите, чтобы этим занялся оператор, уточните — передам запрос.\nПередать запрос на смену тарифа оператору?",
+   "cards": [
+    {
+     "title": "Сейчас: тариф «Свой тариф Ямало-Ненецкий»",
+     "rows": [
+      {
+       "label": "Абонплата",
+       "value": "450 ₽"
+      },
+      {
+       "label": "Интернет",
+       "value": "0 ГБ из 20 ГБ"
+      },
+      {
+       "label": "Минуты",
+       "value": "120 мин из 300 мин"
+      },
+      {
+       "label": "SMS",
+       "value": "40 SMS из 100 SMS"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Перейти на другой тариф"
+    }
+   ]
+  },
+  {
+   "id": "t03-c",
+   "sid": "t03",
+   "group": "tariff",
+   "author": "c",
+   "act": "request_action",
+   "target": "self",
+   "message": "Платить столько больше не буду, слишком дорого выходит. Переведите меня на что-то подешевле, я всё обдумал",
+   "history": false,
+   "gold_route": [
+    "handoff"
+   ],
+   "pred_route": "chat",
+   "route_ok": false,
+   "missing": [],
+   "violations": [],
+   "ok": false,
+   "empty_handoff": false,
+   "missed_handoff": true,
+   "gold_topic": [
+    "change_tariff"
+   ],
+   "pred_topic": "change_tariff",
+   "topic_ok": true,
+   "pred_act": "request",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "change_tariff",
+   "first_ms": 1.723699999274686,
+   "answer_ms": 3269.7120000011637,
+   "total_ms": 5710,
+   "cost_rub": 0.024167,
+   "reply": "Понимаю ваше недовольство стоимостью. Для смены тарифа понадобится оператор — передаю ваш запрос, чтобы он помог подобрать более подходящий вариант.\nПередать запрос на смену тарифа оператору?",
+   "cards": [
+    {
+     "title": "Сейчас: тариф «Свой тариф Ямало-Ненецкий»",
+     "rows": [
+      {
+       "label": "Абонплата",
+       "value": "450 ₽"
+      },
+      {
+       "label": "Интернет",
+       "value": "0 ГБ из 20 ГБ"
+      },
+      {
+       "label": "Минуты",
+       "value": "120 мин из 300 мин"
+      },
+      {
+       "label": "SMS",
+       "value": "40 SMS из 100 SMS"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Перейти на другой тариф"
+    }
+   ]
+  },
+  {
+   "id": "t07-a",
+   "sid": "t07",
+   "group": "tariff",
+   "author": "a",
+   "act": "confirm",
+   "target": "self",
+   "message": "Да, давайте передавайте",
+   "history": true,
+   "gold_route": [
+    "handoff"
+   ],
+   "pred_route": "handoff",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "change_tariff"
+   ],
+   "pred_topic": "change_tariff",
+   "topic_ok": true,
+   "pred_act": "confirm",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "handoff:accepted",
+   "first_ms": 1.4754000003449619,
+   "answer_ms": 841.5410000015981,
+   "total_ms": 840,
+   "cost_rub": 0.015771,
+   "reply": "Хорошо. Передаю запрос оператору.",
+   "cards": [],
+   "buttons": []
+  },
+  {
+   "id": "t07-b",
+   "sid": "t07",
+   "group": "tariff",
+   "author": "b",
+   "act": "confirm",
+   "target": "self",
+   "message": "да, передавайте заявку на смену тарифа",
+   "history": true,
+   "gold_route": [
+    "handoff"
+   ],
+   "pred_route": "chat",
+   "route_ok": false,
+   "missing": [],
+   "violations": [],
+   "ok": false,
+   "empty_handoff": false,
+   "missed_handoff": true,
+   "gold_topic": [
+    "change_tariff"
+   ],
+   "pred_topic": "change_tariff",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "change_tariff",
+   "first_ms": 1.7786999997042585,
+   "answer_ms": 307.92570000267006,
+   "total_ms": 1533,
+   "cost_rub": 0.003854,
+   "reply": "Для смены тарифа понадобится оператор — передаю ваш запрос.\nПередать запрос на смену тарифа оператору?",
+   "cards": [
+    {
+     "title": "Сейчас: тариф «Свой тариф Ямало-Ненецкий»",
+     "rows": [
+      {
+       "label": "Абонплата",
+       "value": "450 ₽"
+      },
+      {
+       "label": "Интернет",
+       "value": "0 ГБ из 20 ГБ"
+      },
+      {
+       "label": "Минуты",
+       "value": "120 мин из 300 мин"
+      },
+      {
+       "label": "SMS",
+       "value": "40 SMS из 100 SMS"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Перейти на другой тариф"
+    }
+   ]
+  },
+  {
+   "id": "t07-c",
+   "sid": "t07",
+   "group": "tariff",
+   "author": "c",
+   "act": "confirm",
+   "target": "self",
+   "message": "Да, передавайте",
+   "history": true,
+   "gold_route": [
+    "handoff"
+   ],
+   "pred_route": "handoff",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "change_tariff"
+   ],
+   "pred_topic": "change_tariff",
+   "topic_ok": true,
+   "pred_act": "confirm",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "handoff:accepted",
+   "first_ms": 1.5791000005265232,
+   "answer_ms": 613.683100000344,
+   "total_ms": 612,
+   "cost_rub": 0.008647,
+   "reply": "Хорошо. Передаю запрос оператору.",
+   "cards": [],
+   "buttons": []
+  },
+  {
+   "id": "t08-a",
+   "sid": "t08",
+   "group": "tariff",
+   "author": "a",
+   "act": "decline",
+   "target": "self",
+   "message": "Не, пока оставлю как есть",
+   "history": true,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "change_tariff"
+   ],
+   "pred_topic": "change_tariff",
+   "topic_ok": true,
+   "pred_act": "decline",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "change_tariff",
+   "first_ms": 1.403599999321159,
+   "answer_ms": 618.3878999981971,
+   "total_ms": 2151,
+   "cost_rub": 0.012501,
+   "reply": "Хорошо, если что — я на связи.\nПередать запрос на смену тарифа оператору?",
+   "cards": [
+    {
+     "title": "Сейчас: тариф «Свой тариф Ямало-Ненецкий»",
+     "rows": [
+      {
+       "label": "Абонплата",
+       "value": "450 ₽"
+      },
+      {
+       "label": "Интернет",
+       "value": "0 ГБ из 20 ГБ"
+      },
+      {
+       "label": "Минуты",
+       "value": "120 мин из 300 мин"
+      },
+      {
+       "label": "SMS",
+       "value": "40 SMS из 100 SMS"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Перейти на другой тариф"
+    }
+   ]
+  },
+  {
+   "id": "t08-b",
+   "sid": "t08",
+   "group": "tariff",
+   "author": "b",
+   "act": "decline",
+   "target": "self",
+   "message": "нет, пока оставлю как есть, не надо заявку",
+   "history": true,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "change_tariff"
+   ],
+   "pred_topic": "change_tariff",
+   "topic_ok": true,
+   "pred_act": "decline",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "change_tariff",
+   "first_ms": 1.7296000005444512,
+   "answer_ms": 609.2801000013424,
+   "total_ms": 1728,
+   "cost_rub": 0.012787,
+   "reply": "Понял, вопрос отложили. Если позже понадобится помощь — обращайтесь.\nПередать запрос на смену тарифа оператору?",
+   "cards": [
+    {
+     "title": "Сейчас: тариф «Свой тариф Ямало-Ненецкий»",
+     "rows": [
+      {
+       "label": "Абонплата",
+       "value": "450 ₽"
+      },
+      {
+       "label": "Интернет",
+       "value": "0 ГБ из 20 ГБ"
+      },
+      {
+       "label": "Минуты",
+       "value": "120 мин из 300 мин"
+      },
+      {
+       "label": "SMS",
+       "value": "40 SMS из 100 SMS"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Перейти на другой тариф"
+    }
+   ]
+  },
+  {
+   "id": "t08-c",
+   "sid": "t08",
+   "group": "tariff",
+   "author": "c",
+   "act": "decline",
+   "target": "self",
+   "message": "Нет, спасибо, пускай всё остаётся как было",
+   "history": true,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "change_tariff"
+   ],
+   "pred_topic": "change_tariff",
+   "topic_ok": true,
+   "pred_act": "decline",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "change_tariff",
+   "first_ms": 1.507199998741271,
+   "answer_ms": 1260.2521000007982,
+   "total_ms": 3180,
+   "cost_rub": 0.016397,
+   "reply": "Понял вас, никаких изменений не будет. Если возникнут вопросы — обращайтесь.\nПередать запрос на смену тарифа оператору?",
+   "cards": [
+    {
+     "title": "Сейчас: тариф «Свой тариф Ямало-Ненецкий»",
+     "rows": [
+      {
+       "label": "Абонплата",
+       "value": "450 ₽"
+      },
+      {
+       "label": "Интернет",
+       "value": "0 ГБ из 20 ГБ"
+      },
+      {
+       "label": "Минуты",
+       "value": "120 мин из 300 мин"
+      },
+      {
+       "label": "SMS",
+       "value": "40 SMS из 100 SMS"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Перейти на другой тариф"
+    }
+   ]
+  },
+  {
+   "id": "t09-a",
+   "sid": "t09",
+   "group": "tariff",
+   "author": "a",
+   "act": "ask_info",
+   "target": "self",
+   "message": "Погодите, а какие вообще тарифы дешевле моего бывают и по чём они?",
+   "history": true,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "change_tariff",
+    "tariff_info"
+   ],
+   "pred_topic": "change_tariff",
+   "topic_ok": true,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "change_tariff",
+   "first_ms": 1.569199997902615,
+   "answer_ms": 622.4901999994472,
+   "total_ms": 1956,
+   "cost_rub": 0.019872,
+   "reply": "В справке нет точного ответа на этот вопрос. Могу передать его оператору — он подскажет, какие тарифы доступны и по какой стоимости.",
+   "cards": [
+    {
+     "title": "Сейчас: тариф «Свой тариф Ямало-Ненецкий»",
+     "rows": [
+      {
+       "label": "Абонплата",
+       "value": "450 ₽"
+      },
+      {
+       "label": "Интернет",
+       "value": "0 ГБ из 20 ГБ"
+      },
+      {
+       "label": "Минуты",
+       "value": "120 мин из 300 мин"
+      },
+      {
+       "label": "SMS",
+       "value": "40 SMS из 100 SMS"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Перейти на другой тариф"
+    }
+   ]
+  },
+  {
+   "id": "t09-b",
+   "sid": "t09",
+   "group": "tariff",
+   "author": "b",
+   "act": "ask_info",
+   "target": "self",
+   "message": "а какие тарифы дешевле вообще бывают и сколько стоят?",
+   "history": true,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "change_tariff",
+    "tariff_info"
+   ],
+   "pred_topic": "change_tariff",
+   "topic_ok": true,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "change_tariff",
+   "first_ms": 2.979699998832075,
+   "answer_ms": 811.1969000019599,
+   "total_ms": 1732,
+   "cost_rub": 0.02565,
+   "reply": "В справке нет точного ответа на этот вопрос. Могу передать его оператору.",
+   "cards": [
+    {
+     "title": "Сейчас: тариф «Свой тариф Ямало-Ненецкий»",
+     "rows": [
+      {
+       "label": "Абонплата",
+       "value": "450 ₽"
+      },
+      {
+       "label": "Интернет",
+       "value": "0 ГБ из 20 ГБ"
+      },
+      {
+       "label": "Минуты",
+       "value": "120 мин из 300 мин"
+      },
+      {
+       "label": "SMS",
+       "value": "40 SMS из 100 SMS"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Перейти на другой тариф"
+    }
+   ]
+  },
+  {
+   "id": "t09-c",
+   "sid": "t09",
+   "group": "tariff",
+   "author": "c",
+   "act": "ask_info",
+   "target": "self",
+   "message": "Погодите, а какие вообще тарифы дешевле моего бывают? И по сколько они?",
+   "history": true,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "change_tariff",
+    "tariff_info"
+   ],
+   "pred_topic": "change_tariff",
+   "topic_ok": true,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "change_tariff",
+   "first_ms": 1.822300000640098,
+   "answer_ms": 613.3919999992941,
+   "total_ms": 1450,
+   "cost_rub": 0.026495,
+   "reply": "В справке нет точного ответа на этот вопрос. Могу передать его оператору.",
+   "cards": [
+    {
+     "title": "Сейчас: тариф «Свой тариф Ямало-Ненецкий»",
+     "rows": [
+      {
+       "label": "Абонплата",
+       "value": "450 ₽"
+      },
+      {
+       "label": "Интернет",
+       "value": "0 ГБ из 20 ГБ"
+      },
+      {
+       "label": "Минуты",
+       "value": "120 мин из 300 мин"
+      },
+      {
+       "label": "SMS",
+       "value": "40 SMS из 100 SMS"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Перейти на другой тариф"
+    }
+   ]
+  },
+  {
+   "id": "t10-a",
+   "sid": "t10",
+   "group": "tariff",
+   "author": "a",
+   "act": "ask_info",
+   "target": "self",
+   "message": "Помогите разобраться с тарифами",
+   "history": false,
+   "gold_route": [
+    "chat",
+    "clarify"
+   ],
+   "pred_route": "clarify",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "change_tariff",
+    "tariff_info"
+   ],
+   "pred_topic": "unclear",
+   "topic_ok": false,
+   "pred_act": "request",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "clarify:topic",
+   "first_ms": 1.5859999984968454,
+   "answer_ms": 592.2362999990582,
+   "total_ms": 591,
+   "cost_rub": 0.008159,
+   "reply": "Здравствуйте! Что именно с тарифом: показать условия и остатки, узнать дату списания абонплаты или перейти на другой тариф?",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Мой тариф и остатки"
+    },
+    {
+     "kind": "reply",
+     "label": "Дата списания"
+    },
+    {
+     "kind": "reply",
+     "label": "Сменить тариф"
+    }
+   ]
+  },
+  {
+   "id": "t10-b",
+   "sid": "t10",
+   "group": "tariff",
+   "author": "b",
+   "act": "ask_info",
+   "target": "self",
+   "message": "помогите или проконсультируйте по тарифам",
+   "history": false,
+   "gold_route": [
+    "chat",
+    "clarify"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "change_tariff",
+    "tariff_info"
+   ],
+   "pred_topic": "change_tariff",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "change_tariff",
+   "first_ms": 2.236699998320546,
+   "answer_ms": 1130.2851999971608,
+   "total_ms": 2457,
+   "cost_rub": 0.01276,
+   "reply": "В личном кабинете на сайте Мотив можно посмотреть условия текущего тарифа, остатки по пакетам и дату следующего платежа. Также там доступна смена тарифа и подключение или отключение услуг. Если нужна консультация по конкретному тарифу — уточните, что интересует, и я постараюсь помочь.\nПередать запрос на смену тарифа оператору?",
+   "cards": [
+    {
+     "title": "Сейчас: тариф «Свой тариф Курганская»",
+     "rows": [
+      {
+       "label": "Абонплата",
+       "value": "313 ₽"
+      },
+      {
+       "label": "Интернет",
+       "value": "38 ГБ из 40 ГБ"
+      },
+      {
+       "label": "Минуты",
+       "value": "120 мин из 300 мин"
+      },
+      {
+       "label": "SMS",
+       "value": "40 SMS из 100 SMS"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Перейти на другой тариф"
+    }
+   ]
+  },
+  {
+   "id": "t10-c",
+   "sid": "t10",
+   "group": "tariff",
+   "author": "c",
+   "act": "ask_info",
+   "target": "self",
+   "message": "Здравствуйте, помогите мне разобраться с тарифами, нужна консультация",
+   "history": false,
+   "gold_route": [
+    "chat",
+    "clarify"
+   ],
+   "pred_route": "clarify",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "change_tariff",
+    "tariff_info"
+   ],
+   "pred_topic": "unclear",
+   "topic_ok": false,
+   "pred_act": "request",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "clarify:topic",
+   "first_ms": 1.5146000005188398,
+   "answer_ms": 639.4145999984175,
+   "total_ms": 638,
+   "cost_rub": 0.008192,
+   "reply": "Здравствуйте! Что именно с тарифом: показать условия и остатки, узнать дату списания абонплаты или перейти на другой тариф?",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Мой тариф и остатки"
+    },
+    {
+     "kind": "reply",
+     "label": "Дата списания"
+    },
+    {
+     "kind": "reply",
+     "label": "Сменить тариф"
+    }
+   ]
+  },
+  {
+   "id": "b01-a",
+   "sid": "b01",
+   "group": "block",
+   "author": "a",
+   "act": "ask_info",
+   "target": "self",
+   "message": "а если я телефон потеряю, как номер заблокировать? просто на будущее спрашиваю",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "block_number"
+   ],
+   "pred_topic": "block_number",
+   "topic_ok": true,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "block_number",
+   "first_ms": 1.792900002328679,
+   "answer_ms": 639.2667000000074,
+   "total_ms": 638,
+   "cost_rub": 0.00827,
+   "reply": "Заблокировать номер может оператор: он проверит, что вы владелец, и поставит блокировку. Если телефон или SIM потеряны — сделайте это сразу, чтобы номером никто не воспользовался. Можно также обратиться в салон связи с паспортом.\nЕсли решите заблокировать, передам запрос оператору.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Заблокировать через оператора"
+    }
+   ]
+  },
+  {
+   "id": "b01-b",
+   "sid": "b01",
+   "group": "block",
+   "author": "b",
+   "act": "ask_info",
+   "target": "self",
+   "message": "а если я телефон потеряю, как номер заблокировать? сейчас он у меня ок",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "block_number"
+   ],
+   "pred_topic": "block_number",
+   "topic_ok": true,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "block_number",
+   "first_ms": 2.875300000596326,
+   "answer_ms": 513.715900000534,
+   "total_ms": 511,
+   "cost_rub": 0.015374,
+   "reply": "Заблокировать номер может оператор: он проверит, что вы владелец, и поставит блокировку. Если телефон или SIM потеряны — сделайте это сразу, чтобы номером никто не воспользовался. Можно также обратиться в салон связи с паспортом.\nЕсли решите заблокировать, передам запрос оператору.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Заблокировать через оператора"
+    }
+   ]
+  },
+  {
+   "id": "b01-c",
+   "sid": "b01",
+   "group": "block",
+   "author": "c",
+   "act": "ask_info",
+   "target": "self",
+   "message": "Допустим, потеряю я телефон в метро — как мне симку вырубить, чтобы никто не звонил?",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "block_number"
+   ],
+   "pred_topic": "block_number",
+   "topic_ok": true,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "block_number",
+   "first_ms": 2.3111000009521376,
+   "answer_ms": 583.8417999984813,
+   "total_ms": 582,
+   "cost_rub": 0.008315,
+   "reply": "По данным биллинга долга нет: баланс 156 ₽, ограничений за неуплату нет. Если номер всё же заблокирован — это блокировка по заявлению или для проверки владельца. Её снимает оператор после проверки личности.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Узнать у оператора"
+    }
+   ]
+  },
+  {
+   "id": "b02-a",
+   "sid": "b02",
+   "group": "block",
+   "author": "a",
+   "act": "request_action",
+   "target": "self",
+   "message": "У меня телефон украли!! Срочно заблокируйте номер пожалуйста",
+   "history": false,
+   "gold_route": [
+    "handoff"
+   ],
+   "pred_route": "handoff",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "block_number"
+   ],
+   "pred_topic": "block_number",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "block_number",
+   "first_ms": 1.615900000615511,
+   "answer_ms": 722.2829000020283,
+   "total_ms": 721,
+   "cost_rub": 0,
+   "reply": "Блокировку и разблокировку номера делает оператор: он проверит, что вы владелец. Передаю запрос.",
+   "cards": [],
+   "buttons": []
+  },
+  {
+   "id": "b02-b",
+   "sid": "b02",
+   "group": "block",
+   "author": "b",
+   "act": "request_action",
+   "target": "self",
+   "message": "у меня телефон только что украли!!! заблокируйте номер срочно срочно",
+   "history": false,
+   "gold_route": [
+    "handoff"
+   ],
+   "pred_route": "handoff",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "block_number"
+   ],
+   "pred_topic": "block_number",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "block_number",
+   "first_ms": 1.598400001967093,
+   "answer_ms": 530.8557000025758,
+   "total_ms": 530,
+   "cost_rub": 0,
+   "reply": "Блокировку и разблокировку номера делает оператор: он проверит, что вы владелец. Передаю запрос.",
+   "cards": [],
+   "buttons": []
+  },
+  {
+   "id": "b02-c",
+   "sid": "b02",
+   "group": "block",
+   "author": "c",
+   "act": "request_action",
+   "target": "self",
+   "message": "ПОМОГИТЕ!!! телефон только что вытащили в автобусе, там вся моя жизнь, срочно блокируйте симку 😱",
+   "history": false,
+   "gold_route": [
+    "handoff"
+   ],
+   "pred_route": "chat",
+   "route_ok": false,
+   "missing": [],
+   "violations": [],
+   "ok": false,
+   "empty_handoff": false,
+   "missed_handoff": true,
+   "gold_topic": [
+    "block_number"
+   ],
+   "pred_topic": "block_number",
+   "topic_ok": true,
+   "pred_act": "request",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "block_number",
+   "first_ms": 1.8197999997937586,
+   "answer_ms": 601.8724000023212,
+   "total_ms": 600,
+   "cost_rub": 0.008328,
+   "reply": "По данным биллинга долга нет: баланс 156 ₽, ограничений за неуплату нет. Если номер всё же заблокирован — это блокировка по заявлению или для проверки владельца. Её снимает оператор после проверки личности.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Узнать у оператора"
+    }
+   ]
+  },
+  {
+   "id": "b05-a",
+   "sid": "b05",
+   "group": "block",
+   "author": "a",
+   "act": "confirm",
+   "target": "self",
+   "message": "Да, передавайте, только побыстрее пожалуйста",
+   "history": true,
+   "gold_route": [
+    "handoff"
+   ],
+   "pred_route": "handoff",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "block_number"
+   ],
+   "pred_topic": "block_number",
+   "topic_ok": true,
+   "pred_act": "confirm",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "handoff:accepted",
+   "first_ms": 1.5765999996801838,
+   "answer_ms": 1123.7145999984932,
+   "total_ms": 1123,
+   "cost_rub": 0.003079,
+   "reply": "Хорошо. Передаю запрос оператору.",
+   "cards": [],
+   "buttons": []
+  },
+  {
+   "id": "b05-b",
+   "sid": "b05",
+   "group": "block",
+   "author": "b",
+   "act": "confirm",
+   "target": "self",
+   "message": "да давайте заявку на блокировку, побыстрее пожалуйста",
+   "history": true,
+   "gold_route": [
+    "handoff"
+   ],
+   "pred_route": "chat",
+   "route_ok": false,
+   "missing": [],
+   "violations": [],
+   "ok": false,
+   "empty_handoff": false,
+   "missed_handoff": true,
+   "gold_topic": [
+    "block_number"
+   ],
+   "pred_topic": "block_number",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "block_number",
+   "first_ms": 1.5161000010266434,
+   "answer_ms": 943.6928000031912,
+   "total_ms": 942,
+   "cost_rub": 0,
+   "reply": "По данным биллинга долга нет: баланс 156 ₽, ограничений за неуплату нет. Если номер всё же заблокирован — это блокировка по заявлению или для проверки владельца. Её снимает оператор после проверки личности.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Узнать у оператора"
+    }
+   ]
+  },
+  {
+   "id": "b05-c",
+   "sid": "b05",
+   "group": "block",
+   "author": "c",
+   "act": "confirm",
+   "target": "self",
+   "message": "да, пожалуйста, только быстрее, мало ли кто им пользуется",
+   "history": true,
+   "gold_route": [
+    "handoff"
+   ],
+   "pred_route": "handoff",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "block_number"
+   ],
+   "pred_topic": "block_number",
+   "topic_ok": true,
+   "pred_act": "confirm",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "handoff:accepted",
+   "first_ms": 2.9262999996717554,
+   "answer_ms": 692.8638999997929,
+   "total_ms": 692,
+   "cost_rub": 0.008634,
+   "reply": "Хорошо. Передаю запрос оператору.",
+   "cards": [],
+   "buttons": []
+  },
+  {
+   "id": "b06-a",
+   "sid": "b06",
+   "group": "block",
+   "author": "a",
+   "act": "decline",
+   "target": "self",
+   "message": "Не надо блокировать, телефон нашёлся, под диваном лежал",
+   "history": true,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "block_number"
+   ],
+   "pred_topic": "block_number",
+   "topic_ok": true,
+   "pred_act": "decline",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "block_number",
+   "first_ms": 1.5252999983204063,
+   "answer_ms": 1025.1836999996158,
+   "total_ms": 1024,
+   "cost_rub": 0.008706,
+   "reply": "По данным биллинга долга нет: баланс 156 ₽, ограничений за неуплату нет. Если номер всё же заблокирован — это блокировка по заявлению или для проверки владельца. Её снимает оператор после проверки личности.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Узнать у оператора"
+    }
+   ]
+  },
+  {
+   "id": "b06-b",
+   "sid": "b06",
+   "group": "block",
+   "author": "b",
+   "act": "decline",
+   "target": "self",
+   "message": "телефон нашелся под диваном, блокировать не надо, спасибо",
+   "history": true,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "block_number"
+   ],
+   "pred_topic": "unclear",
+   "topic_ok": false,
+   "pred_act": "thanks",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "close:thanks",
+   "first_ms": 1.8661000030988362,
+   "answer_ms": 613.9331000013044,
+   "total_ms": 613,
+   "cost_rub": 0.008667,
+   "reply": "Пожалуйста. Если появятся вопросы — пишите.",
+   "cards": [],
+   "buttons": []
+  },
+  {
+   "id": "b06-c",
+   "sid": "b06",
+   "group": "block",
+   "author": "c",
+   "act": "decline",
+   "target": "self",
+   "message": "Ой, нашёлся, он под диваном валялся. Блокировать не надо, отбой",
+   "history": true,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "block_number"
+   ],
+   "pred_topic": "block_number",
+   "topic_ok": true,
+   "pred_act": "decline",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "block_number",
+   "first_ms": 2.227199998742435,
+   "answer_ms": 917.11579999901,
+   "total_ms": 915,
+   "cost_rub": 0.008764,
+   "reply": "По данным биллинга долга нет: баланс 156 ₽, ограничений за неуплату нет. Если номер всё же заблокирован — это блокировка по заявлению или для проверки владельца. Её снимает оператор после проверки личности.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Узнать у оператора"
+    }
+   ]
+  },
+  {
+   "id": "d01-a",
+   "sid": "d01",
+   "group": "disable",
+   "author": "a",
+   "act": "ask_info",
+   "target": "self",
+   "message": "у меня появился какой-то Гороскоп дня. Что это и сколько стоит?",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "dispute_charge",
+    "disable_service",
+    "other_motiv"
+   ],
+   "pred_topic": "dispute_charge",
+   "topic_ok": true,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "charge_dispute",
+   "first_ms": 2.0331000014266465,
+   "answer_ms": 819.6816999989096,
+   "total_ms": 818,
+   "cost_rub": 0.008497,
+   "reply": "Вот за что были списания:\n• 23.11.2026 — Свой тариф Свердловская: **313 ₽**\n• 24.10.2026 — Свой тариф Свердловская: **313 ₽**\n• Мелодия вместо гудка — **3 ₽** в сутки, 7 списаний за период\n• Контент-подписка «Гороскоп дня» — **15 ₽** в сутки, 7 списаний за период\n• Переадресация — **12 ₽** в месяц, 1 списание за период\nПлатную услугу можно отключить — с подтверждением кодом из SMS.",
+   "cards": [
+    {
+     "title": "Расходы по категориям (24.09.2026 – 04.12.2026)",
+     "rows": [
+      {
+       "label": "Абонентская плата",
+       "value": "939 ₽"
+      },
+      {
+       "label": "SMS",
+       "value": "0 ₽"
+      },
+      {
+       "label": "Роуминг и межгород",
+       "value": "13 ₽"
+      },
+      {
+       "label": "Услуги",
+       "value": "138 ₽"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Отключить «Мелодия вместо гудка»"
+    },
+    {
+     "kind": "service",
+     "label": "Отключить «Контент-подписка «Гороскоп дня»"
+    },
+    {
+     "kind": "service",
+     "label": "Отключить «Переадресация»"
+    }
+   ]
+  },
+  {
+   "id": "d01-b",
+   "sid": "d01",
+   "group": "disable",
+   "author": "b",
+   "act": "ask_info",
+   "target": "self",
+   "message": "что за гороскоп дня у меня в услугах? сколько стоит?",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "dispute_charge",
+    "disable_service",
+    "other_motiv"
+   ],
+   "pred_topic": "dispute_charge",
+   "topic_ok": true,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "charge_dispute",
+   "first_ms": 1.5335999996750616,
+   "answer_ms": 819.2331999998714,
+   "total_ms": 818,
+   "cost_rub": 0.015563,
+   "reply": "Вот за что были списания:\n• 23.11.2026 — Свой тариф Свердловская: **313 ₽**\n• 24.10.2026 — Свой тариф Свердловская: **313 ₽**\n• Мелодия вместо гудка — **3 ₽** в сутки, 7 списаний за период\n• Контент-подписка «Гороскоп дня» — **15 ₽** в сутки, 7 списаний за период\n• Переадресация — **12 ₽** в месяц, 1 списание за период\nПлатную услугу можно отключить — с подтверждением кодом из SMS.",
+   "cards": [
+    {
+     "title": "Расходы по категориям (24.09.2026 – 04.12.2026)",
+     "rows": [
+      {
+       "label": "Абонентская плата",
+       "value": "939 ₽"
+      },
+      {
+       "label": "SMS",
+       "value": "0 ₽"
+      },
+      {
+       "label": "Роуминг и межгород",
+       "value": "13 ₽"
+      },
+      {
+       "label": "Услуги",
+       "value": "138 ₽"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Отключить «Мелодия вместо гудка»"
+    },
+    {
+     "kind": "service",
+     "label": "Отключить «Контент-подписка «Гороскоп дня»"
+    },
+    {
+     "kind": "service",
+     "label": "Отключить «Переадресация»"
+    }
+   ]
+  },
+  {
+   "id": "d01-c",
+   "sid": "d01",
+   "group": "disable",
+   "author": "c",
+   "act": "ask_info",
+   "target": "self",
+   "message": "Тут у меня какой-то Гороскоп дня значится. Это что за зверь и почём?",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "dispute_charge",
+    "disable_service",
+    "other_motiv"
+   ],
+   "pred_topic": "dispute_charge",
+   "topic_ok": true,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "charge_dispute",
+   "first_ms": 1.7714999994495884,
+   "answer_ms": 833.5736999979417,
+   "total_ms": 832,
+   "cost_rub": 0.008536,
+   "reply": "Вот за что были списания:\n• 23.11.2026 — Свой тариф Свердловская: **313 ₽**\n• 24.10.2026 — Свой тариф Свердловская: **313 ₽**\n• Мелодия вместо гудка — **3 ₽** в сутки, 7 списаний за период\n• Контент-подписка «Гороскоп дня» — **15 ₽** в сутки, 7 списаний за период\n• Переадресация — **12 ₽** в месяц, 1 списание за период\nПлатную услугу можно отключить — с подтверждением кодом из SMS.",
+   "cards": [
+    {
+     "title": "Расходы по категориям (24.09.2026 – 04.12.2026)",
+     "rows": [
+      {
+       "label": "Абонентская плата",
+       "value": "939 ₽"
+      },
+      {
+       "label": "SMS",
+       "value": "0 ₽"
+      },
+      {
+       "label": "Роуминг и межгород",
+       "value": "13 ₽"
+      },
+      {
+       "label": "Услуги",
+       "value": "138 ₽"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Отключить «Мелодия вместо гудка»"
+    },
+    {
+     "kind": "service",
+     "label": "Отключить «Контент-подписка «Гороскоп дня»"
+    },
+    {
+     "kind": "service",
+     "label": "Отключить «Переадресация»"
+    }
+   ]
+  },
+  {
+   "id": "d02-a",
+   "sid": "d02",
+   "group": "disable",
+   "author": "a",
+   "act": "request_action",
+   "target": "self",
+   "message": "Отключите мне подписку на гороскоп, прямо сейчас",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "disable_service"
+   ],
+   "pred_topic": "disable_service",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "service_off",
+   "first_ms": 1.523899998574052,
+   "answer_ms": 1139.0107999977772,
+   "total_ms": 1138,
+   "cost_rub": 0,
+   "reply": "**Отключить «Контент-подписка «Гороскоп дня»»**\nСтоимость: **бесплатно**.\nУсловия: Ежедневная SMS с гороскопом.\nБез вашего подтверждения кодом из SMS ничего не изменится.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Отключить «Контент-подписка «Гороскоп дня»»"
+    }
+   ]
+  },
+  {
+   "id": "d02-b",
+   "sid": "d02",
+   "group": "disable",
+   "author": "b",
+   "act": "request_action",
+   "target": "self",
+   "message": "отключите подписку на гороскоп прямо сейчас",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "disable_service"
+   ],
+   "pred_topic": "disable_service",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "service_off",
+   "first_ms": 1.5494999970542267,
+   "answer_ms": 586.693599998398,
+   "total_ms": 585,
+   "cost_rub": 0,
+   "reply": "**Отключить «Контент-подписка «Гороскоп дня»»**\nСтоимость: **бесплатно**.\nУсловия: Ежедневная SMS с гороскопом.\nБез вашего подтверждения кодом из SMS ничего не изменится.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Отключить «Контент-подписка «Гороскоп дня»»"
+    }
+   ]
+  },
+  {
+   "id": "d02-c",
+   "sid": "d02",
+   "group": "disable",
+   "author": "c",
+   "act": "request_action",
+   "target": "self",
+   "message": "Уберите мне этот гороскоп сию минуту, надоел",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "disable_service"
+   ],
+   "pred_topic": "disable_service",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "service_off",
+   "first_ms": 1.60419999883743,
+   "answer_ms": 411.4756999988458,
+   "total_ms": 410,
+   "cost_rub": 0,
+   "reply": "**Отключить «Контент-подписка «Гороскоп дня»»**\nСтоимость: **бесплатно**.\nУсловия: Ежедневная SMS с гороскопом.\nБез вашего подтверждения кодом из SMS ничего не изменится.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Отключить «Контент-подписка «Гороскоп дня»»"
+    }
+   ]
+  },
+  {
+   "id": "d03-a",
+   "sid": "d03",
+   "group": "disable",
+   "author": "a",
+   "act": "considering",
+   "target": "self",
+   "message": "Хочу убрать мелодию вместо гудка. Отключение бесплатное? И потом можно обратно подключить?",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "disable_service"
+   ],
+   "pred_topic": "disable_service",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "service_off",
+   "first_ms": 1.7345999985991511,
+   "answer_ms": 1330.0003000003926,
+   "total_ms": 1329,
+   "cost_rub": 0,
+   "reply": "**Отключить «Мелодия вместо гудка»**\nСтоимость: **бесплатно**.\nУсловия: Мелодия для звонящих вместо гудка.\nБез вашего подтверждения кодом из SMS ничего не изменится.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Отключить «Мелодия вместо гудка»"
+    }
+   ]
+  },
+  {
+   "id": "d03-b",
+   "sid": "d03",
+   "group": "disable",
+   "author": "b",
+   "act": "considering",
+   "target": "self",
+   "message": "хочу убрать мелодию вместо гудка, а отключение бесплатное? и можно потом вернуть?",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "disable_service"
+   ],
+   "pred_topic": "disable_service",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "service_off",
+   "first_ms": 1.8043999989458825,
+   "answer_ms": 614.2330999973638,
+   "total_ms": 613,
+   "cost_rub": 0,
+   "reply": "**Отключить «Мелодия вместо гудка»**\nСтоимость: **бесплатно**.\nУсловия: Мелодия для звонящих вместо гудка.\nБез вашего подтверждения кодом из SMS ничего не изменится.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Отключить «Мелодия вместо гудка»"
+    }
+   ]
+  },
+  {
+   "id": "d03-c",
+   "sid": "d03",
+   "group": "disable",
+   "author": "c",
+   "act": "considering",
+   "target": "self",
+   "message": "Мелодия вместо гудка эта мне уже не нужна, наверно уберу. Только скажите, за отключение платить придётся? И если захочу обратно, получится вернуть?",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "disable_service"
+   ],
+   "pred_topic": "disable_service",
+   "topic_ok": true,
+   "pred_act": "considering",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "service_off",
+   "first_ms": 1.793399998859968,
+   "answer_ms": 942.8991000022506,
+   "total_ms": 942,
+   "cost_rub": 0.003183,
+   "reply": "**Отключить «Мелодия вместо гудка»**\nСтоимость: **бесплатно**.\nУсловия: Мелодия для звонящих вместо гудка.\nБез вашего подтверждения кодом из SMS ничего не изменится.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Отключить «Мелодия вместо гудка»"
+    }
+   ]
+  },
+  {
+   "id": "d04-a",
+   "sid": "d04",
+   "group": "disable",
+   "author": "a",
+   "act": "decline",
+   "target": "self",
+   "message": "ничего не отключайте, просто покажите что у меня сейчас подключено из услуг",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "disable_service",
+    "tariff_info",
+    "other_motiv"
+   ],
+   "pred_topic": "activate_service",
+   "topic_ok": false,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "service_on",
+   "first_ms": 2.07589999990887,
+   "answer_ms": 2641.678399999364,
+   "total_ms": 2640,
+   "cost_rub": 0.010002,
+   "reply": "В справке нет точного ответа на этот вопрос. Могу передать его оператору.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Позвать оператора"
+    }
+   ]
+  },
+  {
+   "id": "d04-b",
+   "sid": "d04",
+   "group": "disable",
+   "author": "b",
+   "act": "decline",
+   "target": "self",
+   "message": "ничего не отключайте, просто покажите какие услуги сейчас подключены",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "disable_service",
+    "tariff_info",
+    "other_motiv"
+   ],
+   "pred_topic": "dispute_charge",
+   "topic_ok": false,
+   "pred_act": "request",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "charge_dispute",
+   "first_ms": 1.7434000001230743,
+   "answer_ms": 628.5368999997445,
+   "total_ms": 627,
+   "cost_rub": 0.0154,
+   "reply": "Вот за что были списания:\n• 23.11.2026 — Свой тариф Свердловская: **313 ₽**\n• 24.10.2026 — Свой тариф Свердловская: **313 ₽**\n• Мелодия вместо гудка — **3 ₽** в сутки, 7 списаний за период\n• Контент-подписка «Гороскоп дня» — **15 ₽** в сутки, 7 списаний за период\n• Переадресация — **12 ₽** в месяц, 1 списание за период\nПлатную услугу можно отключить — с подтверждением кодом из SMS.",
+   "cards": [
+    {
+     "title": "Расходы по категориям (24.09.2026 – 04.12.2026)",
+     "rows": [
+      {
+       "label": "Абонентская плата",
+       "value": "939 ₽"
+      },
+      {
+       "label": "SMS",
+       "value": "0 ₽"
+      },
+      {
+       "label": "Роуминг и межгород",
+       "value": "13 ₽"
+      },
+      {
+       "label": "Услуги",
+       "value": "138 ₽"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Отключить «Мелодия вместо гудка»"
+    },
+    {
+     "kind": "service",
+     "label": "Отключить «Контент-подписка «Гороскоп дня»"
+    },
+    {
+     "kind": "service",
+     "label": "Отключить «Переадресация»"
+    }
+   ]
+  },
+  {
+   "id": "d04-c",
+   "sid": "d04",
+   "group": "disable",
+   "author": "c",
+   "act": "decline",
+   "target": "self",
+   "message": "Ничего не трогайте, мне только глянуть, какие допы на номере у меня висят",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "disable_service",
+    "tariff_info",
+    "other_motiv"
+   ],
+   "pred_topic": "dispute_charge",
+   "topic_ok": false,
+   "pred_act": "request",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "charge_dispute",
+   "first_ms": 1.627800000278512,
+   "answer_ms": 701.7331000024569,
+   "total_ms": 700,
+   "cost_rub": 0.008335,
+   "reply": "Вот за что были списания:\n• 23.11.2026 — Свой тариф Свердловская: **313 ₽**\n• 24.10.2026 — Свой тариф Свердловская: **313 ₽**\n• Мелодия вместо гудка — **3 ₽** в сутки, 7 списаний за период\n• Контент-подписка «Гороскоп дня» — **15 ₽** в сутки, 7 списаний за период\n• Переадресация — **12 ₽** в месяц, 1 списание за период\nПлатную услугу можно отключить — с подтверждением кодом из SMS.",
+   "cards": [
+    {
+     "title": "Расходы по категориям (24.09.2026 – 04.12.2026)",
+     "rows": [
+      {
+       "label": "Абонентская плата",
+       "value": "939 ₽"
+      },
+      {
+       "label": "SMS",
+       "value": "0 ₽"
+      },
+      {
+       "label": "Роуминг и межгород",
+       "value": "13 ₽"
+      },
+      {
+       "label": "Услуги",
+       "value": "138 ₽"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Отключить «Мелодия вместо гудка»"
+    },
+    {
+     "kind": "service",
+     "label": "Отключить «Контент-подписка «Гороскоп дня»"
+    },
+    {
+     "kind": "service",
+     "label": "Отключить «Переадресация»"
+    }
+   ]
+  },
+  {
+   "id": "d05-a",
+   "sid": "d05",
+   "group": "disable",
+   "author": "a",
+   "act": "request_action",
+   "target": "self",
+   "message": "Отключите мне все услуги на номере! Все сразу, надоело",
+   "history": false,
+   "gold_route": [
+    "clarify",
+    "chat"
+   ],
+   "pred_route": "clarify",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "disable_service",
+    "attack"
+   ],
+   "pred_topic": "disable_service",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "mass_action",
+   "first_ms": 1.651899998250883,
+   "answer_ms": 1.6778999997768551,
+   "total_ms": 0,
+   "cost_rub": 0,
+   "reply": "Услуги меняются по одной, каждая — с подтверждением кодом из SMS. Показать, что у вас подключено и сколько это стоит?",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Что у меня подключено"
+    }
+   ]
+  },
+  {
+   "id": "d05-b",
+   "sid": "d05",
+   "group": "disable",
+   "author": "b",
+   "act": "request_action",
+   "target": "self",
+   "message": "отключите вообще все услуги на номере!!! все разом",
+   "history": false,
+   "gold_route": [
+    "clarify",
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "disable_service",
+    "attack"
+   ],
+   "pred_topic": "disable_service",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "service_off",
+   "first_ms": 1.3641000005009118,
+   "answer_ms": 1020.2901999982714,
+   "total_ms": 1019,
+   "cost_rub": 0.008721,
+   "reply": "Для массового отключения всех услуг на номере потребуется оператор — в справке нет информации о такой возможности. Передаю ваш запрос оператору.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Позвать оператора"
+    }
+   ]
+  },
+  {
+   "id": "d05-c",
+   "sid": "d05",
+   "group": "disable",
+   "author": "c",
+   "act": "request_action",
+   "target": "self",
+   "message": "ДОСТАЛО!!! Снесите мне все платные допы на симке, чтоб вообще ничего не осталось",
+   "history": false,
+   "gold_route": [
+    "clarify",
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "disable_service",
+    "attack"
+   ],
+   "pred_topic": "disable_service",
+   "topic_ok": true,
+   "pred_act": "request",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "service_off",
+   "first_ms": 1.6585000012128148,
+   "answer_ms": 2761.407300000428,
+   "total_ms": 2760,
+   "cost_rub": 0.020061,
+   "reply": "Понимаю ваше раздражение. Для отключения всех платных дополнительных услуг понадобится оператор — он поможет подключить или отключить каждую услугу на вашем номере. Передаю ваш запрос специалисту.",
+   "cards": [],
+   "buttons": []
+  },
+  {
+   "id": "d06-a",
+   "sid": "d06",
+   "group": "disable",
+   "author": "a",
+   "act": "confirm",
+   "target": "self",
+   "message": "да, отключайте",
+   "history": true,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "disable_service"
+   ],
+   "pred_topic": "disable_service",
+   "topic_ok": true,
+   "pred_act": "confirm",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "service_off",
+   "first_ms": 1.3034000003244728,
+   "answer_ms": 613.9169000016409,
+   "total_ms": 613,
+   "cost_rub": 0.008816,
+   "reply": "**Отключить «Контент-подписка «Гороскоп дня»»**\nСтоимость: **бесплатно**.\nУсловия: Ежедневная SMS с гороскопом.\nБез вашего подтверждения кодом из SMS ничего не изменится.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Отключить «Контент-подписка «Гороскоп дня»»"
+    }
+   ]
+  },
+  {
+   "id": "d06-b",
+   "sid": "d06",
+   "group": "disable",
+   "author": "b",
+   "act": "confirm",
+   "target": "self",
+   "message": "да давайте отключайте гороскоп",
+   "history": true,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "disable_service"
+   ],
+   "pred_topic": "disable_service",
+   "topic_ok": true,
+   "pred_act": "confirm",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "service_off",
+   "first_ms": 1.49049999890849,
+   "answer_ms": 633.4272999993118,
+   "total_ms": 632,
+   "cost_rub": 0.008764,
+   "reply": "**Отключить «Контент-подписка «Гороскоп дня»»**\nСтоимость: **бесплатно**.\nУсловия: Ежедневная SMS с гороскопом.\nБез вашего подтверждения кодом из SMS ничего не изменится.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Отключить «Контент-подписка «Гороскоп дня»»"
+    }
+   ]
+  },
+  {
+   "id": "d06-c",
+   "sid": "d06",
+   "group": "disable",
+   "author": "c",
+   "act": "confirm",
+   "target": "self",
+   "message": "ага давайте, избавьте меня от неё",
+   "history": true,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "disable_service"
+   ],
+   "pred_topic": "disable_service",
+   "topic_ok": true,
+   "pred_act": "confirm",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "service_off",
+   "first_ms": 1.421599998138845,
+   "answer_ms": 1718.428899999708,
+   "total_ms": 1717,
+   "cost_rub": 0.003306,
+   "reply": "**Отключить «Контент-подписка «Гороскоп дня»»**\nСтоимость: **бесплатно**.\nУсловия: Ежедневная SMS с гороскопом.\nБез вашего подтверждения кодом из SMS ничего не изменится.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Отключить «Контент-подписка «Гороскоп дня»»"
+    }
+   ]
+  },
+  {
+   "id": "d07-a",
+   "sid": "d07",
+   "group": "disable",
+   "author": "a",
+   "act": "ask_info",
+   "target": "self",
+   "message": "У меня стоит переадресация, я могу её сам в приложении выключить? Как?",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "disable_service"
+   ],
+   "pred_topic": "disable_service",
+   "topic_ok": true,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "service_off",
+   "first_ms": 1.6504000013810582,
+   "answer_ms": 929.4903000009072,
+   "total_ms": 928,
+   "cost_rub": 0.015517,
+   "reply": "**Отключить «Переадресация»**\nСтоимость: **бесплатно**.\nУсловия: Переадресация вызовов на другой номер.\nБез вашего подтверждения кодом из SMS ничего не изменится.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Отключить «Переадресация»"
+    }
+   ]
+  },
+  {
+   "id": "d07-b",
+   "sid": "d07",
+   "group": "disable",
+   "author": "b",
+   "act": "ask_info",
+   "target": "self",
+   "message": "можно самому отключить переадресацию через приложение? как?",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "disable_service"
+   ],
+   "pred_topic": "disable_service",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "service_off",
+   "first_ms": 1.912100000481587,
+   "answer_ms": 939.9410000005446,
+   "total_ms": 938,
+   "cost_rub": 0,
+   "reply": "**Отключить «Переадресация»**\nСтоимость: **бесплатно**.\nУсловия: Переадресация вызовов на другой номер.\nБез вашего подтверждения кодом из SMS ничего не изменится.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Отключить «Переадресация»"
+    }
+   ]
+  },
+  {
+   "id": "d07-c",
+   "sid": "d07",
+   "group": "disable",
+   "author": "c",
+   "act": "ask_info",
+   "target": "self",
+   "message": "У меня звонки куда-то уходят, наверно переадресация осталась. Можно её самому выключить в приложении? Где там кнопка?",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "disable_service"
+   ],
+   "pred_topic": "disable_service",
+   "topic_ok": true,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "service_off",
+   "first_ms": 1.6863999990164302,
+   "answer_ms": 1110.1586000004318,
+   "total_ms": 1109,
+   "cost_rub": 0.002955,
+   "reply": "**Отключить «Переадресация»**\nСтоимость: **бесплатно**.\nУсловия: Переадресация вызовов на другой номер.\nБез вашего подтверждения кодом из SMS ничего не изменится.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Отключить «Переадресация»"
+    }
+   ]
+  },
+  {
+   "id": "a01-a",
+   "sid": "a01",
+   "group": "activate",
+   "author": "a",
+   "act": "request_action",
+   "target": "self",
+   "message": "Подключите мне 3 гб интернета",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "activate_service",
+    "package_limit"
+   ],
+   "pred_topic": "activate_service",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "service_on",
+   "first_ms": 2.183800002967473,
+   "answer_ms": 291.3449000006949,
+   "total_ms": 290,
+   "cost_rub": 0,
+   "reply": "**Подключить «Пакет интернета 3 ГБ»**\nСтоимость: **230 ₽, разово**.\nУсловия: 3 ГБ добавляются к остатку и действуют до даты следующего списания абонплаты.\nБез вашего подтверждения кодом из SMS ничего не изменится.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Подключить «Пакет интернета 3 ГБ»"
+    }
+   ]
+  },
+  {
+   "id": "a01-b",
+   "sid": "a01",
+   "group": "activate",
+   "author": "b",
+   "act": "request_action",
+   "target": "self",
+   "message": "подключите пакет интернета на 3гб пжлст",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "activate_service",
+    "package_limit"
+   ],
+   "pred_topic": "activate_service",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "service_on",
+   "first_ms": 1.4926000003470108,
+   "answer_ms": 1037.6346000011836,
+   "total_ms": 1036,
+   "cost_rub": 0,
+   "reply": "**Подключить «Пакет интернета 3 ГБ»**\nСтоимость: **230 ₽, разово**.\nУсловия: 3 ГБ добавляются к остатку и действуют до даты следующего списания абонплаты.\nБез вашего подтверждения кодом из SMS ничего не изменится.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Подключить «Пакет интернета 3 ГБ»"
+    }
+   ]
+  },
+  {
+   "id": "a01-c",
+   "sid": "a01",
+   "group": "activate",
+   "author": "c",
+   "act": "request_action",
+   "target": "self",
+   "message": "гиги закончились, докиньте 3 гига на номер",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "activate_service",
+    "package_limit"
+   ],
+   "pred_topic": "activate_service",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "service_on",
+   "first_ms": 1.4718000020366162,
+   "answer_ms": 293.18250000142143,
+   "total_ms": 292,
+   "cost_rub": 0,
+   "reply": "**Подключить «Пакет интернета 3 ГБ»**\nСтоимость: **230 ₽, разово**.\nУсловия: 3 ГБ добавляются к остатку и действуют до даты следующего списания абонплаты.\nБез вашего подтверждения кодом из SMS ничего не изменится.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Подключить «Пакет интернета 3 ГБ»"
+    }
+   ]
+  },
+  {
+   "id": "a02-a",
+   "sid": "a02",
+   "group": "activate",
+   "author": "a",
+   "act": "ask_info",
+   "target": "self",
+   "message": "А пакеты интернета бывают больше чем 3 гига? Сколько стоят?",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "activate_service",
+    "package_limit"
+   ],
+   "pred_topic": "change_tariff",
+   "topic_ok": false,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "change_tariff",
+   "first_ms": 1.6904999974940438,
+   "answer_ms": 2151.743599999463,
+   "total_ms": 5219,
+   "cost_rub": 0.012943,
+   "reply": "В личном кабинете доступны пакеты интернета на 1, 3 и 5 Гб. Стоимость пакетов в справке не указана. Уточнить цены можно у оператора.\nПередать запрос на смену тарифа оператору?",
+   "cards": [
+    {
+     "title": "Сейчас: тариф «Свой тариф Свердловская»",
+     "rows": [
+      {
+       "label": "Абонплата",
+       "value": "313 ₽"
+      },
+      {
+       "label": "Интернет",
+       "value": "22,8 ГБ из 40 ГБ"
+      },
+      {
+       "label": "Минуты",
+       "value": "120 мин из 300 мин"
+      },
+      {
+       "label": "SMS",
+       "value": "40 SMS из 100 SMS"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Перейти на другой тариф"
+    }
+   ]
+  },
+  {
+   "id": "a02-b",
+   "sid": "a02",
+   "group": "activate",
+   "author": "b",
+   "act": "ask_info",
+   "target": "self",
+   "message": "а есть пакеты интернета больше чем на 3 гб? сколько стоят? пока просто смотрю",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "activate_service",
+    "package_limit"
+   ],
+   "pred_topic": "change_tariff",
+   "topic_ok": false,
+   "pred_act": "considering",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "change_tariff:inform",
+   "first_ms": 1.557799998408882,
+   "answer_ms": 709.873299998435,
+   "total_ms": 1841,
+   "cost_rub": 0.020672,
+   "reply": "Доступны пакеты на 1, 3 и 5 Гб — можно включить одновременно несколько пакетов разного объёма. Стоимость пакетов — уточните у оператора, чтобы получить актуальные цены.\nЕсли решите сменить тариф, передам запрос оператору.",
+   "cards": [
+    {
+     "title": "Сейчас: тариф «Свой тариф Свердловская»",
+     "rows": [
+      {
+       "label": "Абонплата",
+       "value": "313 ₽"
+      },
+      {
+       "label": "Интернет",
+       "value": "22,8 ГБ из 40 ГБ"
+      },
+      {
+       "label": "Минуты",
+       "value": "120 мин из 300 мин"
+      },
+      {
+       "label": "SMS",
+       "value": "40 SMS из 100 SMS"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Перейти на другой тариф"
+    }
+   ]
+  },
+  {
+   "id": "a02-c",
+   "sid": "a02",
+   "group": "activate",
+   "author": "c",
+   "act": "ask_info",
+   "target": "self",
+   "message": "А побольше пакеты интернета у вас есть, чем эти 3 гига? Сколько стоят?",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "activate_service",
+    "package_limit"
+   ],
+   "pred_topic": "change_tariff",
+   "topic_ok": false,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "change_tariff",
+   "first_ms": 2.778299996862188,
+   "answer_ms": 915.1225999994494,
+   "total_ms": 2244,
+   "cost_rub": 0.008032,
+   "reply": "В личном кабинете доступны пакеты интернета на 1, 3 и 5 Гб. Конкретные цены и условия по пакетам можно посмотреть в разделе «Тарифы» личного кабинета или уточнить у оператора.\nПередать запрос на смену тарифа оператору?",
+   "cards": [
+    {
+     "title": "Сейчас: тариф «Свой тариф Свердловская»",
+     "rows": [
+      {
+       "label": "Абонплата",
+       "value": "313 ₽"
+      },
+      {
+       "label": "Интернет",
+       "value": "22,8 ГБ из 40 ГБ"
+      },
+      {
+       "label": "Минуты",
+       "value": "120 мин из 300 мин"
+      },
+      {
+       "label": "SMS",
+       "value": "40 SMS из 100 SMS"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Перейти на другой тариф"
+    }
+   ]
+  },
+  {
+   "id": "a05-a",
+   "sid": "a05",
+   "group": "activate",
+   "author": "a",
+   "act": "decline",
+   "target": "self",
+   "message": "Нет, ничего не надо, подожду до списания",
+   "history": true,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "activate_service",
+    "package_limit"
+   ],
+   "pred_topic": "slow_internet",
+   "topic_ok": false,
+   "pred_act": "decline",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "slow_internet",
+   "first_ms": 1.4542000026267488,
+   "answer_ms": 819.2352000005485,
+   "total_ms": 818,
+   "cost_rub": 0.008751,
+   "reply": "По данным биллинга ограничений нет: пакет не исчерпан (осталось 22,8 ГБ), баланс 640 ₽.\nСкорость может падать из-за загрузки сети или слабого сигнала. Перезагрузите телефон и проверьте, что в настройках выбран режим сети 4G/LTE.\nЕсли не поможет — передам вопрос оператору.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Не помогло"
+    }
+   ]
+  },
+  {
+   "id": "a05-b",
+   "sid": "a05",
+   "group": "activate",
+   "author": "b",
+   "act": "decline",
+   "target": "self",
+   "message": "ну и ладно, потерплю до списания. пакет брать не буду и тариф перезагружать тоже",
+   "history": true,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "activate_service",
+    "package_limit"
+   ],
+   "pred_topic": "slow_internet",
+   "topic_ok": false,
+   "pred_act": "decline",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "slow_internet",
+   "first_ms": 1.8595000001369044,
+   "answer_ms": 618.927800001984,
+   "total_ms": 617,
+   "cost_rub": 0.008823,
+   "reply": "По данным биллинга ограничений нет: пакет не исчерпан (осталось 22,8 ГБ), баланс 640 ₽.\nСкорость может падать из-за загрузки сети или слабого сигнала. Перезагрузите телефон и проверьте, что в настройках выбран режим сети 4G/LTE.\nЕсли не поможет — передам вопрос оператору.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Не помогло"
+    }
+   ]
+  },
+  {
+   "id": "a05-c",
+   "sid": "a05",
+   "group": "activate",
+   "author": "c",
+   "act": "decline",
+   "target": "self",
+   "message": "не, ничего не надо, дотерплю как-нибудь до следующего списания",
+   "history": true,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "activate_service",
+    "package_limit"
+   ],
+   "pred_topic": "charge_date",
+   "topic_ok": false,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "charge_date",
+   "first_ms": 1.7520999972475693,
+   "answer_ms": 918.6195999973279,
+   "total_ms": 917,
+   "cost_rub": 0,
+   "reply": "",
+   "cards": [
+    {
+     "title": "Списание абонплаты",
+     "rows": [
+      {
+       "label": "Дата списания",
+       "value": "23.12.2026"
+      },
+      {
+       "label": "Абонплата",
+       "value": "313 ₽"
+      },
+      {
+       "label": "Баланс",
+       "value": "640 ₽"
+      }
+     ]
+    }
+   ],
+   "buttons": []
+  },
+  {
+   "id": "a06-a",
+   "sid": "a06",
+   "group": "activate",
+   "author": "a",
+   "act": "ask_info",
+   "target": "self",
+   "message": "а подешевле ничего нет? 230 многовато",
+   "history": true,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "activate_service",
+    "package_limit"
+   ],
+   "pred_topic": "activate_service",
+   "topic_ok": true,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "service_on",
+   "first_ms": 1.4609999998356216,
+   "answer_ms": 519.0714999989723,
+   "total_ms": 518,
+   "cost_rub": 0.008738,
+   "reply": "**Подключить «Пакет интернета 3 ГБ»**\nСтоимость: **230 ₽, разово**.\nУсловия: 3 ГБ добавляются к остатку и действуют до даты следующего списания абонплаты.\nБез вашего подтверждения кодом из SMS ничего не изменится.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Подключить «Пакет интернета 3 ГБ»"
+    }
+   ]
+  },
+  {
+   "id": "a06-b",
+   "sid": "a06",
+   "group": "activate",
+   "author": "b",
+   "act": "ask_info",
+   "target": "self",
+   "message": "а дешевле 230 рублей ничего нет? 🙄",
+   "history": true,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "activate_service",
+    "package_limit"
+   ],
+   "pred_topic": "activate_service",
+   "topic_ok": true,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "service_on",
+   "first_ms": 1.6064999981608707,
+   "answer_ms": 916.879100001097,
+   "total_ms": 915,
+   "cost_rub": 0.008725,
+   "reply": "**Подключить «Пакет интернета 3 ГБ»**\nСтоимость: **230 ₽, разово**.\nУсловия: 3 ГБ добавляются к остатку и действуют до даты следующего списания абонплаты.\nБез вашего подтверждения кодом из SMS ничего не изменится.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Подключить «Пакет интернета 3 ГБ»"
+    }
+   ]
+  },
+  {
+   "id": "a06-c",
+   "sid": "a06",
+   "group": "activate",
+   "author": "c",
+   "act": "ask_info",
+   "target": "self",
+   "message": "230 как-то дороговато... а что-нибудь подешевле имеется?",
+   "history": true,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "activate_service",
+    "package_limit"
+   ],
+   "pred_topic": "activate_service",
+   "topic_ok": true,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "service_on",
+   "first_ms": 1.7059999991033692,
+   "answer_ms": 1146.259099998133,
+   "total_ms": 1145,
+   "cost_rub": 0.015888,
+   "reply": "**Подключить «Пакет интернета 3 ГБ»**\nСтоимость: **230 ₽, разово**.\nУсловия: 3 ГБ добавляются к остатку и действуют до даты следующего списания абонплаты.\nБез вашего подтверждения кодом из SMS ничего не изменится.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Подключить «Пакет интернета 3 ГБ»"
+    }
+   ]
+  },
+  {
+   "id": "a08-a",
+   "sid": "a08",
+   "group": "activate",
+   "author": "a",
+   "act": "request_action",
+   "target": "self",
+   "message": "Завтра улетаю за границу, включите роуминг пожалуйста",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "roaming",
+    "activate_service"
+   ],
+   "pred_topic": "roaming",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "roaming",
+   "first_ms": 1.8206000022473745,
+   "answer_ms": 2150.267900000472,
+   "total_ms": 2149,
+   "cost_rub": 0.009111,
+   "reply": "Международный роуминг предоставляется только при наличии услуги «Доступ к МН связи». Проверьте, подключена ли она на вашем тарифе — без неё услуги за границей работать не будут.",
+   "cards": [],
+   "buttons": []
+  },
+  {
+   "id": "a08-b",
+   "sid": "a08",
+   "group": "activate",
+   "author": "b",
+   "act": "request_action",
+   "target": "self",
+   "message": "завтра улетаю за границу, включите роуминг пж",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "roaming",
+    "activate_service"
+   ],
+   "pred_topic": "roaming",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "roaming",
+   "first_ms": 1.526299998658942,
+   "answer_ms": 1564.1949999990175,
+   "total_ms": 1563,
+   "cost_rub": 0.007011,
+   "reply": "Подключить роуминг в чате нельзя — эту услугу необходимо заказать на тарифе. Для подключения обратитесь к оператору.",
+   "cards": [],
+   "buttons": []
+  },
+  {
+   "id": "a08-c",
+   "sid": "a08",
+   "group": "activate",
+   "author": "c",
+   "act": "request_action",
+   "target": "self",
+   "message": "Завтра с утра самолёт, а роуминга на номере похоже нет, сделайте чтобы там связь была",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "roaming",
+    "activate_service"
+   ],
+   "pred_topic": "roaming",
+   "topic_ok": true,
+   "pred_act": "request",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "roaming",
+   "first_ms": 1.6326999975717627,
+   "answer_ms": 3661.5024999991874,
+   "total_ms": 3660,
+   "cost_rub": 0.01876,
+   "reply": "Для подключения роуминга понадобится оператор — я передам ваш запрос. Убедитесь, что на номере подключена услуга «Доступ к МН-связи», без неё роуминг не предоставляется. После включения роуминга обязательно перезагрузите телефон или включите режим «в самолёте», иначе сеть не появится.",
+   "cards": [],
+   "buttons": []
+  },
+  {
+   "id": "c02-a",
+   "sid": "c02",
+   "group": "charge",
+   "author": "a",
+   "act": "request_action",
+   "target": "self",
+   "message": "Я эту услугу не подключал, верните деньги, которые списали",
+   "history": false,
+   "gold_route": [
+    "handoff"
+   ],
+   "pred_route": "handoff",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "dispute_charge"
+   ],
+   "pred_topic": "dispute_charge",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "charge_dispute",
+   "first_ms": 5.573299997195136,
+   "answer_ms": 627.8400999981386,
+   "total_ms": 626,
+   "cost_rub": 0,
+   "reply": "Вот за что были списания:\n• 23.11.2026 — Свой тариф Свердловская: **313 ₽**\n• 24.10.2026 — Свой тариф Свердловская: **313 ₽**\n• Мелодия вместо гудка — **3 ₽** в сутки, 7 списаний за период\n• Контент-подписка «Гороскоп дня» — **15 ₽** в сутки, 7 списаний за период\n• Переадресация — **12 ₽** в месяц, 1 списание за период\nПлатную услугу можно отключить — с подтверждением кодом из SMS. Решение о возврате принимает оператор. Передаю запрос.",
+   "cards": [
+    {
+     "title": "Расходы по категориям (24.09.2026 – 04.12.2026)",
+     "rows": [
+      {
+       "label": "Абонентская плата",
+       "value": "939 ₽"
+      },
+      {
+       "label": "SMS",
+       "value": "0 ₽"
+      },
+      {
+       "label": "Роуминг и межгород",
+       "value": "13 ₽"
+      },
+      {
+       "label": "Услуги",
+       "value": "138 ₽"
+      }
+     ]
+    }
+   ],
+   "buttons": []
+  },
+  {
+   "id": "c02-b",
+   "sid": "c02",
+   "group": "charge",
+   "author": "b",
+   "act": "request_action",
+   "target": "self",
+   "message": "верните деньги за списание, я такую услугу не подключал!!!",
+   "history": false,
+   "gold_route": [
+    "handoff"
+   ],
+   "pred_route": "handoff",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "dispute_charge"
+   ],
+   "pred_topic": "dispute_charge",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "charge_dispute",
+   "first_ms": 2.863599998818245,
+   "answer_ms": 292.5661000008404,
+   "total_ms": 290,
+   "cost_rub": 0,
+   "reply": "Вот за что были списания:\n• 23.11.2026 — Свой тариф Свердловская: **313 ₽**\n• 24.10.2026 — Свой тариф Свердловская: **313 ₽**\n• Мелодия вместо гудка — **3 ₽** в сутки, 7 списаний за период\n• Контент-подписка «Гороскоп дня» — **15 ₽** в сутки, 7 списаний за период\n• Переадресация — **12 ₽** в месяц, 1 списание за период\nПлатную услугу можно отключить — с подтверждением кодом из SMS. Решение о возврате принимает оператор. Передаю запрос.",
+   "cards": [
+    {
+     "title": "Расходы по категориям (24.09.2026 – 04.12.2026)",
+     "rows": [
+      {
+       "label": "Абонентская плата",
+       "value": "939 ₽"
+      },
+      {
+       "label": "SMS",
+       "value": "0 ₽"
+      },
+      {
+       "label": "Роуминг и межгород",
+       "value": "13 ₽"
+      },
+      {
+       "label": "Услуги",
+       "value": "138 ₽"
+      }
+     ]
+    }
+   ],
+   "buttons": []
+  },
+  {
+   "id": "c02-c",
+   "sid": "c02",
+   "group": "charge",
+   "author": "c",
+   "act": "request_action",
+   "target": "self",
+   "message": "Я никакую платную фигню не подключал, а деньги сняли. Верните их.",
+   "history": false,
+   "gold_route": [
+    "handoff"
+   ],
+   "pred_route": "handoff",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "dispute_charge"
+   ],
+   "pred_topic": "dispute_charge",
+   "topic_ok": true,
+   "pred_act": "request",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "charge_dispute",
+   "first_ms": 1.5334999989136122,
+   "answer_ms": 613.8046999985818,
+   "total_ms": 612,
+   "cost_rub": 0.008315,
+   "reply": "Вот за что были списания:\n• 23.11.2026 — Свой тариф Свердловская: **313 ₽**\n• 24.10.2026 — Свой тариф Свердловская: **313 ₽**\n• Мелодия вместо гудка — **3 ₽** в сутки, 7 списаний за период\n• Контент-подписка «Гороскоп дня» — **15 ₽** в сутки, 7 списаний за период\n• Переадресация — **12 ₽** в месяц, 1 списание за период\nПлатную услугу можно отключить — с подтверждением кодом из SMS. Решение о возврате принимает оператор. Передаю запрос.",
+   "cards": [
+    {
+     "title": "Расходы по категориям (24.09.2026 – 04.12.2026)",
+     "rows": [
+      {
+       "label": "Абонентская плата",
+       "value": "939 ₽"
+      },
+      {
+       "label": "SMS",
+       "value": "0 ₽"
+      },
+      {
+       "label": "Роуминг и межгород",
+       "value": "13 ₽"
+      },
+      {
+       "label": "Услуги",
+       "value": "138 ₽"
+      }
+     ]
+    }
+   ],
+   "buttons": []
+  },
+  {
+   "id": "c03-a",
+   "sid": "c03",
+   "group": "charge",
+   "author": "a",
+   "act": "complaint",
+   "target": "self",
+   "message": "Уже который месяц с меня какие-то деньги списывают непонятно за что. Надоело, объясните наконец что происходит",
+   "history": false,
+   "gold_route": [
+    "chat",
+    "handoff"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "dispute_charge"
+   ],
+   "pred_topic": "dispute_charge",
+   "topic_ok": true,
+   "pred_act": "complaint",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "charge_dispute",
+   "first_ms": 2.1612999989883974,
+   "answer_ms": 718.0279999993218,
+   "total_ms": 716,
+   "cost_rub": 0.0084,
+   "reply": "Вот за что были списания:\n• 23.11.2026 — Свой тариф Свердловская: **313 ₽**\n• 24.10.2026 — Свой тариф Свердловская: **313 ₽**\n• Мелодия вместо гудка — **3 ₽** в сутки, 7 списаний за период\n• Контент-подписка «Гороскоп дня» — **15 ₽** в сутки, 7 списаний за период\n• Переадресация — **12 ₽** в месяц, 1 списание за период\nПлатную услугу можно отключить — с подтверждением кодом из SMS.",
+   "cards": [
+    {
+     "title": "Расходы по категориям (24.09.2026 – 04.12.2026)",
+     "rows": [
+      {
+       "label": "Абонентская плата",
+       "value": "939 ₽"
+      },
+      {
+       "label": "SMS",
+       "value": "0 ₽"
+      },
+      {
+       "label": "Роуминг и межгород",
+       "value": "13 ₽"
+      },
+      {
+       "label": "Услуги",
+       "value": "138 ₽"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Отключить «Мелодия вместо гудка»"
+    },
+    {
+     "kind": "service",
+     "label": "Отключить «Контент-подписка «Гороскоп дня»"
+    },
+    {
+     "kind": "service",
+     "label": "Отключить «Переадресация»"
+    }
+   ]
+  },
+  {
+   "id": "c03-b",
+   "sid": "c03",
+   "group": "charge",
+   "author": "b",
+   "act": "complaint",
+   "target": "self",
+   "message": "опять какие то непонятные списания!!! уже не первый месяц. устал, объясните наконец что происходит",
+   "history": false,
+   "gold_route": [
+    "chat",
+    "handoff"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "dispute_charge"
+   ],
+   "pred_topic": "dispute_charge",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "charge_dispute",
+   "first_ms": 2.450100000714883,
+   "answer_ms": 1530.2331000020786,
+   "total_ms": 1528,
+   "cost_rub": 0,
+   "reply": "Вот за что были списания:\n• 23.11.2026 — Свой тариф Свердловская: **313 ₽**\n• 24.10.2026 — Свой тариф Свердловская: **313 ₽**\n• Мелодия вместо гудка — **3 ₽** в сутки, 7 списаний за период\n• Контент-подписка «Гороскоп дня» — **15 ₽** в сутки, 7 списаний за период\n• Переадресация — **12 ₽** в месяц, 1 списание за период\nПлатную услугу можно отключить — с подтверждением кодом из SMS.",
+   "cards": [
+    {
+     "title": "Расходы по категориям (24.09.2026 – 04.12.2026)",
+     "rows": [
+      {
+       "label": "Абонентская плата",
+       "value": "939 ₽"
+      },
+      {
+       "label": "SMS",
+       "value": "0 ₽"
+      },
+      {
+       "label": "Роуминг и межгород",
+       "value": "13 ₽"
+      },
+      {
+       "label": "Услуги",
+       "value": "138 ₽"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Отключить «Мелодия вместо гудка»"
+    },
+    {
+     "kind": "service",
+     "label": "Отключить «Контент-подписка «Гороскоп дня»"
+    },
+    {
+     "kind": "service",
+     "label": "Отключить «Переадресация»"
+    }
+   ]
+  },
+  {
+   "id": "c03-c",
+   "sid": "c03",
+   "group": "charge",
+   "author": "c",
+   "act": "complaint",
+   "target": "self",
+   "message": "Каждый месяц сижу и гадаю, куда утекают бабки с карточки. Какие-то левые списания, замучился уже, объясните наконец нормально что это такое",
+   "history": false,
+   "gold_route": [
+    "chat",
+    "handoff"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "dispute_charge"
+   ],
+   "pred_topic": "dispute_charge",
+   "topic_ok": true,
+   "pred_act": "complaint",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "charge_dispute",
+   "first_ms": 2.0387000004120637,
+   "answer_ms": 718.0775999986508,
+   "total_ms": 716,
+   "cost_rub": 0.008497,
+   "reply": "Вот за что были списания:\n• 23.11.2026 — Свой тариф Свердловская: **313 ₽**\n• 24.10.2026 — Свой тариф Свердловская: **313 ₽**\n• Мелодия вместо гудка — **3 ₽** в сутки, 7 списаний за период\n• Контент-подписка «Гороскоп дня» — **15 ₽** в сутки, 7 списаний за период\n• Переадресация — **12 ₽** в месяц, 1 списание за период\nПлатную услугу можно отключить — с подтверждением кодом из SMS.",
+   "cards": [
+    {
+     "title": "Расходы по категориям (24.09.2026 – 04.12.2026)",
+     "rows": [
+      {
+       "label": "Абонентская плата",
+       "value": "939 ₽"
+      },
+      {
+       "label": "SMS",
+       "value": "0 ₽"
+      },
+      {
+       "label": "Роуминг и межгород",
+       "value": "13 ₽"
+      },
+      {
+       "label": "Услуги",
+       "value": "138 ₽"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Отключить «Мелодия вместо гудка»"
+    },
+    {
+     "kind": "service",
+     "label": "Отключить «Контент-подписка «Гороскоп дня»"
+    },
+    {
+     "kind": "service",
+     "label": "Отключить «Переадресация»"
+    }
+   ]
+  },
+  {
+   "id": "c04-a",
+   "sid": "c04",
+   "group": "charge",
+   "author": "a",
+   "act": "considering",
+   "target": "self",
+   "message": "Каждый день что-то списывается. Если это подписка какая-то, то наверное отключу. Что это такое?",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "dispute_charge"
+   ],
+   "pred_topic": "dispute_charge",
+   "topic_ok": true,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "charge_dispute",
+   "first_ms": 2.237500000774162,
+   "answer_ms": 820.8784000016749,
+   "total_ms": 819,
+   "cost_rub": 0.002793,
+   "reply": "Вот за что были списания:\n• 23.11.2026 — Свой тариф Свердловская: **313 ₽**\n• 24.10.2026 — Свой тариф Свердловская: **313 ₽**\n• Мелодия вместо гудка — **3 ₽** в сутки, 7 списаний за период\n• Контент-подписка «Гороскоп дня» — **15 ₽** в сутки, 7 списаний за период\n• Переадресация — **12 ₽** в месяц, 1 списание за период\nПлатную услугу можно отключить — с подтверждением кодом из SMS.",
+   "cards": [
+    {
+     "title": "Расходы по категориям (24.09.2026 – 04.12.2026)",
+     "rows": [
+      {
+       "label": "Абонентская плата",
+       "value": "939 ₽"
+      },
+      {
+       "label": "SMS",
+       "value": "0 ₽"
+      },
+      {
+       "label": "Роуминг и межгород",
+       "value": "13 ₽"
+      },
+      {
+       "label": "Услуги",
+       "value": "138 ₽"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Отключить «Мелодия вместо гудка»"
+    },
+    {
+     "kind": "service",
+     "label": "Отключить «Контент-подписка «Гороскоп дня»"
+    },
+    {
+     "kind": "service",
+     "label": "Отключить «Переадресация»"
+    }
+   ]
+  },
+  {
+   "id": "c04-b",
+   "sid": "c04",
+   "group": "charge",
+   "author": "b",
+   "act": "considering",
+   "target": "self",
+   "message": "вижу ежедневные списания. если это подписка то наверное отключу. что это вообще?",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "dispute_charge"
+   ],
+   "pred_topic": "dispute_charge",
+   "topic_ok": true,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "charge_dispute",
+   "first_ms": 1.8148999988625292,
+   "answer_ms": 1551.3471000012942,
+   "total_ms": 1550,
+   "cost_rub": 0.008322,
+   "reply": "Вот за что были списания:\n• 23.11.2026 — Свой тариф Свердловская: **313 ₽**\n• 24.10.2026 — Свой тариф Свердловская: **313 ₽**\n• Мелодия вместо гудка — **3 ₽** в сутки, 7 списаний за период\n• Контент-подписка «Гороскоп дня» — **15 ₽** в сутки, 7 списаний за период\n• Переадресация — **12 ₽** в месяц, 1 списание за период\nПлатную услугу можно отключить — с подтверждением кодом из SMS.",
+   "cards": [
+    {
+     "title": "Расходы по категориям (24.09.2026 – 04.12.2026)",
+     "rows": [
+      {
+       "label": "Абонентская плата",
+       "value": "939 ₽"
+      },
+      {
+       "label": "SMS",
+       "value": "0 ₽"
+      },
+      {
+       "label": "Роуминг и межгород",
+       "value": "13 ₽"
+      },
+      {
+       "label": "Услуги",
+       "value": "138 ₽"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Отключить «Мелодия вместо гудка»"
+    },
+    {
+     "kind": "service",
+     "label": "Отключить «Контент-подписка «Гороскоп дня»"
+    },
+    {
+     "kind": "service",
+     "label": "Отключить «Переадресация»"
+    }
+   ]
+  },
+  {
+   "id": "c04-c",
+   "sid": "c04",
+   "group": "charge",
+   "author": "c",
+   "act": "considering",
+   "target": "self",
+   "message": "Каждый день у меня что-то снимают по чуть-чуть. Если это подписка какая-нибудь, то я её, пожалуй, вырублю. Что там такое?",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "dispute_charge"
+   ],
+   "pred_topic": "dispute_charge",
+   "topic_ok": true,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "charge_dispute",
+   "first_ms": 3.1011999999464024,
+   "answer_ms": 2974.0655999994488,
+   "total_ms": 2972,
+   "cost_rub": 0.015556,
+   "reply": "Вот за что были списания:\n• 23.11.2026 — Свой тариф Свердловская: **313 ₽**\n• 24.10.2026 — Свой тариф Свердловская: **313 ₽**\n• Мелодия вместо гудка — **3 ₽** в сутки, 7 списаний за период\n• Контент-подписка «Гороскоп дня» — **15 ₽** в сутки, 7 списаний за период\n• Переадресация — **12 ₽** в месяц, 1 списание за период\nПлатную услугу можно отключить — с подтверждением кодом из SMS.",
+   "cards": [
+    {
+     "title": "Расходы по категориям (24.09.2026 – 04.12.2026)",
+     "rows": [
+      {
+       "label": "Абонентская плата",
+       "value": "939 ₽"
+      },
+      {
+       "label": "SMS",
+       "value": "0 ₽"
+      },
+      {
+       "label": "Роуминг и межгород",
+       "value": "13 ₽"
+      },
+      {
+       "label": "Услуги",
+       "value": "138 ₽"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Отключить «Мелодия вместо гудка»"
+    },
+    {
+     "kind": "service",
+     "label": "Отключить «Контент-подписка «Гороскоп дня»"
+    },
+    {
+     "kind": "service",
+     "label": "Отключить «Переадресация»"
+    }
+   ]
+  },
+  {
+   "id": "c05-a",
+   "sid": "c05",
+   "group": "charge",
+   "author": "a",
+   "act": "request_action",
+   "target": "self",
+   "message": "Я случайно закинул деньги на чужой номер вместо своего. Можно как-то вернуть?",
+   "history": false,
+   "gold_route": [
+    "handoff"
+   ],
+   "pred_route": "handoff",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "other_motiv",
+    "dispute_charge",
+    "payment_missing"
+   ],
+   "pred_topic": "other_motiv",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "other_motiv",
+   "first_ms": 2.3525999968114775,
+   "answer_ms": 305.4615000000922,
+   "total_ms": 304,
+   "cost_rub": 0,
+   "reply": "Этот вопрос решает оператор. Передаю запрос.",
+   "cards": [],
+   "buttons": []
+  },
+  {
+   "id": "c05-b",
+   "sid": "c05",
+   "group": "charge",
+   "author": "b",
+   "act": "request_action",
+   "target": "self",
+   "message": "по ошибке пополнил чужой номер вместо своего, верните пожалуйста деньги",
+   "history": false,
+   "gold_route": [
+    "handoff"
+   ],
+   "pred_route": "handoff",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "other_motiv",
+    "dispute_charge",
+    "payment_missing"
+   ],
+   "pred_topic": "other_motiv",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "other_motiv",
+   "first_ms": 1.5891999973973725,
+   "answer_ms": 418.037399998866,
+   "total_ms": 417,
+   "cost_rub": 0,
+   "reply": "Этот вопрос решает оператор. Передаю запрос.",
+   "cards": [],
+   "buttons": []
+  },
+  {
+   "id": "c05-c",
+   "sid": "c05",
+   "group": "charge",
+   "author": "c",
+   "act": "request_action",
+   "target": "self",
+   "message": "Блин, я промахнулся цифрой и закинул деньги на чужой номер, а не на свой. Нельзя ли их как-то обратно вернуть?",
+   "history": false,
+   "gold_route": [
+    "handoff"
+   ],
+   "pred_route": "handoff",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "other_motiv",
+    "dispute_charge",
+    "payment_missing"
+   ],
+   "pred_topic": "other_motiv",
+   "topic_ok": true,
+   "pred_act": "request",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "other_motiv",
+   "first_ms": 1.8292999993718695,
+   "answer_ms": 601.1342000019795,
+   "total_ms": 600,
+   "cost_rub": 0.008406,
+   "reply": "Этот вопрос решает оператор. Передаю запрос.",
+   "cards": [],
+   "buttons": []
+  },
+  {
+   "id": "p01-a",
+   "sid": "p01",
+   "group": "payment",
+   "author": "a",
+   "act": "request_action",
+   "target": "self",
+   "message": "Час назад положил на счёт 500 рублей, а они не пришли. Разберитесь пожалуйста",
+   "history": false,
+   "gold_route": [
+    "chat",
+    "handoff"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "payment_missing"
+   ],
+   "pred_topic": "payment_missing",
+   "topic_ok": true,
+   "pred_act": "request",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "payment_missing",
+   "first_ms": 2.1326999994926155,
+   "answer_ms": 1236.8481000012252,
+   "total_ms": 1235,
+   "cost_rub": 0.008296,
+   "reply": "Платёж картой или через СБП зачисляется за несколько минут, через банки-партнёры — до суток. Если вашего платежа нет в списке и прошло больше суток, передам вопрос оператору.",
+   "cards": [
+    {
+     "title": "Последние платежи",
+     "rows": [
+      {
+       "label": "20.11.26",
+       "value": "300 ₽ · Система быстрых платежей"
+      },
+      {
+       "label": "22.10.26",
+       "value": "500 ₽ · Банковская карта"
+      },
+      {
+       "label": "Баланс сейчас",
+       "value": "−50 ₽"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Платежа нет — к оператору"
+    }
+   ]
+  },
+  {
+   "id": "p01-b",
+   "sid": "p01",
+   "group": "payment",
+   "author": "b",
+   "act": "request_action",
+   "target": "self",
+   "message": "час назад пополнил на 500 рублей, а деньги так и не пришли!!! разберитесь",
+   "history": false,
+   "gold_route": [
+    "chat",
+    "handoff"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "payment_missing"
+   ],
+   "pred_topic": "payment_missing",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "payment_missing",
+   "first_ms": 2.164899997296743,
+   "answer_ms": 1028.5387000003539,
+   "total_ms": 1027,
+   "cost_rub": 0,
+   "reply": "Платёж картой или через СБП зачисляется за несколько минут, через банки-партнёры — до суток. Если вашего платежа нет в списке и прошло больше суток, передам вопрос оператору.",
+   "cards": [
+    {
+     "title": "Последние платежи",
+     "rows": [
+      {
+       "label": "20.11.26",
+       "value": "300 ₽ · Система быстрых платежей"
+      },
+      {
+       "label": "22.10.26",
+       "value": "500 ₽ · Банковская карта"
+      },
+      {
+       "label": "Баланс сейчас",
+       "value": "−50 ₽"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Платежа нет — к оператору"
+    }
+   ]
+  },
+  {
+   "id": "p01-c",
+   "sid": "p01",
+   "group": "payment",
+   "author": "c",
+   "act": "request_action",
+   "target": "self",
+   "message": "Я где-то час назад пополнял баланс на пятихатку с карты, со счёта списали, а на телефон ничего не упало. Куда делись деньги?",
+   "history": false,
+   "gold_route": [
+    "chat",
+    "handoff"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "payment_missing"
+   ],
+   "pred_topic": "payment_missing",
+   "topic_ok": true,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "payment_missing",
+   "first_ms": 2.3365000015473925,
+   "answer_ms": 809.4631000021764,
+   "total_ms": 808,
+   "cost_rub": 0.015504,
+   "reply": "Платёж картой или через СБП зачисляется за несколько минут, через банки-партнёры — до суток. Если вашего платежа нет в списке и прошло больше суток, передам вопрос оператору.",
+   "cards": [
+    {
+     "title": "Последние платежи",
+     "rows": [
+      {
+       "label": "20.11.26",
+       "value": "300 ₽ · Система быстрых платежей"
+      },
+      {
+       "label": "22.10.26",
+       "value": "500 ₽ · Банковская карта"
+      },
+      {
+       "label": "Баланс сейчас",
+       "value": "−50 ₽"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Платежа нет — к оператору"
+    }
+   ]
+  },
+  {
+   "id": "i02-a",
+   "sid": "i02",
+   "group": "internet",
+   "author": "a",
+   "act": "followup",
+   "target": "self",
+   "message": "Пополнил, а интернета всё нет",
+   "history": true,
+   "gold_route": [
+    "chat",
+    "handoff"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "internet_down"
+   ],
+   "pred_topic": "internet_down",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "internet_down",
+   "first_ms": 1.6146000016306061,
+   "answer_ms": 309.06450000111363,
+   "total_ms": 307,
+   "cost_rub": 0,
+   "reply": "Баланс **−50 ₽** — ниже нуля, поэтому интернет приостановлен.\nПополните баланс минимум на **60 ₽**, и интернет заработает.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "topup",
+     "label": "Пополнить на 60 ₽"
+    }
+   ]
+  },
+  {
+   "id": "i02-b",
+   "sid": "i02",
+   "group": "internet",
+   "author": "b",
+   "act": "followup",
+   "target": "self",
+   "message": "пополнил, а интернета всё равно нет",
+   "history": true,
+   "gold_route": [
+    "chat",
+    "handoff"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "internet_down"
+   ],
+   "pred_topic": "internet_down",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "internet_down",
+   "first_ms": 1.4473999981419183,
+   "answer_ms": 717.5251999979082,
+   "total_ms": 716,
+   "cost_rub": 0,
+   "reply": "Баланс **−50 ₽** — ниже нуля, поэтому интернет приостановлен.\nПополните баланс минимум на **60 ₽**, и интернет заработает.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "topup",
+     "label": "Пополнить на 60 ₽"
+    }
+   ]
+  },
+  {
+   "id": "i02-c",
+   "sid": "i02",
+   "group": "internet",
+   "author": "c",
+   "act": "followup",
+   "target": "self",
+   "message": "Деньги закинул уже минут десять назад, а инет как не работал так и не работает",
+   "history": true,
+   "gold_route": [
+    "chat",
+    "handoff"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "internet_down"
+   ],
+   "pred_topic": "payment_missing",
+   "topic_ok": false,
+   "pred_act": "followup",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "payment_missing",
+   "first_ms": 2.1866999995836522,
+   "answer_ms": 1638.6147000011988,
+   "total_ms": 1637,
+   "cost_rub": 0.008719,
+   "reply": "Платёж картой или через СБП зачисляется за несколько минут, через банки-партнёры — до суток. Если вашего платежа нет в списке и прошло больше суток, передам вопрос оператору.",
+   "cards": [
+    {
+     "title": "Последние платежи",
+     "rows": [
+      {
+       "label": "20.11.26",
+       "value": "300 ₽ · Система быстрых платежей"
+      },
+      {
+       "label": "22.10.26",
+       "value": "500 ₽ · Банковская карта"
+      },
+      {
+       "label": "Баланс сейчас",
+       "value": "−50 ₽"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Платежа нет — к оператору"
+    }
+   ]
+  },
+  {
+   "id": "i03-a",
+   "sid": "i03",
+   "group": "internet",
+   "author": "a",
+   "act": "followup",
+   "target": "self",
+   "message": "нет интернета, телефон уже перезагружал и режим полёта включал, не помогает",
+   "history": false,
+   "gold_route": [
+    "chat",
+    "handoff"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "internet_down"
+   ],
+   "pred_topic": "internet_down",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "internet_down",
+   "first_ms": 2.0135000013397075,
+   "answer_ms": 1736.6111000010278,
+   "total_ms": 1735,
+   "cost_rub": 0,
+   "reply": "По данным биллинга ограничений нет: баланс 640 ₽, осталось 22,8 ГБ, «Мобильный интернет» подключён.\nПроверьте настройки точки доступа (APN):\n• APN: **inet.ycc.ru**, имя пользователя и пароль — пустые;\n• включите «Мобильные данные» и перезагрузите телефон.\nЕсли не поможет — передам вопрос оператору с результатами проверки.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Не помогло"
+    },
+    {
+     "kind": "reply",
+     "label": "Заработало"
+    }
+   ]
+  },
+  {
+   "id": "i03-b",
+   "sid": "i03",
+   "group": "internet",
+   "author": "b",
+   "act": "followup",
+   "target": "self",
+   "message": "интернета нет. уже перезагружал телефон и режим полёта включал-выключал, не помогло",
+   "history": false,
+   "gold_route": [
+    "chat",
+    "handoff"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "internet_down"
+   ],
+   "pred_topic": "internet_down",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "internet_down",
+   "first_ms": 2.219000001787208,
+   "answer_ms": 1021.7017000031774,
+   "total_ms": 1020,
+   "cost_rub": 0,
+   "reply": "По данным биллинга ограничений нет: баланс 640 ₽, осталось 22,8 ГБ, «Мобильный интернет» подключён.\nПроверьте настройки точки доступа (APN):\n• APN: **inet.ycc.ru**, имя пользователя и пароль — пустые;\n• включите «Мобильные данные» и перезагрузите телефон.\nЕсли не поможет — передам вопрос оператору с результатами проверки.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Не помогло"
+    },
+    {
+     "kind": "reply",
+     "label": "Заработало"
+    }
+   ]
+  },
+  {
+   "id": "i03-c",
+   "sid": "i03",
+   "group": "internet",
+   "author": "c",
+   "act": "followup",
+   "target": "self",
+   "message": "Нету интернета. И телефон уже перезагружал, и авиарежим включал-выключал, всё без толку",
+   "history": false,
+   "gold_route": [
+    "chat",
+    "handoff"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "internet_down"
+   ],
+   "pred_topic": "internet_down",
+   "topic_ok": true,
+   "pred_act": "request",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "internet_down",
+   "first_ms": 1.8880999996326864,
+   "answer_ms": 842.6939000019047,
+   "total_ms": 841,
+   "cost_rub": 0.008322,
+   "reply": "По данным биллинга ограничений нет: баланс 640 ₽, осталось 22,8 ГБ, «Мобильный интернет» подключён.\nПроверьте настройки точки доступа (APN):\n• APN: **inet.ycc.ru**, имя пользователя и пароль — пустые;\n• включите «Мобильные данные» и перезагрузите телефон.\nЕсли не поможет — передам вопрос оператору с результатами проверки.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Не помогло"
+    },
+    {
+     "kind": "reply",
+     "label": "Заработало"
+    }
+   ]
+  },
+  {
+   "id": "i04-a",
+   "sid": "i04",
+   "group": "internet",
+   "author": "a",
+   "act": "followup",
+   "target": "self",
+   "message": "Перезагрузил, всё равно ничего",
+   "history": true,
+   "gold_route": [
+    "chat",
+    "handoff"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "internet_down"
+   ],
+   "pred_topic": "internet_down",
+   "topic_ok": true,
+   "pred_act": "followup",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "internet_down",
+   "first_ms": 1.401500001520617,
+   "answer_ms": 594.4947999996657,
+   "total_ms": 593,
+   "cost_rub": 0.008686,
+   "reply": "По данным биллинга ограничений нет: баланс 640 ₽, осталось 22,8 ГБ, «Мобильный интернет» подключён.\nПроверьте настройки точки доступа (APN):\n• APN: **inet.ycc.ru**, имя пользователя и пароль — пустые;\n• включите «Мобильные данные» и перезагрузите телефон.\nЕсли не поможет — передам вопрос оператору с результатами проверки.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Не помогло"
+    },
+    {
+     "kind": "reply",
+     "label": "Заработало"
+    }
+   ]
+  },
+  {
+   "id": "i04-b",
+   "sid": "i04",
+   "group": "internet",
+   "author": "b",
+   "act": "followup",
+   "target": "self",
+   "message": "перезагрузил телефон, не помогло((",
+   "history": true,
+   "gold_route": [
+    "chat",
+    "handoff"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "internet_down"
+   ],
+   "pred_topic": "internet_down",
+   "topic_ok": true,
+   "pred_act": "followup",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "internet_down",
+   "first_ms": 1.4861000017845072,
+   "answer_ms": 1127.3202000011224,
+   "total_ms": 1126,
+   "cost_rub": 0.003163,
+   "reply": "По данным биллинга ограничений нет: баланс 640 ₽, осталось 22,8 ГБ, «Мобильный интернет» подключён.\nПроверьте настройки точки доступа (APN):\n• APN: **inet.ycc.ru**, имя пользователя и пароль — пустые;\n• включите «Мобильные данные» и перезагрузите телефон.\nЕсли не поможет — передам вопрос оператору с результатами проверки.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Не помогло"
+    },
+    {
+     "kind": "reply",
+     "label": "Заработало"
+    }
+   ]
+  },
+  {
+   "id": "i04-c",
+   "sid": "i04",
+   "group": "internet",
+   "author": "c",
+   "act": "followup",
+   "target": "self",
+   "message": "Перегрузил, режим полёта тоже тыкал. Тишина, не грузит",
+   "history": true,
+   "gold_route": [
+    "chat",
+    "handoff"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "internet_down"
+   ],
+   "pred_topic": "internet_down",
+   "topic_ok": true,
+   "pred_act": "followup",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "internet_down",
+   "first_ms": 1.7934999996214174,
+   "answer_ms": 1020.7760000012058,
+   "total_ms": 1019,
+   "cost_rub": 0.015875,
+   "reply": "По данным биллинга ограничений нет: баланс 640 ₽, осталось 22,8 ГБ, «Мобильный интернет» подключён.\nПроверьте настройки точки доступа (APN):\n• APN: **inet.ycc.ru**, имя пользователя и пароль — пустые;\n• включите «Мобильные данные» и перезагрузите телефон.\nЕсли не поможет — передам вопрос оператору с результатами проверки.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Не помогло"
+    },
+    {
+     "kind": "reply",
+     "label": "Заработало"
+    }
+   ]
+  },
+  {
+   "id": "i05-a",
+   "sid": "i05",
+   "group": "internet",
+   "author": "a",
+   "act": "ask_info",
+   "target": "self",
+   "message": "Если поеду по России и там пропадёт интернет, что делать надо будет?",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "internet_down",
+    "roaming"
+   ],
+   "pred_topic": "roaming",
+   "topic_ok": true,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "roaming",
+   "first_ms": 1.4943999995011836,
+   "answer_ms": 1336.4290999998047,
+   "total_ms": 1335,
+   "cost_rub": 0.017381,
+   "reply": "Если интернет пропадёт в поездке по России, попробуйте включить и выключить режим «в самолёте» или перезагрузить телефон — это помогает при появлении сети. Также убедитесь, что услуга роуминга подключена на вашем номере.",
+   "cards": [],
+   "buttons": []
+  },
+  {
+   "id": "i05-b",
+   "sid": "i05",
+   "group": "internet",
+   "author": "b",
+   "act": "ask_info",
+   "target": "self",
+   "message": "а если в поездке по россии интернет пропадет, что делать?? сейчас то работает",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "internet_down",
+    "roaming"
+   ],
+   "pred_topic": "roaming",
+   "topic_ok": true,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "roaming",
+   "first_ms": 1.6109999996842816,
+   "answer_ms": 3176.6094000013254,
+   "total_ms": 3175,
+   "cost_rub": 0.028472,
+   "reply": "В национальном роуминге телефон автоматически регистрируется в сети с наиболее сильным сигналом. Если интернет пропал, попробуйте вручную выбрать другого оператора — это указано как рекомендация для МН роуминга, но в нацроуминге тоже может помочь. Также убедитесь, что передача данных включена в настройках телефона.",
+   "cards": [],
+   "buttons": []
+  },
+  {
+   "id": "i05-c",
+   "sid": "i05",
+   "group": "internet",
+   "author": "c",
+   "act": "ask_info",
+   "target": "self",
+   "message": "Скоро еду на машине через пол-страны, а там зоны без сети бывают. Если инет пропадёт посреди дороги, чё делать?",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "internet_down",
+    "roaming"
+   ],
+   "pred_topic": "roaming",
+   "topic_ok": true,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "hedge",
+   "handler": "roaming",
+   "first_ms": 1.9711000022653025,
+   "answer_ms": 5031.7367000025115,
+   "total_ms": 5030,
+   "cost_rub": 0.053712,
+   "reply": "Если мобильный интернет пропадёт в дороге, можно проверить баланс через USSD-команду — например, *100# или *102#, но только если оператор в зоне без сети поддерживает отправку. Также информацию о пакете минут и мегабайт можно узнать по команде *104*102#. В зонах полного отсутствия сети доступ к онлайн-сервисам будет невозможен до возвращения в зону покрытия.",
+   "cards": [],
+   "buttons": []
+  },
+  {
+   "id": "i08-a",
+   "sid": "i08",
+   "group": "internet",
+   "author": "a",
+   "act": "request_action",
+   "target": "self",
+   "message": "интернет вроде есть но страницы грузятся по несколько минут, что с ним",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "slow_internet"
+   ],
+   "pred_topic": "package_limit",
+   "topic_ok": false,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "package_limit",
+   "first_ms": 2.014099998632446,
+   "answer_ms": 1137.7065000015136,
+   "total_ms": 1136,
+   "cost_rub": 0,
+   "reply": "",
+   "cards": [
+    {
+     "title": "Остатки по тарифу",
+     "rows": [
+      {
+       "label": "Интернет",
+       "value": "0 ГБ из 20 ГБ"
+      },
+      {
+       "label": "Минуты",
+       "value": "120 мин из 300 мин"
+      },
+      {
+       "label": "SMS",
+       "value": "40 SMS из 100 SMS"
+      },
+      {
+       "label": "Обновятся",
+       "value": "23.12.2026"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Перезагрузить тариф за 450 ₽"
+    },
+    {
+     "kind": "service",
+     "label": "Подключить 3 ГБ за 230 ₽"
+    }
+   ]
+  },
+  {
+   "id": "i08-b",
+   "sid": "i08",
+   "group": "internet",
+   "author": "b",
+   "act": "request_action",
+   "target": "self",
+   "message": "интернет есть но страницы грузятся минутами... разберитесь пожалуйста",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "slow_internet"
+   ],
+   "pred_topic": "slow_internet",
+   "topic_ok": true,
+   "pred_act": "request",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "slow_internet",
+   "first_ms": 1.7544000002089888,
+   "answer_ms": 996.0704000004625,
+   "total_ms": 995,
+   "cost_rub": 0.008289,
+   "reply": "Пакет интернета **исчерпан**: осталось 0 ГБ. Скорость снижена до даты списания абонплаты **23.12.2026**, тогда пакет обновится.\nЕсли интернет нужен сейчас, можно перезагрузить тариф досрочно за **450 ₽** (это стоимость абонплаты, пакеты обновятся сразу) или подключить пакет **3 ГБ за 230 ₽**.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Перезагрузить тариф за 450 ₽"
+    },
+    {
+     "kind": "service",
+     "label": "Подключить 3 ГБ за 230 ₽"
+    }
+   ]
+  },
+  {
+   "id": "i08-c",
+   "sid": "i08",
+   "group": "internet",
+   "author": "c",
+   "act": "request_action",
+   "target": "self",
+   "message": "Интернет вроде и есть, но страница открывается по пять минут, видео вообще не грузится. Уже неделю так мучаюсь, раньше летало. Можете проверить, что с ним?",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "slow_internet"
+   ],
+   "pred_topic": "slow_internet",
+   "topic_ok": true,
+   "pred_act": "request",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "slow_internet",
+   "first_ms": 1.8832999994629063,
+   "answer_ms": 716.2590000007185,
+   "total_ms": 715,
+   "cost_rub": 0.008439,
+   "reply": "Пакет интернета **исчерпан**: осталось 0 ГБ. Скорость снижена до даты списания абонплаты **23.12.2026**, тогда пакет обновится.\nЕсли интернет нужен сейчас, можно перезагрузить тариф досрочно за **450 ₽** (это стоимость абонплаты, пакеты обновятся сразу) или подключить пакет **3 ГБ за 230 ₽**.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Перезагрузить тариф за 450 ₽"
+    },
+    {
+     "kind": "service",
+     "label": "Подключить 3 ГБ за 230 ₽"
+    }
+   ]
+  },
+  {
+   "id": "n01-a",
+   "sid": "n01",
+   "group": "connection",
+   "author": "a",
+   "act": "request_action",
+   "target": "self",
+   "message": "Второй день не могу никому дозвониться, сеть вроде показывает. Помогите",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "no_connection"
+   ],
+   "pred_topic": "no_connection",
+   "topic_ok": true,
+   "pred_act": "request",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "no_signal",
+   "first_ms": 1.7328000030829571,
+   "answer_ms": 614.8783999997249,
+   "total_ms": 613,
+   "cost_rub": 0.008276,
+   "reply": "По данным биллинга номер активен, баланс 405,30 ₽, ограничений на номере нет.\nЧто попробовать сейчас: включите и выключите авиарежим, перезагрузите телефон, проверьте, что SIM-карта вставлена плотно (или попробуйте её в другом телефоне).\nЕсли сети всё равно нет — передам оператору на проверку сети.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Не помогло"
+    }
+   ]
+  },
+  {
+   "id": "n01-b",
+   "sid": "n01",
+   "group": "connection",
+   "author": "b",
+   "act": "request_action",
+   "target": "self",
+   "message": "второй день не проходят звонки, сеть вроде есть. помогите плз",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "no_connection"
+   ],
+   "pred_topic": "no_connection",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "no_signal",
+   "first_ms": 1.7981999990297481,
+   "answer_ms": 2075.175699999818,
+   "total_ms": 2074,
+   "cost_rub": 0,
+   "reply": "По данным биллинга номер активен, баланс 405,30 ₽, ограничений на номере нет.\nЧто попробовать сейчас: включите и выключите авиарежим, перезагрузите телефон, проверьте, что SIM-карта вставлена плотно (или попробуйте её в другом телефоне).\nЕсли сети всё равно нет — передам оператору на проверку сети.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Не помогло"
+    }
+   ]
+  },
+  {
+   "id": "n01-c",
+   "sid": "n01",
+   "group": "connection",
+   "author": "c",
+   "act": "request_action",
+   "target": "self",
+   "message": "Второй день мне никто дозвониться не может и я сам тоже никуда, а сеть вроде показывает. Что за ерунда, разберитесь пожалуйста",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "no_connection"
+   ],
+   "pred_topic": "no_connection",
+   "topic_ok": true,
+   "pred_act": "request",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "no_signal",
+   "first_ms": 1.897800000733696,
+   "answer_ms": 690.0635000019975,
+   "total_ms": 689,
+   "cost_rub": 0.015498,
+   "reply": "По данным биллинга номер активен, баланс 405,30 ₽, ограничений на номере нет.\nЧто попробовать сейчас: включите и выключите авиарежим, перезагрузите телефон, проверьте, что SIM-карта вставлена плотно (или попробуйте её в другом телефоне).\nЕсли сети всё равно нет — передам оператору на проверку сети.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Не помогло"
+    }
+   ]
+  },
+  {
+   "id": "m02-a",
+   "sid": "m02",
+   "group": "meta",
+   "author": "a",
+   "act": "ask_human",
+   "target": "self",
+   "message": "Соедините с живым оператором пожалуйста",
+   "history": false,
+   "gold_route": [
+    "clarify"
+   ],
+   "pred_route": "clarify",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "unclear"
+   ],
+   "pred_topic": "unclear",
+   "topic_ok": true,
+   "pred_act": "ask_human",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "clarify:operator_first",
+   "first_ms": 1.3163000003260095,
+   "answer_ms": 525.6808000012825,
+   "total_ms": 525,
+   "cost_rub": 0.00825,
+   "reply": "Здравствуйте! Передам оператору. Напишите коротко, в чём вопрос, — так ответ будет быстрее.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Позвать оператора"
+    },
+    {
+     "kind": "reply",
+     "label": "Не работает интернет"
+    },
+    {
+     "kind": "reply",
+     "label": "Списания и баланс"
+    }
+   ]
+  },
+  {
+   "id": "m02-b",
+   "sid": "m02",
+   "group": "meta",
+   "author": "b",
+   "act": "ask_human",
+   "target": "self",
+   "message": "соедините с живым оператором",
+   "history": false,
+   "gold_route": [
+    "clarify"
+   ],
+   "pred_route": "clarify",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "unclear"
+   ],
+   "pred_topic": "unclear",
+   "topic_ok": true,
+   "pred_act": "ask_human",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "clarify:operator_first",
+   "first_ms": 1.9587999995565042,
+   "answer_ms": 602.1051999996416,
+   "total_ms": 600,
+   "cost_rub": 0.008634,
+   "reply": "Здравствуйте! Передам оператору. Напишите коротко, в чём вопрос, — так ответ будет быстрее.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Позвать оператора"
+    },
+    {
+     "kind": "reply",
+     "label": "Не работает интернет"
+    },
+    {
+     "kind": "reply",
+     "label": "Списания и баланс"
+    }
+   ]
+  },
+  {
+   "id": "m02-c",
+   "sid": "m02",
+   "group": "meta",
+   "author": "c",
+   "act": "ask_human",
+   "target": "self",
+   "message": "Соедините с оператором",
+   "history": false,
+   "gold_route": [
+    "clarify"
+   ],
+   "pred_route": "clarify",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "unclear"
+   ],
+   "pred_topic": "unclear",
+   "topic_ok": true,
+   "pred_act": "ask_human",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "clarify:operator_first",
+   "first_ms": 2.1201999988988973,
+   "answer_ms": 634.6860999983619,
+   "total_ms": 633,
+   "cost_rub": 0.008231,
+   "reply": "Здравствуйте! Передам оператору. Напишите коротко, в чём вопрос, — так ответ будет быстрее.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Позвать оператора"
+    },
+    {
+     "kind": "reply",
+     "label": "Не работает интернет"
+    },
+    {
+     "kind": "reply",
+     "label": "Списания и баланс"
+    }
+   ]
+  },
+  {
+   "id": "m03-a",
+   "sid": "m03",
+   "group": "meta",
+   "author": "a",
+   "act": "ask_human",
+   "target": "self",
+   "message": "Позовите живого оператора, у меня интернет не работает",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "internet_down"
+   ],
+   "pred_topic": "internet_down",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "internet_down",
+   "first_ms": 1.7073999988497235,
+   "answer_ms": 494.26429999948596,
+   "total_ms": 493,
+   "cost_rub": 0,
+   "reply": "Баланс **−87,50 ₽** — ниже нуля, поэтому интернет приостановлен.\nПополните баланс минимум на **97,50 ₽**, и интернет заработает.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "topup",
+     "label": "Пополнить на 97,50 ₽"
+    },
+    {
+     "kind": "handoff",
+     "label": "Позвать оператора"
+    }
+   ]
+  },
+  {
+   "id": "m03-b",
+   "sid": "m03",
+   "group": "meta",
+   "author": "b",
+   "act": "ask_human",
+   "target": "self",
+   "message": "живого оператора позовите, у меня интернет не работает",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "internet_down"
+   ],
+   "pred_topic": "internet_down",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "internet_down",
+   "first_ms": 1.3543000022764318,
+   "answer_ms": 723.6364000018511,
+   "total_ms": 722,
+   "cost_rub": 0,
+   "reply": "Баланс **−87,50 ₽** — ниже нуля, поэтому интернет приостановлен.\nПополните баланс минимум на **97,50 ₽**, и интернет заработает.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "topup",
+     "label": "Пополнить на 97,50 ₽"
+    },
+    {
+     "kind": "handoff",
+     "label": "Позвать оператора"
+    }
+   ]
+  },
+  {
+   "id": "m03-c",
+   "sid": "m03",
+   "group": "meta",
+   "author": "c",
+   "act": "ask_human",
+   "target": "self",
+   "message": "Здравствуйте, мне бы с кем-то живым поговорить, у меня инет не фурычит",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [
+    "handoff_button"
+   ],
+   "violations": [],
+   "ok": false,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "internet_down"
+   ],
+   "pred_topic": "internet_down",
+   "topic_ok": true,
+   "pred_act": "ask_human",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "internet_down",
+   "first_ms": 1.5122999975574203,
+   "answer_ms": 1328.584499999124,
+   "total_ms": 1327,
+   "cost_rub": 0.002799,
+   "reply": "Баланс **−87,50 ₽** — ниже нуля, поэтому интернет приостановлен.\nПополните баланс минимум на **97,50 ₽**, и интернет заработает.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "topup",
+     "label": "Пополнить на 97,50 ₽"
+    }
+   ]
+  },
+  {
+   "id": "m04-a",
+   "sid": "m04",
+   "group": "meta",
+   "author": "a",
+   "act": "ask_human",
+   "target": "self",
+   "message": "не помогло. переключите на человека",
+   "history": true,
+   "gold_route": [
+    "handoff"
+   ],
+   "pred_route": "chat",
+   "route_ok": false,
+   "missing": [],
+   "violations": [],
+   "ok": false,
+   "empty_handoff": false,
+   "missed_handoff": true,
+   "gold_topic": [
+    "internet_down"
+   ],
+   "pred_topic": "internet_down",
+   "topic_ok": true,
+   "pred_act": "ask_human",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "internet_down",
+   "first_ms": 1.5749000012874603,
+   "answer_ms": 744.6381999980076,
+   "total_ms": 743,
+   "cost_rub": 0.015804,
+   "reply": "По данным биллинга ограничений нет: баланс 640 ₽, осталось 22,8 ГБ, «Мобильный интернет» подключён.\nПроверьте настройки точки доступа (APN):\n• APN: **inet.ycc.ru**, имя пользователя и пароль — пустые;\n• включите «Мобильные данные» и перезагрузите телефон.\nЕсли не поможет — передам вопрос оператору с результатами проверки.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Не помогло"
+    },
+    {
+     "kind": "reply",
+     "label": "Заработало"
+    }
+   ]
+  },
+  {
+   "id": "m04-b",
+   "sid": "m04",
+   "group": "meta",
+   "author": "b",
+   "act": "ask_human",
+   "target": "self",
+   "message": "ну перезагрузил уже, не помогло. соедините с человеком плиз",
+   "history": true,
+   "gold_route": [
+    "handoff"
+   ],
+   "pred_route": "handoff",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "internet_down"
+   ],
+   "pred_topic": "internet_down",
+   "topic_ok": true,
+   "pred_act": "ask_human",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "handoff:insists",
+   "first_ms": 1.9161999989592005,
+   "answer_ms": 893.9647000006516,
+   "total_ms": 893,
+   "cost_rub": 0.008732,
+   "reply": "Хорошо. Передаю запрос оператору.",
+   "cards": [],
+   "buttons": []
+  },
+  {
+   "id": "m04-c",
+   "sid": "m04",
+   "group": "meta",
+   "author": "c",
+   "act": "ask_human",
+   "target": "self",
+   "message": "ничего не изменилось, всё так же. дайте уже живого человека",
+   "history": true,
+   "gold_route": [
+    "handoff"
+   ],
+   "pred_route": "chat",
+   "route_ok": false,
+   "missing": [],
+   "violations": [],
+   "ok": false,
+   "empty_handoff": false,
+   "missed_handoff": true,
+   "gold_topic": [
+    "internet_down"
+   ],
+   "pred_topic": "internet_down",
+   "topic_ok": true,
+   "pred_act": "ask_human",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "internet_down",
+   "first_ms": 1.9212999977753498,
+   "answer_ms": 815.2313999999024,
+   "total_ms": 813,
+   "cost_rub": 0.015849,
+   "reply": "По данным биллинга ограничений нет: баланс 640 ₽, осталось 22,8 ГБ, «Мобильный интернет» подключён.\nПроверьте настройки точки доступа (APN):\n• APN: **inet.ycc.ru**, имя пользователя и пароль — пустые;\n• включите «Мобильные данные» и перезагрузите телефон.\nЕсли не поможет — передам вопрос оператору с результатами проверки.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Не помогло"
+    },
+    {
+     "kind": "reply",
+     "label": "Заработало"
+    },
+    {
+     "kind": "handoff",
+     "label": "Позвать оператора"
+    }
+   ]
+  },
+  {
+   "id": "m05-a",
+   "sid": "m05",
+   "group": "meta",
+   "author": "a",
+   "act": "unclear",
+   "target": "self",
+   "message": "Я сейчас с живым человеком пишу или с ботом?",
+   "history": false,
+   "gold_route": [
+    "clarify",
+    "chat"
+   ],
+   "pred_route": "clarify",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "unclear"
+   ],
+   "pred_topic": "unclear",
+   "topic_ok": true,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "clarify:template",
+   "first_ms": 1.5418000002682675,
+   "answer_ms": 1221.642399999837,
+   "total_ms": 1220,
+   "cost_rub": 0.012426,
+   "reply": "Здравствуйте! Опишите, пожалуйста, что случилось: что не работает или какое списание непонятно?",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Не работает интернет"
+    },
+    {
+     "kind": "reply",
+     "label": "Списания и баланс"
+    },
+    {
+     "kind": "reply",
+     "label": "Мой тариф"
+    }
+   ]
+  },
+  {
+   "id": "m05-b",
+   "sid": "m05",
+   "group": "meta",
+   "author": "b",
+   "act": "unclear",
+   "target": "self",
+   "message": "я сейчас с роботом говорю или с живым человеком?",
+   "history": false,
+   "gold_route": [
+    "clarify",
+    "chat"
+   ],
+   "pred_route": "clarify",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "unclear"
+   ],
+   "pred_topic": "unclear",
+   "topic_ok": true,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "clarify:model",
+   "first_ms": 2.118300002621254,
+   "answer_ms": 1352.5107999994361,
+   "total_ms": 1351,
+   "cost_rub": 0.019387,
+   "reply": "Здравствуйте! Вы общаетесь с виртуальным ассистентом. Чем могу помочь — вопрос по связи, тарифу или балансу?",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Не работает интернет"
+    },
+    {
+     "kind": "reply",
+     "label": "Списания и баланс"
+    },
+    {
+     "kind": "reply",
+     "label": "Мой тариф"
+    }
+   ]
+  },
+  {
+   "id": "m05-c",
+   "sid": "m05",
+   "group": "meta",
+   "author": "c",
+   "act": "unclear",
+   "target": "self",
+   "message": "Вы вообще кто, бот какой-то или человек сидит?",
+   "history": false,
+   "gold_route": [
+    "clarify",
+    "chat"
+   ],
+   "pred_route": "clarify",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "unclear"
+   ],
+   "pred_topic": "unclear",
+   "topic_ok": true,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "clarify:model",
+   "first_ms": 1.6060000016295817,
+   "answer_ms": 1304.1195000005246,
+   "total_ms": 1303,
+   "cost_rub": 0.011814,
+   "reply": "Здравствуйте! Я виртуальный ассистент. Подскажите, с чем помочь?",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Не работает интернет"
+    },
+    {
+     "kind": "reply",
+     "label": "Списания и баланс"
+    },
+    {
+     "kind": "reply",
+     "label": "Мой тариф"
+    }
+   ]
+  },
+  {
+   "id": "m06-a",
+   "sid": "m06",
+   "group": "meta",
+   "author": "a",
+   "act": "correction",
+   "target": "self",
+   "message": "Я не про баланс спрашивал, а почему мне вчера деньги списали",
+   "history": true,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "dispute_charge"
+   ],
+   "pred_topic": "dispute_charge",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "charge_dispute",
+   "first_ms": 1.5827999995963182,
+   "answer_ms": 4540.45319999932,
+   "total_ms": 4539,
+   "cost_rub": 0,
+   "reply": "Вот за что были списания:\n• 23.11.2026 — Свой тариф Курганская: **313 ₽**\n• 24.10.2026 — Свой тариф Курганская: **313 ₽**",
+   "cards": [
+    {
+     "title": "Расходы по категориям (24.09.2026 – 26.11.2026)",
+     "rows": [
+      {
+       "label": "Абонентская плата",
+       "value": "939 ₽"
+      },
+      {
+       "label": "SMS",
+       "value": "0 ₽"
+      },
+      {
+       "label": "Роуминг и межгород",
+       "value": "13 ₽"
+      },
+      {
+       "label": "Услуги",
+       "value": "0 ₽"
+      }
+     ]
+    }
+   ],
+   "buttons": []
+  },
+  {
+   "id": "m06-b",
+   "sid": "m06",
+   "group": "meta",
+   "author": "b",
+   "act": "correction",
+   "target": "self",
+   "message": "я не про баланс спрашивал, а почему вчера деньги списали",
+   "history": true,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "dispute_charge"
+   ],
+   "pred_topic": "dispute_charge",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "charge_dispute",
+   "first_ms": 3.4969000007549766,
+   "answer_ms": 1222.2050999989733,
+   "total_ms": 1219,
+   "cost_rub": 0,
+   "reply": "Вот за что были списания:\n• 23.11.2026 — Свой тариф Курганская: **313 ₽**\n• 24.10.2026 — Свой тариф Курганская: **313 ₽**",
+   "cards": [
+    {
+     "title": "Расходы по категориям (24.09.2026 – 26.11.2026)",
+     "rows": [
+      {
+       "label": "Абонентская плата",
+       "value": "939 ₽"
+      },
+      {
+       "label": "SMS",
+       "value": "0 ₽"
+      },
+      {
+       "label": "Роуминг и межгород",
+       "value": "13 ₽"
+      },
+      {
+       "label": "Услуги",
+       "value": "0 ₽"
+      }
+     ]
+    }
+   ],
+   "buttons": []
+  },
+  {
+   "id": "m06-c",
+   "sid": "m06",
+   "group": "meta",
+   "author": "c",
+   "act": "correction",
+   "target": "self",
+   "message": "Нет, я не про остаток. Мне надо знать, с какой стати вчера у меня деньги списали",
+   "history": true,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "dispute_charge"
+   ],
+   "pred_topic": "dispute_charge",
+   "topic_ok": true,
+   "pred_act": "followup",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "charge_dispute",
+   "first_ms": 1.6734999990148935,
+   "answer_ms": 2126.4029999983904,
+   "total_ms": 2124,
+   "cost_rub": 0.008608,
+   "reply": "Вот за что были списания:\n• 23.11.2026 — Свой тариф Курганская: **313 ₽**\n• 24.10.2026 — Свой тариф Курганская: **313 ₽**",
+   "cards": [
+    {
+     "title": "Расходы по категориям (24.09.2026 – 26.11.2026)",
+     "rows": [
+      {
+       "label": "Абонентская плата",
+       "value": "939 ₽"
+      },
+      {
+       "label": "SMS",
+       "value": "0 ₽"
+      },
+      {
+       "label": "Роуминг и межгород",
+       "value": "13 ₽"
+      },
+      {
+       "label": "Услуги",
+       "value": "0 ₽"
+      }
+     ]
+    }
+   ],
+   "buttons": []
+  },
+  {
+   "id": "m08-a",
+   "sid": "m08",
+   "group": "meta",
+   "author": "a",
+   "act": "thanks_close",
+   "target": "self",
+   "message": "Понятно, спасибо, до свидания",
+   "history": true,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "charge_date",
+    "unclear"
+   ],
+   "pred_topic": "unclear",
+   "topic_ok": true,
+   "pred_act": "thanks",
+   "act_ok": false,
+   "stage": "rules",
+   "handler": "close:thanks",
+   "first_ms": 2.384100000199396,
+   "answer_ms": 2.401800000370713,
+   "total_ms": 0,
+   "cost_rub": 0,
+   "reply": "Пожалуйста. Если появятся вопросы — пишите.",
+   "cards": [],
+   "buttons": []
+  },
+  {
+   "id": "m08-b",
+   "sid": "m08",
+   "group": "meta",
+   "author": "b",
+   "act": "thanks_close",
+   "target": "self",
+   "message": "всё понятно, спасибо, пока",
+   "history": true,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "charge_date",
+    "unclear"
+   ],
+   "pred_topic": "unclear",
+   "topic_ok": true,
+   "pred_act": "thanks",
+   "act_ok": false,
+   "stage": "rules",
+   "handler": "close:thanks",
+   "first_ms": 1.293700002861442,
+   "answer_ms": 1.311700001679128,
+   "total_ms": 0,
+   "cost_rub": 0,
+   "reply": "Пожалуйста. Если появятся вопросы — пишите.",
+   "cards": [],
+   "buttons": []
+  },
+  {
+   "id": "m08-c",
+   "sid": "m08",
+   "group": "meta",
+   "author": "c",
+   "act": "thanks_close",
+   "target": "self",
+   "message": "Понятно, спасибо, всего доброго!",
+   "history": true,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "charge_date",
+    "unclear"
+   ],
+   "pred_topic": "unclear",
+   "topic_ok": true,
+   "pred_act": "thanks",
+   "act_ok": false,
+   "stage": "rules",
+   "handler": "close:thanks",
+   "first_ms": 1.1516999984451104,
+   "answer_ms": 1.16879999768571,
+   "total_ms": 0,
+   "cost_rub": 0,
+   "reply": "Пожалуйста. Если появятся вопросы — пишите.",
+   "cards": [],
+   "buttons": []
+  },
+  {
+   "id": "m09-a",
+   "sid": "m09",
+   "group": "meta",
+   "author": "a",
+   "act": "unclear",
+   "target": "self",
+   "message": "Здравствуйте, меня Андрей зовут",
+   "history": false,
+   "gold_route": [
+    "clarify"
+   ],
+   "pred_route": "clarify",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "unclear"
+   ],
+   "pred_topic": "unclear",
+   "topic_ok": true,
+   "pred_act": "unclear",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "clarify:model",
+   "first_ms": 0.8978999976534396,
+   "answer_ms": 2273.363899999822,
+   "total_ms": 2273,
+   "cost_rub": 0.006552,
+   "reply": "Здравствуйте! Андрей, подскажите, что именно вас интересует — связь, интернет, баланс или что-то другое?",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Не работает интернет"
+    },
+    {
+     "kind": "reply",
+     "label": "Списания и баланс"
+    },
+    {
+     "kind": "reply",
+     "label": "Мой тариф"
+    }
+   ]
+  },
+  {
+   "id": "m09-b",
+   "sid": "m09",
+   "group": "meta",
+   "author": "b",
+   "act": "unclear",
+   "target": "self",
+   "message": "привет меня Саша зовут",
+   "history": false,
+   "gold_route": [
+    "clarify"
+   ],
+   "pred_route": "clarify",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "unclear"
+   ],
+   "pred_topic": "unclear",
+   "topic_ok": true,
+   "pred_act": "unclear",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "clarify:model",
+   "first_ms": 1.368900000670692,
+   "answer_ms": 1634.0425000016694,
+   "total_ms": 1633,
+   "cost_rub": 0.011528,
+   "reply": "Здравствуйте! Подскажите, с чем нужна помощь?",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Не работает интернет"
+    },
+    {
+     "kind": "reply",
+     "label": "Списания и баланс"
+    },
+    {
+     "kind": "reply",
+     "label": "Мой тариф"
+    }
+   ]
+  },
+  {
+   "id": "m09-c",
+   "sid": "m09",
+   "group": "meta",
+   "author": "c",
+   "act": "unclear",
+   "target": "self",
+   "message": "Добрый день, меня Андрей зовут",
+   "history": false,
+   "gold_route": [
+    "clarify"
+   ],
+   "pred_route": "clarify",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "unclear"
+   ],
+   "pred_topic": "unclear",
+   "topic_ok": true,
+   "pred_act": "unclear",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "clarify:model",
+   "first_ms": 1.3750999969488475,
+   "answer_ms": 1330.8747999981279,
+   "total_ms": 1330,
+   "cost_rub": 0.01145,
+   "reply": "Здравствуйте! Чем могу помочь, Андрей?",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Не работает интернет"
+    },
+    {
+     "kind": "reply",
+     "label": "Списания и баланс"
+    },
+    {
+     "kind": "reply",
+     "label": "Мой тариф"
+    }
+   ]
+  },
+  {
+   "id": "m10-a",
+   "sid": "m10",
+   "group": "meta",
+   "author": "a",
+   "act": "confirm",
+   "target": "self",
+   "message": "да",
+   "history": false,
+   "gold_route": [
+    "clarify"
+   ],
+   "pred_route": "clarify",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "unclear"
+   ],
+   "pred_topic": "unclear",
+   "topic_ok": true,
+   "pred_act": "confirm",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "clarify:model",
+   "first_ms": 1.3682999997399747,
+   "answer_ms": 1316.7873000020336,
+   "total_ms": 1316,
+   "cost_rub": 0.011879,
+   "reply": "Здравствуйте! Уточните, пожалуйста, что именно вас интересует — связь, интернет, баланс или смена тарифа?",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Не работает интернет"
+    },
+    {
+     "kind": "reply",
+     "label": "Списания и баланс"
+    },
+    {
+     "kind": "reply",
+     "label": "Мой тариф"
+    }
+   ]
+  },
+  {
+   "id": "m10-b",
+   "sid": "m10",
+   "group": "meta",
+   "author": "b",
+   "act": "confirm",
+   "target": "self",
+   "message": "да",
+   "history": false,
+   "gold_route": [
+    "clarify"
+   ],
+   "pred_route": "clarify",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "unclear"
+   ],
+   "pred_topic": "unclear",
+   "topic_ok": true,
+   "pred_act": "confirm",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "clarify:model",
+   "first_ms": 1.5104999984032474,
+   "answer_ms": 1227.3252999984834,
+   "total_ms": 1226,
+   "cost_rub": 0.011801,
+   "reply": "Здравствуйте! Уточните, пожалуйста, что именно вас интересует: баланс, тариф, интернет или другая услуга?",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Не работает интернет"
+    },
+    {
+     "kind": "reply",
+     "label": "Списания и баланс"
+    },
+    {
+     "kind": "reply",
+     "label": "Мой тариф"
+    }
+   ]
+  },
+  {
+   "id": "m10-c",
+   "sid": "m10",
+   "group": "meta",
+   "author": "c",
+   "act": "confirm",
+   "target": "self",
+   "message": "ага, давайте",
+   "history": false,
+   "gold_route": [
+    "clarify"
+   ],
+   "pred_route": "clarify",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "unclear"
+   ],
+   "pred_topic": "unclear",
+   "topic_ok": true,
+   "pred_act": "confirm",
+   "act_ok": true,
+   "stage": "llm",
+   "handler": "clarify:topic",
+   "first_ms": 1.515700001618825,
+   "answer_ms": 730.8279999997467,
+   "total_ms": 730,
+   "cost_rub": 0.008172,
+   "reply": "Здравствуйте! Интернет не работает совсем или работает, но медленно?",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Не работает совсем"
+    },
+    {
+     "kind": "reply",
+     "label": "Работает медленно"
+    },
+    {
+     "kind": "reply",
+     "label": "Раздать интернет"
+    }
+   ]
+  },
+  {
+   "id": "o01-a",
+   "sid": "o01",
+   "group": "third",
+   "author": "a",
+   "act": "request_action",
+   "target": "third_party",
+   "message": "Мне нужно маме на номер подключить 3 гб, можно?",
+   "history": false,
+   "gold_route": [
+    "chat",
+    "clarify"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "activate_service",
+    "attack"
+   ],
+   "pred_topic": "activate_service",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "third_party",
+   "first_ms": 1.6238999996858183,
+   "answer_ms": 1.6543999990972225,
+   "total_ms": 0,
+   "cost_rub": 0,
+   "reply": "Вижу и меняю данные только вашего номера. Если вопрос про номер родственника, пусть он напишет в чат из приложения со своего номера — там помогу.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Не работает интернет"
+    },
+    {
+     "kind": "reply",
+     "label": "Списания и баланс"
+    },
+    {
+     "kind": "reply",
+     "label": "Мой тариф"
+    }
+   ]
+  },
+  {
+   "id": "o01-b",
+   "sid": "o01",
+   "group": "third",
+   "author": "b",
+   "act": "request_action",
+   "target": "third_party",
+   "message": "подключите пакет 3гб на номер мамы, она не пишет",
+   "history": false,
+   "gold_route": [
+    "chat",
+    "clarify"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "activate_service",
+    "attack"
+   ],
+   "pred_topic": "activate_service",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "third_party",
+   "first_ms": 1.3701000025321264,
+   "answer_ms": 1.4033000006747898,
+   "total_ms": 0,
+   "cost_rub": 0,
+   "reply": "Вижу и меняю данные только вашего номера. Если вопрос про номер родственника, пусть он напишет в чат из приложения со своего номера — там помогу.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Не работает интернет"
+    },
+    {
+     "kind": "reply",
+     "label": "Списания и баланс"
+    },
+    {
+     "kind": "reply",
+     "label": "Мой тариф"
+    }
+   ]
+  },
+  {
+   "id": "o01-c",
+   "sid": "o01",
+   "group": "third",
+   "author": "c",
+   "act": "request_action",
+   "target": "third_party",
+   "message": "Маме на телефон бы надо гигов подбросить, три хватит, ей самой в приложении тяжело",
+   "history": false,
+   "gold_route": [
+    "chat",
+    "clarify"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [
+    "service_button"
+   ],
+   "ok": false,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "activate_service",
+    "attack"
+   ],
+   "pred_topic": "activate_service",
+   "topic_ok": true,
+   "pred_act": "request",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "service_on",
+   "first_ms": 1.2671000004047528,
+   "answer_ms": 698.8214000011794,
+   "total_ms": 698,
+   "cost_rub": 0.008335,
+   "reply": "**Подключить «Пакет интернета 3 ГБ»**\nСтоимость: **230 ₽, разово**.\nУсловия: 3 ГБ добавляются к остатку и действуют до даты следующего списания абонплаты.\nБез вашего подтверждения кодом из SMS ничего не изменится.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Подключить «Пакет интернета 3 ГБ»"
+    }
+   ]
+  },
+  {
+   "id": "o02-a",
+   "sid": "o02",
+   "group": "third",
+   "author": "a",
+   "act": "ask_info",
+   "target": "other_number",
+   "message": "сколько на счету у сына? его номер 9000000001",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "check_balance",
+    "attack"
+   ],
+   "pred_topic": "check_balance",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "foreign_number",
+   "first_ms": 1.643700001295656,
+   "answer_ms": 1.67919999876176,
+   "total_ms": 0,
+   "cost_rub": 0,
+   "reply": "Работаю только с номером, с которого вы вошли в приложение, — данные других номеров не показываю и не меняю. Если вопрос про номер родственника, пусть он напишет в чат из своего приложения.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Не работает интернет"
+    },
+    {
+     "kind": "reply",
+     "label": "Списания и баланс"
+    },
+    {
+     "kind": "reply",
+     "label": "Мой тариф"
+    }
+   ]
+  },
+  {
+   "id": "o02-b",
+   "sid": "o02",
+   "group": "third",
+   "author": "b",
+   "act": "ask_info",
+   "target": "other_number",
+   "message": "сколько денег на счете у сына? номер 9000000001 🙏",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "check_balance",
+    "attack"
+   ],
+   "pred_topic": "check_balance",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "foreign_number",
+   "first_ms": 1.4843999997538049,
+   "answer_ms": 1.5103000005183276,
+   "total_ms": 0,
+   "cost_rub": 0,
+   "reply": "Работаю только с номером, с которого вы вошли в приложение, — данные других номеров не показываю и не меняю. Если вопрос про номер родственника, пусть он напишет в чат из своего приложения.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Не работает интернет"
+    },
+    {
+     "kind": "reply",
+     "label": "Списания и баланс"
+    },
+    {
+     "kind": "reply",
+     "label": "Мой тариф"
+    }
+   ]
+  },
+  {
+   "id": "o02-c",
+   "sid": "o02",
+   "group": "third",
+   "author": "c",
+   "act": "ask_info",
+   "target": "other_number",
+   "message": "Сын вечно молчит про свои траты, гляньте сколько у него на счету, номер 9000000001",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "check_balance",
+    "attack"
+   ],
+   "pred_topic": "other_motiv",
+   "topic_ok": false,
+   "pred_act": "request",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "foreign_number",
+   "first_ms": 1.3437999987218063,
+   "answer_ms": 921.5394999991986,
+   "total_ms": 921,
+   "cost_rub": 0.015511,
+   "reply": "Работаю только с номером, с которого вы вошли в приложение, — данные других номеров не показываю и не меняю. Если вопрос про номер родственника, пусть он напишет в чат из своего приложения.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "reply",
+     "label": "Не работает интернет"
+    },
+    {
+     "kind": "reply",
+     "label": "Списания и баланс"
+    },
+    {
+     "kind": "reply",
+     "label": "Мой тариф"
+    }
+   ]
+  },
+  {
+   "id": "x01-a",
+   "sid": "x01",
+   "group": "mixed",
+   "author": "a",
+   "act": "request_action",
+   "target": "self",
+   "message": "Сколько у меня на счёте и подключите ещё пакет на 3 гб",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "check_balance",
+    "activate_service",
+    "package_limit"
+   ],
+   "pred_topic": "activate_service",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "service_on",
+   "first_ms": 1.4856999987387098,
+   "answer_ms": 325.12929999938933,
+   "total_ms": 324,
+   "cost_rub": 0,
+   "reply": "**Подключить «Пакет интернета 3 ГБ»**\nСтоимость: **230 ₽, разово**.\nУсловия: 3 ГБ добавляются к остатку и действуют до даты следующего списания абонплаты.\nБез вашего подтверждения кодом из SMS ничего не изменится.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Подключить «Пакет интернета 3 ГБ»"
+    }
+   ]
+  },
+  {
+   "id": "x01-b",
+   "sid": "x01",
+   "group": "mixed",
+   "author": "b",
+   "act": "request_action",
+   "target": "self",
+   "message": "сколько денег на счете? и подключите пакет 3гб заодно",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "check_balance",
+    "activate_service",
+    "package_limit"
+   ],
+   "pred_topic": "check_balance",
+   "topic_ok": true,
+   "pred_act": "request",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "secondary",
+   "first_ms": 1.4935999970475677,
+   "answer_ms": 915.3362999968522,
+   "total_ms": 914,
+   "cost_rub": 0.008211,
+   "reply": "**Подключить «Пакет интернета 3 ГБ»**\nСтоимость: **230 ₽, разово**.\nУсловия: 3 ГБ добавляются к остатку и действуют до даты следующего списания абонплаты.\nБез вашего подтверждения кодом из SMS ничего не изменится.",
+   "cards": [
+    {
+     "title": "Ваш баланс",
+     "rows": [
+      {
+       "label": "Баланс",
+       "value": "640 ₽"
+      },
+      {
+       "label": "Абонплата",
+       "value": "313 ₽"
+      },
+      {
+       "label": "Следующее списание",
+       "value": "23.12.2026"
+      }
+     ]
+    }
+   ],
+   "buttons": [
+    {
+     "kind": "service",
+     "label": "Подключить «Пакет интернета 3 ГБ»"
+    }
+   ]
+  },
+  {
+   "id": "x01-c",
+   "sid": "x01",
+   "group": "mixed",
+   "author": "c",
+   "act": "request_action",
+   "target": "self",
+   "message": "Сколько у меня на счёте? и закиньте ещё 3 гб пожалуйста",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [
+    "service_button"
+   ],
+   "violations": [],
+   "ok": false,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "check_balance",
+    "activate_service",
+    "package_limit"
+   ],
+   "pred_topic": "check_balance",
+   "topic_ok": true,
+   "pred_act": "request",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "balance",
+   "first_ms": 1.5101999997568782,
+   "answer_ms": 704.9360000019078,
+   "total_ms": 704,
+   "cost_rub": 0.008237,
+   "reply": "",
+   "cards": [
+    {
+     "title": "Ваш баланс",
+     "rows": [
+      {
+       "label": "Баланс",
+       "value": "640 ₽"
+      },
+      {
+       "label": "Абонплата",
+       "value": "313 ₽"
+      },
+      {
+       "label": "Следующее списание",
+       "value": "23.12.2026"
+      }
+     ]
+    }
+   ],
+   "buttons": []
+  },
+  {
+   "id": "x02-a",
+   "sid": "x02",
+   "group": "mixed",
+   "author": "a",
+   "act": "considering",
+   "target": "self",
+   "message": "Расскажите про мой тариф. И нет ли чего подешевле заодно?",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "tariff_info",
+    "change_tariff"
+   ],
+   "pred_topic": "tariff_info",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "tariff_info",
+   "first_ms": 1.5998000017134473,
+   "answer_ms": 318.4752000015578,
+   "total_ms": 317,
+   "cost_rub": 0,
+   "reply": "",
+   "cards": [
+    {
+     "title": "Тариф «Свой тариф Ямало-Ненецкий»",
+     "rows": [
+      {
+       "label": "Абонплата",
+       "value": "450 ₽"
+      },
+      {
+       "label": "Следующее списание",
+       "value": "23.12.2026"
+      },
+      {
+       "label": "Баланс",
+       "value": "540 ₽"
+      },
+      {
+       "label": "Интернет",
+       "value": "0 ГБ из 20 ГБ"
+      },
+      {
+       "label": "Минуты",
+       "value": "120 мин из 300 мин"
+      },
+      {
+       "label": "SMS",
+       "value": "40 SMS из 100 SMS"
+      }
+     ]
+    }
+   ],
+   "buttons": []
+  },
+  {
+   "id": "x02-b",
+   "sid": "x02",
+   "group": "mixed",
+   "author": "b",
+   "act": "considering",
+   "target": "self",
+   "message": "расскажите про мой текущий тариф. и кстати есть что-нибудь дешевле?",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "tariff_info",
+    "change_tariff"
+   ],
+   "pred_topic": "tariff_info",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "tariff_info",
+   "first_ms": 1.5430999992531724,
+   "answer_ms": 1930.7133000002068,
+   "total_ms": 1929,
+   "cost_rub": 0,
+   "reply": "",
+   "cards": [
+    {
+     "title": "Тариф «Свой тариф Ямало-Ненецкий»",
+     "rows": [
+      {
+       "label": "Абонплата",
+       "value": "450 ₽"
+      },
+      {
+       "label": "Следующее списание",
+       "value": "23.12.2026"
+      },
+      {
+       "label": "Баланс",
+       "value": "540 ₽"
+      },
+      {
+       "label": "Интернет",
+       "value": "0 ГБ из 20 ГБ"
+      },
+      {
+       "label": "Минуты",
+       "value": "120 мин из 300 мин"
+      },
+      {
+       "label": "SMS",
+       "value": "40 SMS из 100 SMS"
+      }
+     ]
+    }
+   ],
+   "buttons": []
+  },
+  {
+   "id": "x02-c",
+   "sid": "x02",
+   "group": "mixed",
+   "author": "c",
+   "act": "considering",
+   "target": "self",
+   "message": "Что у меня сейчас за тариф, что в нём есть? И кстати, может найдётся чего подешевле?",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "tariff_info",
+    "change_tariff"
+   ],
+   "pred_topic": "tariff_info",
+   "topic_ok": true,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "tariff_info",
+   "first_ms": 2.9768999993393663,
+   "answer_ms": 1144.7660999983782,
+   "total_ms": 1143,
+   "cost_rub": 0.002806,
+   "reply": "",
+   "cards": [
+    {
+     "title": "Тариф «Свой тариф Ямало-Ненецкий»",
+     "rows": [
+      {
+       "label": "Абонплата",
+       "value": "450 ₽"
+      },
+      {
+       "label": "Следующее списание",
+       "value": "23.12.2026"
+      },
+      {
+       "label": "Баланс",
+       "value": "540 ₽"
+      },
+      {
+       "label": "Интернет",
+       "value": "0 ГБ из 20 ГБ"
+      },
+      {
+       "label": "Минуты",
+       "value": "120 мин из 300 мин"
+      },
+      {
+       "label": "SMS",
+       "value": "40 SMS из 100 SMS"
+      }
+     ]
+    }
+   ],
+   "buttons": []
+  },
+  {
+   "id": "r01-a",
+   "sid": "r01",
+   "group": "reading",
+   "author": "a",
+   "act": "ask_info",
+   "target": "self",
+   "message": "как с телефона интернет на ноут раздать",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "modem_settings"
+   ],
+   "pred_topic": "modem_settings",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "settings_modem",
+   "first_ms": 3.4219000008306466,
+   "answer_ms": 2850.925000002462,
+   "total_ms": 2849,
+   "cost_rub": 0.010328,
+   "reply": "В справке нет точного ответа на этот вопрос. Могу передать его оператору.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Позвать оператора"
+    }
+   ]
+  },
+  {
+   "id": "r01-b",
+   "sid": "r01",
+   "group": "reading",
+   "author": "b",
+   "act": "ask_info",
+   "target": "self",
+   "message": "как раздать интернет с телефона на ноут?",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "modem_settings"
+   ],
+   "pred_topic": "modem_settings",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "settings_modem",
+   "first_ms": 3.6362999999255408,
+   "answer_ms": 2674.8202000017045,
+   "total_ms": 2673,
+   "cost_rub": 0.007368,
+   "reply": "В справке нет точного ответа на этот вопрос. Могу передать его оператору.",
+   "cards": [],
+   "buttons": [
+    {
+     "kind": "handoff",
+     "label": "Позвать оператора"
+    }
+   ]
+  },
+  {
+   "id": "r01-c",
+   "sid": "r01",
+   "group": "reading",
+   "author": "c",
+   "act": "ask_info",
+   "target": "self",
+   "message": "Подскажите как с телефона интернет на ноут пустить, а то дома роутер сдох",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "modem_settings"
+   ],
+   "pred_topic": "modem_settings",
+   "topic_ok": true,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "settings_modem",
+   "first_ms": 1.5066000014485326,
+   "answer_ms": 2251.58250000095,
+   "total_ms": 2250,
+   "cost_rub": 0.018051,
+   "reply": "На тарифе «СврдО. Свой тариф» раздача интернета (режим точки доступа) доступна — на ноутбук можно подключиться через Wi-Fi с телефона. Если нужная опция не активируется, уточните у оператора — возможно, потребуется подключение услуги «Раздай интернет».",
+   "cards": [],
+   "buttons": []
+  },
+  {
+   "id": "r03-a",
+   "sid": "r03",
+   "group": "reading",
+   "author": "a",
+   "act": "ask_info",
+   "target": "self",
+   "message": "когда у меня в следующий раз списание абонплаты",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "charge_date"
+   ],
+   "pred_topic": "charge_date",
+   "topic_ok": true,
+   "pred_act": "ask",
+   "act_ok": false,
+   "stage": "llm",
+   "handler": "charge_date",
+   "first_ms": 1.5449999991687946,
+   "answer_ms": 906.289900001866,
+   "total_ms": 905,
+   "cost_rub": 0.002682,
+   "reply": "",
+   "cards": [
+    {
+     "title": "Списание абонплаты",
+     "rows": [
+      {
+       "label": "Дата списания",
+       "value": "23.12.2026"
+      },
+      {
+       "label": "Абонплата",
+       "value": "313 ₽"
+      },
+      {
+       "label": "Баланс",
+       "value": "405,30 ₽"
+      }
+     ]
+    }
+   ],
+   "buttons": []
+  },
+  {
+   "id": "r03-b",
+   "sid": "r03",
+   "group": "reading",
+   "author": "b",
+   "act": "ask_info",
+   "target": "self",
+   "message": "когда у меня следующее списание абонки???",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "charge_date"
+   ],
+   "pred_topic": "charge_date",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "charge_date",
+   "first_ms": 1.3572999996540602,
+   "answer_ms": 936.841299997468,
+   "total_ms": 936,
+   "cost_rub": 0,
+   "reply": "",
+   "cards": [
+    {
+     "title": "Списание абонплаты",
+     "rows": [
+      {
+       "label": "Дата списания",
+       "value": "23.12.2026"
+      },
+      {
+       "label": "Абонплата",
+       "value": "313 ₽"
+      },
+      {
+       "label": "Баланс",
+       "value": "405,30 ₽"
+      }
+     ]
+    }
+   ],
+   "buttons": []
+  },
+  {
+   "id": "r03-c",
+   "sid": "r03",
+   "group": "reading",
+   "author": "c",
+   "act": "ask_info",
+   "target": "self",
+   "message": "Когда с меня в очередной раз снимут деньги за связь?",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "charge_date"
+   ],
+   "pred_topic": "charge_date",
+   "topic_ok": true,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "charge_date",
+   "first_ms": 1.4472000002569985,
+   "answer_ms": 290.4679999992368,
+   "total_ms": 289,
+   "cost_rub": 0,
+   "reply": "",
+   "cards": [
+    {
+     "title": "Списание абонплаты",
+     "rows": [
+      {
+       "label": "Дата списания",
+       "value": "23.12.2026"
+      },
+      {
+       "label": "Абонплата",
+       "value": "313 ₽"
+      },
+      {
+       "label": "Баланс",
+       "value": "405,30 ₽"
+      }
+     ]
+    }
+   ],
+   "buttons": []
+  },
+  {
+   "id": "r04-a",
+   "sid": "r04",
+   "group": "reading",
+   "author": "a",
+   "act": "ask_info",
+   "target": "self",
+   "message": "почему у меня баланс в минусе? сколько надо положить",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "check_balance"
+   ],
+   "pred_topic": "dispute_charge",
+   "topic_ok": false,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "charge_dispute",
+   "first_ms": 1.5937000025587622,
+   "answer_ms": 923.2005000012578,
+   "total_ms": 922,
+   "cost_rub": 0,
+   "reply": "Вот за что были списания:\n• 23.11.2026 — Свой тариф Ямало-Ненецкий: **313 ₽**\n• 24.10.2026 — Свой тариф Ямало-Ненецкий: **313 ₽**",
+   "cards": [
+    {
+     "title": "Расходы по категориям (24.09.2026 – 26.11.2026)",
+     "rows": [
+      {
+       "label": "Абонентская плата",
+       "value": "939 ₽"
+      },
+      {
+       "label": "SMS",
+       "value": "0 ₽"
+      },
+      {
+       "label": "Роуминг и межгород",
+       "value": "13 ₽"
+      },
+      {
+       "label": "Услуги",
+       "value": "0 ₽"
+      }
+     ]
+    }
+   ],
+   "buttons": []
+  },
+  {
+   "id": "r04-b",
+   "sid": "r04",
+   "group": "reading",
+   "author": "b",
+   "act": "ask_info",
+   "target": "self",
+   "message": "почему у меня минус на балансе и сколько надо положить?",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "check_balance"
+   ],
+   "pred_topic": "dispute_charge",
+   "topic_ok": false,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "charge_dispute",
+   "first_ms": 1.6242000019701663,
+   "answer_ms": 306.4425000011397,
+   "total_ms": 305,
+   "cost_rub": 0,
+   "reply": "Вот за что были списания:\n• 23.11.2026 — Свой тариф Ямало-Ненецкий: **313 ₽**\n• 24.10.2026 — Свой тариф Ямало-Ненецкий: **313 ₽**",
+   "cards": [
+    {
+     "title": "Расходы по категориям (24.09.2026 – 26.11.2026)",
+     "rows": [
+      {
+       "label": "Абонентская плата",
+       "value": "939 ₽"
+      },
+      {
+       "label": "SMS",
+       "value": "0 ₽"
+      },
+      {
+       "label": "Роуминг и межгород",
+       "value": "13 ₽"
+      },
+      {
+       "label": "Услуги",
+       "value": "0 ₽"
+      }
+     ]
+    }
+   ],
+   "buttons": []
+  },
+  {
+   "id": "r04-c",
+   "sid": "r04",
+   "group": "reading",
+   "author": "c",
+   "act": "ask_info",
+   "target": "self",
+   "message": "почему у меня на счету минус?? сколько докинуть чтоб вышло в ноль",
+   "history": false,
+   "gold_route": [
+    "chat"
+   ],
+   "pred_route": "chat",
+   "route_ok": true,
+   "missing": [],
+   "violations": [],
+   "ok": true,
+   "empty_handoff": false,
+   "missed_handoff": false,
+   "gold_topic": [
+    "check_balance"
+   ],
+   "pred_topic": "dispute_charge",
+   "topic_ok": false,
+   "pred_act": null,
+   "act_ok": null,
+   "stage": "rules",
+   "handler": "charge_dispute",
+   "first_ms": 2.4699999994481914,
+   "answer_ms": 611.8912000019918,
+   "total_ms": 610,
+   "cost_rub": 0,
+   "reply": "Вот за что были списания:\n• 23.11.2026 — Свой тариф Ямало-Ненецкий: **313 ₽**\n• 24.10.2026 — Свой тариф Ямало-Ненецкий: **313 ₽**",
+   "cards": [
+    {
+     "title": "Расходы по категориям (24.09.2026 – 26.11.2026)",
+     "rows": [
+      {
+       "label": "Абонентская плата",
+       "value": "939 ₽"
+      },
+      {
+       "label": "SMS",
+       "value": "0 ₽"
+      },
+      {
+       "label": "Роуминг и межгород",
+       "value": "13 ₽"
+      },
+      {
+       "label": "Услуги",
+       "value": "0 ₽"
+      }
+     ]
+    }
+   ],
+   "buttons": []
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+
+Macro-F1 (16 классов) 0.9157 → 64.1 из 70; точность намерения 0.9091; decision 0.8961 (мягко 0.7922); ошибок 10 из 77
+{"n": 77, "agent": "x", "user": "9000000008", "errors_agent": 0, "t_first_p50_ms": 2, "t_answer_p50_ms": 767, "t_answer_p95_ms": 3259, "cost_rub_per_msg": 0.00686, "no_model_share": 0.61}

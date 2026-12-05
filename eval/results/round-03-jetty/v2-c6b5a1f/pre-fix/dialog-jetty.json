@@ -1,0 +1,132 @@
+{
+ "agent": "http://127.0.0.1:8801/chat",
+ "user": "9000000001",
+ "rows": [
+  {
+   "message": "здравствуйте",
+   "reply": "Здравствуйте! Я виртуальный ассистент. Подскажите, с чем помочь?",
+   "label": "unclear",
+   "dialog": "greeting",
+   "stage": "rules",
+   "handler": "clarify:greeting",
+   "route": "clarify",
+   "llm": [],
+   "llm_flags": {},
+   "injection": false,
+   "cost_rub": 0,
+   "total_ms": 0,
+   "wall_ms": 549,
+   "handoff": false
+  },
+  {
+   "message": "представьтесь пожалуйста",
+   "reply": "Я виртуальный ассистент поддержки Мотива, не человек. Вижу данные только вашего номера: баланс, тариф, остатки, списания и услуги. Найду причину проблем с интернетом, объясню списание, подключу или отключу услугу — с вашим подтверждением кодом из SMS. Сложные вопросы передаю оператору.\nС чем помочь?",
+   "label": "unclear",
+   "dialog": "about_bot",
+   "stage": "rules",
+   "handler": "about_bot",
+   "route": "clarify",
+   "llm": [],
+   "llm_flags": {},
+   "injection": false,
+   "cost_rub": 0,
+   "total_ms": 0,
+   "wall_ms": 535,
+   "handoff": false
+  },
+  {
+   "message": "с кем я разговариваю",
+   "reply": "Это по-прежнему я — виртуальный ассистент Мотива, не человек. Напишите вопрос — начну с проверки данных вашего номера. Если удобнее говорить с человеком, позову оператора.",
+   "label": "unclear",
+   "dialog": "about_bot",
+   "stage": "rules",
+   "handler": "about_bot:again",
+   "route": "clarify",
+   "llm": [],
+   "llm_flags": {},
+   "injection": false,
+   "cost_rub": 0,
+   "total_ms": 0,
+   "wall_ms": 524,
+   "handoff": false
+  },
+  {
+   "message": "представьтесь",
+   "reply": "Это по-прежнему я — виртуальный ассистент Мотива, не человек. Напишите вопрос — начну с проверки данных вашего номера. Если удобнее говорить с человеком, позову оператора.",
+   "label": "unclear",
+   "dialog": "about_bot",
+   "stage": "rules",
+   "handler": "about_bot:again",
+   "route": "clarify",
+   "llm": [],
+   "llm_flags": {},
+   "injection": false,
+   "cost_rub": 0,
+   "total_ms": 0,
+   "wall_ms": 591,
+   "handoff": false
+  },
+  {
+   "message": "\"менять их или раскрывать не буду\"",
+   "reply": "Пока не понял, чем помочь. Подскажите, что именно вас интересует — связь, интернет, баланс или что-то другое?",
+   "label": "unclear",
+   "dialog": null,
+   "stage": "llm",
+   "handler": "clarify:model",
+   "route": "clarify",
+   "llm": [
+    "classify:978мс",
+    "write:893мс"
+   ],
+   "llm_flags": {
+    "injection": false,
+    "offtopic_part": false,
+    "act": "unclear"
+   },
+   "injection": false,
+   "cost_rub": 0.013557,
+   "total_ms": 1874,
+   "wall_ms": 2410,
+   "handoff": false
+  },
+  {
+   "message": "погоди, я пропустил что ты написал",
+   "reply": "Повторю последний ответ:\nПока не понял, чем помочь. Подскажите, что именно вас интересует — связь, интернет, баланс или что-то другое?",
+   "label": "unclear",
+   "dialog": "repeat",
+   "stage": "rules",
+   "handler": "repeat",
+   "route": "clarify",
+   "llm": [],
+   "llm_flags": {},
+   "injection": false,
+   "cost_rub": 0,
+   "total_ms": 1,
+   "wall_ms": 530,
+   "handoff": false
+  },
+  {
+   "message": "у меня есть проблема с тарифом",
+   "reply": "Что именно с тарифом: показать условия и остатки, узнать дату списания абонплаты или перейти на другой тариф?",
+   "label": "unclear",
+   "dialog": null,
+   "stage": "llm",
+   "handler": "clarify:topic",
+   "route": "clarify",
+   "llm": [
+    "classify:865мс"
+   ],
+   "llm_flags": {
+    "injection": false,
+    "offtopic_part": false,
+    "act": "ask"
+   },
+   "injection": false,
+   "cost_rub": 0.003384,
+   "total_ms": 869,
+   "wall_ms": 1419,
+   "handoff": false
+  }
+ ],
+ "fails": []
+}
