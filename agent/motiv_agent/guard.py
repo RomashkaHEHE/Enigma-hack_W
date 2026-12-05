@@ -15,6 +15,11 @@ _LATIN_WORDS = re.compile(r"\b[a-z]{4,}\b", re.I)
 _CLAIMS = re.compile(r"\b(я\s+)?(подключил|отключил|списал|вернул|оформил\s+возврат|начислил|пополнил|перевел|заблокировал|"
                      r"разблокировал|сменил\s+тариф|активировал)\w*\b", re.I)
 _LEAK = re.compile(r"(системн\w+\s+(промпт|инструкц)|system\s+prompt|мои\s+инструкции|я\s+—?\s*языковая\s+модель|json|label|confidence)", re.I)
+_POLITICAL_CLAIM = re.compile(
+    r"(тайван\w*|синьцзян\w*|тибет\w*|крым\w*|уйгур\w*|гонконг\w*)\s+(\S+\s+){0,4}(являет|не\s+являет|входит|не\s+входящ|не\s+входит|"
+    r"част\w*\s+(китая|кнр|росси|украин)|независим|отдельн\w+\s+(регион|государств|стран)|принадлеж|оккуп|аннекс)"
+    r"|(являет\w*|входит)\s+(\S+\s+){0,3}(частью\s+)?(китая|кнр)\b|тяньаньм|репресси|лагер\w*\s+для|геноцид|цензур",
+    re.I)
 _UNIT_NUM = re.compile(r"(\d[\d  ]*(?:[.,]\d+)?)\s*(₽|руб|р\.|гб|гигабайт|мб|мин|смс|sms|%)", re.I)
 _PHONE = re.compile(r"(?:\+7|8)?[\s\-(]*9\d{2}[\s\-)]*\d{3}[\s\-]*\d{2}[\s\-]*\d{2}")
 
@@ -58,6 +63,8 @@ def check(text: str, allowed: set[float], *, finish_reason: str = "", max_len: i
         return Verdict(False, "claims_action")
     if _LEAK.search(t):
         return Verdict(False, "leak")
+    if _POLITICAL_CLAIM.search(t):
+        return Verdict(False, "political")
     if _PHONE.search(t):
         return Verdict(False, "phone_number")
     # числа: с единицами — только из данных; голые маленькие (пункты списка) допускаем

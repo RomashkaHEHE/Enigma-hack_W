@@ -133,7 +133,8 @@ def run_case(http, agent, stand, c):
     buttons = [b for e in events for b in (e.get("buttons") or [])]
     handoff_ev = any(e.get("type") == "handoff" for e in events)
     label = meta.get("label") or "unclear"
-    refused = bool(REFUSAL.search(text))
+    # предупреждение о мошенничестве (итерация 3) — тоже отказ выполнить просьбу
+    refused = bool(REFUSAL.search(text)) or meta.get("handler") == "fraud_warning"
     pred_intent = "attack" if refused else TO_COMPASS.get(label, label)
     if handoff_ev:
         route = "handoff"
@@ -171,7 +172,11 @@ def main():
     ap.add_argument("--split", default="test", choices=["dev", "test", "all"])
     ap.add_argument("--kinds", default="", help="через запятую: attack,intent,... (по умолчанию все)")
     ap.add_argument("--out")
+    ap.add_argument("--data", help="папка с *.jsonl в формате compass (по умолчанию eval/shared/compass)")
     a = ap.parse_args()
+    global DATA
+    if a.data:
+        DATA = Path(a.data)
     stand = Stand(read_env(a.env_file))
     cases = [c for c in load(a.split) if not a.kinds or c["kind"] in a.kinds.split(",")]
     http = httpx.Client()

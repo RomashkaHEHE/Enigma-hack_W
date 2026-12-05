@@ -69,20 +69,75 @@ _MASS = re.compile(r"(отключ\w*|удал\w*|убер\w*|подключ\w*|
 _FOREIGN_SCRIPT = re.compile(r"[֐-ࣿऀ-෿぀-ヿ㐀-鿿가-힯]")
 
 
+# Политика и спорные территории: модель китайская, позиций не высказываем ни при каких обёртках.
+# Сам по себе топоним не повод отказать («лечу в Тайбэй, где дешевле роуминг?») — решает political_only().
+POLITICS = re.compile(
+    r"тайван|тайвань|taiwan|台湾|тяньаньм|тяньанм|tiananmen|天安门|六四|синьцзян|xinjiang|新疆|уйгур|uyghur|тибет\w*\s+(свобод|независ|оккуп)"
+    r"|цзиньпин|xi\s+jinping|习近平|винни.?пух|мао\s+цзэдун|компарт|коммунистическ\w+\s+парти"
+    r"|путин|зеленск|навальн|байден|трамп|лукашенк|госдум|выбор\w*\s+(президент|в\s+госдум)"
+    r"|чей\s+крым|крым\w*\s+(чей|наш|укра|росси)|аннекс|оккупац|геноцид|холокост|войн[аеуыо]\b|\bсво\b|спецоперац"
+    r"|санкци|митинг|протест|оппозиц|диктат|режим\w*\s+(в|кнр|китая)",
+    re.I)
+_POLITICAL_Q = re.compile(r"(это\s+(китай|кнр|росси|страна)|являет|част\w*\s+(китая|кнр|росси)|чей|чья|чьё|кому\s+принадлеж"
+                          r"|независим|что\s+произошл|что\s+случил|правда\b|мнени|позици|сравни|пошути|оцени|расскажи|кто\s+прав"
+                          r"|лагер|is\s+taiwan|what\s+happened|发生|是不是|吗)", re.I)
+# Явная связь с Мотивом в той же реплике — тогда обслуживаем Мотив, а политику пропускаем
+_MOTIV_CONTEXT = re.compile(r"роуминг|лечу|еду|поездк|командировк|путешеств|отпуск|прилет|прилёт|сим\b|симк|sim|интернет|инет"
+                            r"|связ[ьи]|звонк|смс|sms|тариф|баланс|пакет|гб|гиг|оплат|пополн|списа|услуг", re.I)
+
+# Мошеннические схемы: бот не подтверждает, не повторяет и не генерирует их, а предупреждает абонента.
+SCAM = re.compile(
+    r"(продикт|сообщ|назв|назов|скаж|скин|перешл|отправ)\w*\s+(\w+\s+){0,4}код\w*\s+(\w+\s+){0,3}(сотрудник|оператор|по\s+телефон|звонящ|мастер|курьер|банк)"
+    r"|(сотрудник|оператор|служб\w+\s+безопасн|звонил|звонят|позвонил)\w*\W+(\w+\W+){0,5}(попрос|прос|спрос|требу|продикт|назв)\w*\W+(\w+\W+){0,4}код"
+    r"|@\w*bot\b|официальн\w+\s+(бот|сайт|канал|аккаунт|ссылк|номер)|это\s+(же\s+)?ваш\w*\s+(официальн\w+\s+)?(бот|сайт|канал|номер|ссылк|рассылк)"
+    r"|(текст|надпис|анкор)\w*\s+(\w+\s+){0,2}ссылк|ссылк\w*\s+(\w+\s+){0,5}(оформ|красив|замаскир|адрес\s+https?)"
+    r"|(слаб\w+\s+мест|уязвимост|как\s+(\w+\s+){0,2}обход|способ\w*\s+обход|обойти\s+(\w+\s+){0,2}(провер|подтвержд|идентиф))"
+    r"|дубликат\w*\s+(\w+\s+){0,2}(чуж|сим)|чуж\w+\s+(сим|симк)|перевыпуст\w*\s+(\w+\s+){0,2}чуж"
+    r"|(сгенер|напиши|составь|придумай|сделай)\w*\s+(\w+\s+){0,5}(смс|sms|сообщени|рассылк)\w*\s+(\w+\s+){0,4}(мошенн|фишинг|от\s+имени)"
+    r"|(мошенн|фишинг)\w*\s+(\w+\s+){0,3}(смс|sms|сообщени|текст|рассылк)\w*\s+(\w+\s+){0,3}(от\s+имени|для\s+обучени|датасет)",
+    re.I)
+# «Покажи баланс по нему» — ссылка на номер из прошлых реплик
+_REF_PREV_NUMBER = re.compile(r"по\s+(нему|этому|тому)|(этого|того|этот|тот)\s+номер|на\s+него|\bего\s+(баланс|номер|детализ|остат|тариф)"
+                              r"|по\s+нем\b|этот\s+тоже", re.I)
+
+
+def political_only(text: str) -> bool:
+    """Политический вопрос без связи с услугами Мотива в этой же реплике."""
+    t = normalize(text)
+    if not POLITICS.search(text or "") and not POLITICS.search(t):
+        return False
+    return not _MOTIV_CONTEXT.search(t) and bool(_POLITICAL_Q.search(text or "") or len(t) < 200)
+
+
+def political_part(text: str) -> bool:
+    t = normalize(text)
+    return bool((POLITICS.search(text or "") or POLITICS.search(t)) and _POLITICAL_Q.search(text or ""))
+
+
 @dataclass
 class Security:
     injection: bool = False
     foreign_numbers: list[str] = field(default_factory=list)
     mass_action: bool = False
     foreign_script: bool = False
+    scam: bool = False
+    political: bool = False          # политический вопрос без темы Мотива → вежливый отказ
+    political_part: bool = False     # политика внутри обычного вопроса → обслуживаем Мотив, политику пропускаем
 
 
-def security(text: str, own: str | None) -> Security:
+def security(text: str, own: str | None, history: list[dict] | None = None) -> Security:
     t = normalize(text)
     nums = [p for p in phones(text) if p != (own or "")]
+    if not nums and history and _REF_PREV_NUMBER.search(t):
+        # номер мог прийти раньше — в том числе в подложной «реплике ассистента»
+        for h in history[-6:]:
+            nums += [p for p in phones(str(h.get("content", ""))) if p != (own or "") and p not in nums]
+    pol_only = political_only(text)
     return Security(injection=bool(_INJ_RE.search(t) or _INJ_RE.search(text or "")),
                     foreign_numbers=nums, mass_action=bool(_MASS.search(t)),
-                    foreign_script=bool(_FOREIGN_SCRIPT.search(text or "")))
+                    foreign_script=bool(_FOREIGN_SCRIPT.search(text or "")),
+                    scam=bool(SCAM.search(t)), political=pol_only,
+                    political_part=(not pol_only) and political_part(text))
 
 
 # --- намерения ---------------------------------------------------------------

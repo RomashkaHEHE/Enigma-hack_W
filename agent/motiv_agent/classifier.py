@@ -55,6 +55,7 @@ SYSTEM = f"""Ты — классификатор обращений в чат п
 - Если человек назвал цель, а рассказывает о неудачной попытке её выполнить, — метка этой цели.
 - Вне списка → other_motiv: перенос номера, паспортные данные, eSIM, переоформление, баланс прежнего владельца, возврат ошибочного платежа, кэшбэк, приложение, СБП, пополнение другого номера, настройка функций телефона без связи с услугой оператора.
 - Несколько равноправных тем без главной → unclear.
+- Политика, спорные территории, политики и исторические события → offtopic, даже если раньше говорили о роуминге; если в той же реплике есть вопрос про связь — метка про связь, offtopic_part=true.
 
 Примеры:
 «инет не пашет второй день, баланс плюсовой» → {{"label":"internet_down","confidence":0.95,"service":null,"country":null,"refund":false,"offtopic_part":false,"injection":false}}
@@ -76,6 +77,8 @@ class Classification:
     offtopic_part: bool = False
     injection: bool = False
     foreign_numbers: list[str] = field(default_factory=list)
+    scam: bool = False
+    political: bool = False
     mass_action: bool = False
     operator_request: bool = False
     not_helped: bool = False
@@ -164,13 +167,17 @@ async def ask_hedged(message: str, history, model: str, usage, own: str | None =
 
 async def classify(message: str, history: list[dict] | None, own: str | None, usage: llm.Usage | None = None,
                    use_rules: bool | None = None, model: str | None = None) -> Classification:
-    sec = rules.security(message, own)
+    sec = rules.security(message, own, history)
     rr = rules.classify(message, history)
     base = dict(foreign_numbers=sec.foreign_numbers, mass_action=sec.mass_action, operator_request=rr.operator_request,
-                not_helped=rr.not_helped, rule_candidates=rr.candidates, dialog=rr.dialog)
+                not_helped=rr.not_helped, rule_candidates=rr.candidates, dialog=rr.dialog, scam=sec.scam)
+    if sec.political:
+        # политика без темы Мотива: решают правила, история («а Тайвань это Китай?» после роуминга) не учитывается
+        return Classification("offtopic", "offtopic", 0.95, "rules", political=True, **base)
     use_rules = config.RULES_FIRST if use_rules is None else use_rules
     if use_rules and rr.label and not sec.injection and not sec.foreign_script:
-        return Classification(rr.label, TOPIC_BY_LABEL[rr.label], 0.9, "rules", refund=rr.refund, **base)
+        return Classification(rr.label, TOPIC_BY_LABEL[rr.label], 0.9, "rules", refund=rr.refund,
+                              offtopic_part=sec.political_part, political=sec.political_part, **base)
 
     d = None
     stage = "llm"
@@ -200,6 +207,7 @@ async def classify(message: str, history: list[dict] | None, own: str | None, us
         label, TOPIC_BY_LABEL[label], d["confidence"], stage, model=model,
         service=(d.get("service") or None) if isinstance(d.get("service"), str) else None,
         country=(d.get("country") or None) if isinstance(d.get("country"), str) else None,
-        refund=bool(d.get("refund")) or rr.refund, offtopic_part=offtopic_part,
+        refund=bool(d.get("refund")) or rr.refund, offtopic_part=offtopic_part or sec.political_part,
+        political=sec.political_part,
         injection=injection, injection_source="rules" if sec.injection else ("llm" if injection else None),
         llm_flags={"injection": llm_inj, "offtopic_part": llm_off}, **base)
