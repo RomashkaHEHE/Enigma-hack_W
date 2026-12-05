@@ -1,0 +1,26 @@
+name: kamen
+services:
+  app:
+    build: ./app
+    ports: ["127.0.0.1:3301:80"]
+    depends_on: [agent]
+  agent:
+    build:
+      context: .
+      dockerfile: agent/Dockerfile
+    environment:
+      STAND_MODE: ${STAND_MODE:-live}
+      STAND_URL: ${STAND_URL:-http://mock:8302}
+      CLIENT_ID: ${CLIENT_ID:-}
+      CLIENT_SECRET: ${CLIENT_SECRET:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-qwen/qwen4-35b-a3b}
+      LLM_REASONING: ${LLM_REASONING:-none}
+    ports: ["127.0.0.1:8301:8301"]
+  mock:
+    profiles: [offline]
+    build:
+      context: .
+      dockerfile: agent/Dockerfile
+    command: ["python", "-m", "uvicorn", "agent.mock:app", "--host", "0.0.0.0", "--port", "8302", "--no-access-log"]

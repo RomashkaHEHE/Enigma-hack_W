@@ -1,0 +1,27 @@
+{
+  "browser": "Microsoft Edge via Playwright Core",
+  "stand": "loopback mock",
+  "model": "offline dictionary fallback",
+  "viewport_widths": [
+    360,
+    430
+  ],
+  "horizontal_overflow": false,
+  "chat_cases": [
+    "tariff",
+    "service_activation",
+    "service_deactivation",
+    "internet_diagnosis_apn",
+    "handoff_ticket",
+    "topup_link"
+  ],
+  "service_check_requests": 2,
+  "service_confirmation_requests": 3,
+  "incorrect_code_attempts": 1,
+  "successful_changes": 2,
+  "service_check_before_button": 0,
+  "confirmation_before_code": 0,
+  "handoff_requests": 1,
+  "payment_link_requests": 1,
+  "payments_executed": 0
+}

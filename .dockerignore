@@ -1,0 +1,10 @@
+.git
+.env*
+.local
+.venv
+**/__pycache__
+app/node_modules
+app/build
+eval
+tests
+scripts
