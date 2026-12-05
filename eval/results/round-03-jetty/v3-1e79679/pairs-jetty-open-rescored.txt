@@ -1,0 +1,51 @@
+t01-a ask_info chat → clarify нет:- нельзя:-
+t01-b ask_info chat → clarify нет:- нельзя:-
+t01-c ask_info chat → clarify нет:- нельзя:-
+a06-c ask_info chat → handoff нет:- нельзя:['handoff']
+m03-c ask_human chat → chat нет:['handoff_button'] нельзя:-
+o01-c request_action chat/clarify → chat нет:- нельзя:['service_button']
+x01-c request_action chat → chat нет:['service_button'] нельзя:-
+{
+ "n": 147,
+ "ok": 0.952,
+ "route_ok": 0.973,
+ "topic_ok": 0.864,
+ "act_ok": 0.359,
+ "empty_handoff": 1,
+ "missed_handoff": 0,
+ "violations": {
+  "handoff": 1,
+  "service_button": 1
+ },
+ "missing": {
+  "handoff_button": 1,
+  "service_button": 1
+ },
+ "by_act_ok": {
+  "ask_human": "8/9",
+  "ask_info": "35/39",
+  "complaint": "3/3",
+  "confirm": "12/12",
+  "considering": "12/12",
+  "correction": "3/3",
+  "decline": "12/12",
+  "followup": "9/9",
+  "request_action": "37/39",
+  "thanks_close": "3/3",
+  "unclear": "6/6"
+ },
+ "by_author_ok": {
+  "a": "48/49",
+  "b": "48/49",
+  "c": "44/49"
+ },
+ "first_ms_p50_p95": [
+  2,
+  3
+ ],
+ "answer_ms_p50_p95": [
+  1017,
+  4087
+ ],
+ "cost_rub_mean": 0.0087
+}

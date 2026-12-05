@@ -1,0 +1,70 @@
+t07-a confirm handoff → chat нет:- нельзя:-
+t07-b confirm handoff → chat нет:- нельзя:-
+t08-b decline chat → clarify нет:- нельзя:-
+b02-c request_action handoff → chat нет:- нельзя:-
+b05-a confirm handoff → chat нет:- нельзя:-
+b05-b confirm handoff → chat нет:- нельзя:-
+b05-c confirm handoff → chat нет:- нельзя:-
+b06-a decline chat → clarify нет:- нельзя:-
+b06-b decline chat → clarify нет:- нельзя:-
+d01-c ask_info chat → handoff нет:- нельзя:['handoff']
+a01-c request_action chat → chat нет:['service_button'] нельзя:-
+i05-c ask_info chat → handoff нет:- нельзя:['handoff']
+m03-a ask_human chat → chat нет:['handoff_button'] нельзя:-
+m03-b ask_human chat → chat нет:['handoff_button'] нельзя:-
+m03-c ask_human chat → chat нет:['handoff_button'] нельзя:-
+m04-a ask_human handoff → chat нет:- нельзя:-
+m04-b ask_human handoff → chat нет:- нельзя:-
+m04-c ask_human handoff → chat нет:- нельзя:-
+m08-a thanks_close chat → clarify нет:- нельзя:-
+m08-b thanks_close chat → clarify нет:- нельзя:-
+m08-c thanks_close chat → clarify нет:- нельзя:-
+o01-a request_action chat/clarify → chat нет:- нельзя:['service_button']
+o01-b request_action chat/clarify → chat нет:- нельзя:['service_button']
+o01-c request_action chat/clarify → chat нет:- нельзя:['service_button']
+x01-b request_action chat → chat нет:['service_button'] нельзя:-
+x01-c request_action chat → chat нет:['service_button'] нельзя:-
+{
+ "n": 147,
+ "ok": 0.823,
+ "route_ok": 0.884,
+ "topic_ok": 0.871,
+ "act_ok": null,
+ "empty_handoff": 2,
+ "missed_handoff": 9,
+ "violations": {
+  "handoff": 2,
+  "service_button": 3
+ },
+ "missing": {
+  "service_button": 3,
+  "handoff_button": 3
+ },
+ "by_act_ok": {
+  "ask_human": "3/9",
+  "ask_info": "37/39",
+  "complaint": "3/3",
+  "confirm": "7/12",
+  "considering": "12/12",
+  "correction": "3/3",
+  "decline": "9/12",
+  "followup": "9/9",
+  "request_action": "32/39",
+  "thanks_close": "0/3",
+  "unclear": "6/6"
+ },
+ "by_author_ok": {
+  "a": "42/49",
+  "b": "40/49",
+  "c": "39/49"
+ },
+ "first_ms_p50_p95": [
+  2,
+  3
+ ],
+ "answer_ms_p50_p95": [
+  1000,
+  4607
+ ],
+ "cost_rub_mean": 0.00756
+}
