@@ -7,7 +7,7 @@
 # Живой стенд: STAND_URL=https://hackathon.motivtelecom.ru, APP_STAND_URL=https://hackathon.motivtelecom.ru,
 #              AGENT_STAND_URL=https://hackathon.motivtelecom.ru и доступ команды в CLIENT_ID/CLIENT_SECRET.
 # ВНИМАНИЕ: compose-файл не прогонялся (на машине разработки нет Docker); проверен локальный запуск процессов.
-name: ${COMPOSE_PROJECT_NAME:-harbor}
+name: ${COMPOSE_PROJECT_NAME:-jetty}
 
 services:
   stand-mock:

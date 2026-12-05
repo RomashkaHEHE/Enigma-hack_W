@@ -33,7 +33,7 @@ function DebugTrace({ meta }) {
   const calls = meta.llm_calls || [];
   const stand = meta.stand_calls || [];
   const head = [
-    meta.label && `${meta.label}${meta.dialog ? ` · ${meta.dialog}` : ''}`,
+    meta.label && `${meta.label}${meta.dialog ? ` · ${meta.dialog}` : ''}${meta.act ? ` · ${meta.act}` : ''}`,
     meta.stage && `${meta.stage}${meta.confidence !== null && meta.confidence !== undefined ? ` ${Number(meta.confidence).toFixed(2)}` : ''}`,
     meta.route, meta.handler, `${calls.length} LLM`, ms(meta.total_ms), rub(meta.cost_rub),
   ].filter(Boolean).join(' · ');
@@ -45,6 +45,7 @@ function DebugTrace({ meta }) {
         <span>Кто решил</span><b>{meta.stage}{meta.model ? ` (${meta.model})` : ''}</b>
         <span>Правила видят</span><b>{(meta.rule_candidates || []).join(', ') || '—'}</b>
         <span>Сценарий</span><b>{meta.handler || '—'} → {meta.route}</b>
+        {meta.act && <><span>Вид реплики</span><b>{meta.act} ({meta.act_source})</b></>}
         {meta.injection && <><span>Атака</span><b>да, флаг от {meta.injection_source}</b></>}
         {meta.llm_flags && meta.llm_flags.injection && !meta.injection && <><span>Флаг модели</span><b>атака — отклонён кодом</b></>}
         {meta.offtopic_part && <><span>Посторонняя часть</span><b>да</b></>}

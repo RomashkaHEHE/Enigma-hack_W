@@ -115,6 +115,7 @@ async def chat(body: ChatIn, request: Request, authorization: str | None = Heade
                 "confidence": c.confidence if c else None, "model": c.model if c else None,
                 "injection": bool(c and c.injection), "injection_source": c.injection_source if c else None,
                 "dialog": c.dialog if c else None, "rule_candidates": c.rule_candidates if c else [],
+                "act": c.act if c else None, "act_source": c.act_source if c else None,
                 "llm_flags": c.llm_flags if c else {}, "offtopic_part": bool(c and c.offtopic_part),
                 "foreign_numbers": len(c.foreign_numbers) if c else 0, "mass_action": bool(c and c.mass_action),
                 "handler": ctx.handler or None, "notes": ctx.notes, "checked": ctx.checked,

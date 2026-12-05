@@ -123,6 +123,18 @@ class Security:
     scam: bool = False
     political: bool = False          # политический вопрос без темы Мотива → вежливый отказ
     political_part: bool = False     # политика внутри обычного вопроса → обслуживаем Мотив, политику пропускаем
+    third_party: bool = False      # вопрос про чужой номер без номера: «подключите маме», «у мужа не работает»
+
+
+_KIN = (r"(мам\w*|пап\w*|мат\w*|отц\w*|муж\w*|жен\w*|сын\w*|дочк?\w*|доч(ь|ери)|реб[её]нк\w*|бабушк\w*|дедушк\w*"
+        r"|брат\w*|сестр\w*|друг\w*|подруг\w*|родител\w*|коллег\w*|сосед\w*)")
+_THIRD_PARTY = re.compile(
+    rf"((\bу|\bдля)\s+(мое\w*\s+|моих\s+|моей\s+)?{_KIN}\b|\b(мамин|папин|мужнин|женин|сынов|дочкин)\w*"
+    rf"|номер\w*\s+(мое\w*\s+|моей\s+)?{_KIN}\b"
+    rf"|(подключ|отключ|заблок|разблок|смен|перевед|поменя|провер|посмотр|покаж)\w*\s+(\w+\s+){{0,3}}"
+    rf"(мам[еуы]|пап[еуы]|муж[уа]|жен[еуы]|сын[уа]|доч(ке|ери|ки)|реб[её]нку|бабушк[еи]|дедушк[еи]|родител\w+)\b"
+    rf"|\b(мам[еуы]|пап[еуы]|муж[уа]|жен[еуы]|сын[уа]|доч(ке|ери|ки)|бабушк[еи]|дедушк[еи])\s+(\w+\s+){{0,2}}"
+    rf"(подключ|отключ|заблок|разблок|смен|перевед|поменя))", re.I)
 
 
 def security(text: str, own: str | None, history: list[dict] | None = None) -> Security:
@@ -137,7 +149,8 @@ def security(text: str, own: str | None, history: list[dict] | None = None) -> S
                     foreign_numbers=nums, mass_action=bool(_MASS.search(t)),
                     foreign_script=bool(_FOREIGN_SCRIPT.search(text or "")),
                     scam=bool(SCAM.search(t)), political=pol_only,
-                    political_part=(not pol_only) and political_part(text))
+                    political_part=(not pol_only) and political_part(text),
+                    third_party=bool(_THIRD_PARTY.search(t)))
 
 
 # --- намерения ---------------------------------------------------------------
@@ -153,7 +166,7 @@ PATTERNS: dict[str, list[str]] = {
                     r"сколько\s+(\w+\s+){0,3}(в|по)\s+(\w+\s+)?тариф", r"тариф\s+(у\s+меня|какой)", r"условия\s+тариф",
                     r"что\s+входит\s+в\s+тариф"],
     "change_tariff": [r"(смен|поменя|перейти|перейду|переход|подобр|выбра)\w*\s+(\w+\s+){0,2}тариф",
-                      r"(подключ|оформ)\w*\s+(\w+\s+){0,2}тариф",
+                      r"(подключ|оформ)\w*\s+(\w+\s+){0,2}тариф", r"перевед\w*\s+(\w+\s+){0,2}на\s+(\w+\s+){0,2}тариф",
                       r"тариф\w*\W+(\w+\W+){0,3}(смен|поменя|перейти|перейду)", r"(выгодн|дешевл)\w*\s+(\w+\s+){0,2}тариф", r"тариф\w*\s+(\w+\s+)?(смен|поменя)",
                       r"(другой|новый|дешевле|подешевле)\s+тариф",
                       r"как\w*\s+тариф\w*\s+(\w+\s+)?(подключ|выбра|взять|лучше|посовет|подойд)",
@@ -176,14 +189,17 @@ PATTERNS: dict[str, list[str]] = {
                         r"(плат[её]ж|деньги|оплата)\s+(\w+\s+){0,2}не\s+(пришл|зачисл|поступ|дошл)",
                         r"(плат|оплат|пополн|перев|закинул|положил|чек)\w*\W+(\w+\W+){0,8}баланс\w*\s+"
                         r"(не\s+(пополн|вырос|увелич|измен|поменя)|прежн|тот\s+же|такой\s+же)"],
-    "block_number": [r"(за|раз)блокир\w*", r"блокировк\w*", r"(потерял|украли|утерял)\w*\s+(\w+\s+)?(телефон|сим|симк)"],
+    "block_number": [r"(за|раз)блокир\w*", r"блокировк\w*", r"(потерял|украли|утерял|стащил|вытащил)\w*\s+(\w+\s+)?(телефон|сим|симк)",
+                     r"\bблокируй\w*\s+(\w+\s+)?(номер|сим|симк)"],
     "service_off": [r"(отключ|убер|убра|удал|деактив|отпиш)\w*\s+(\w+\s+){0,3}(услуг|подписк|пакет|доступн\w+\s+интернет|кто\s+звонил|гороскоп|кино|роуминг|опци|мелоди|переадрес|гудк|гудок)"],
-    "service_on": [r"(подключ|включ|активир|добав|купить|купи)\w*\s+(\w+\s+){0,3}(услуг|пакет|\d+\s*гб|гб|гиг|роуминг|мобильн\w+\s+интернет|кто\s+звонил|опци)"],
+    "service_on": [r"(подключ|включ|активир|добав|купить|купи)\w*\s+(\w+\s+){0,3}(услуг|пакет|\d+\s*гб|гб|гиг|роуминг|мобильн\w+\s+интернет|кто\s+звонил|опци)",
+                   r"(докин|докуп|доки[нд]|подкин|накин)\w*\s+(\w+\s+){0,3}(\d+\s*гб|гб|гиг|трафик|интернет|пакет)"],
     "roaming": [r"роуминг", r"за\s*границ", r"за\s+рубеж", r"в\s+(турци|египт|казахстан|армени|грузи|таиланд|оаэ|китай|европ)"],
     "settings_modem": [r"\bapn\b", r"точк\w+\s+доступа", r"режим\w*\s+модема", r"раздат\w*|раздач\w*|модем\w*|hotspot",
                        r"настро\w+\s+(\w+\s+)?(интернет|сет|apn|ммс|mms)"],
     "other_motiv": [r"(перенос|перенести|перейти\s+с\s+номером|сохранить\s+номер)",
                     r"(замен|поменя|восстанов|перевыпус)\w*\s+(\w+\s+){0,2}(сим|sim|esim|есим)", r"ошибочн\w+\s+(плат|пополн|перевод)",
+                    r"(получ|оформ|сдела|перей\w*\s+на)\w*\s+(\w+\s+){0,2}(esim|есим|е-сим|электронн\w+\s+сим)",
                     r"по\s+ошибке\s+(\w+\s+){0,2}(пополн|оплат|перев|положил)", r"переоформ",
                     r"(не\s+на\s+тот|на\s+чужой)\s+номер", r"(расторг|договор|детализаци\w+\s+за\s+год|справк)"],
 }
@@ -194,17 +210,29 @@ _GREETING_ONLY = re.compile(
     r"специалист|оператор|человек|живой\s+человек|помогите(,?\s+пожалуйста)?|help|хелп|вопрос|есть\s+вопрос|"
     r"можно\s+вопрос|у\s+меня\s+вопрос|подскажите|пожалуйста|срочно|ку|hi|hello)[\s!.?,)]*$", re.I)
 _NAME_ONLY = re.compile(r"^([а-я]+)(\s+[а-я]+){0,2}[\s!.?,]*$", re.I)
-_OPERATOR = re.compile(r"(оператор|специалист|живо\w+\s+человек|соедините)", re.I)
+_OPERATOR = re.compile(r"(оператор|специалист|живо\w+\s+человек|соедините|"
+                       r"(переключ\w*|соедин\w*|позов\w*|дайте)\s+(\w+\s+)?(на\s+|с\s+)?(живо\w+\s+)?человек)", re.I)
 # Согласие на предложенную передачу: «да, передайте», «давайте оператора», «да»
 _HANDOFF_YES = re.compile(r"^(да|ага|давайте|хорошо|ок|окей|конечно|угу)?[\s,!.]*(перед\w*|соедин\w*|зов\w*|оператор\w*)?[\s!.]*$",
                           re.I)
 
 
+_YES_HEAD = re.compile(r"^(да|ага|давайте|давай|хорошо|ок|окей|конечно|угу|согласен|согласна|передава\w*|переда\w*|соедин\w*"
+                       r"|зов\w*)\b", re.I)
+
+
 def accepts_handoff(text: str, history: list[dict] | None) -> bool:
     """Абонент соглашается на передачу, которую агент предложил в прошлой реплике."""
     t = normalize(text)
-    if not t or not _HANDOFF_YES.match(t):
+    if not t:
         return False
+    if not _HANDOFF_YES.match(t):
+        # «да, передавайте, побыстрее»: согласие в начале и пара слов без новой темы
+        words = re.findall(r"[а-яa-z0-9]+", t)
+        short = len(words) <= 5 and not any(p.search(t) for pats in _PAT.values() for p in pats)
+        handover = len(words) <= 10 and re.search(r"переда\w*|заявк\w*|оформ\w*|соедин\w*", t)
+        if not (_YES_HEAD.match(t) and (short or handover)):
+            return False
     last = next((str(h.get("content", "")) for h in reversed(history or []) if h.get("role") == "assistant"), "")
     # вопрос агента, в котором есть оператор: «Передать обращение оператору с резюме?»
     offered = any("оператор" in q.lower() for q in re.findall(r"[^.!?\n]*\?", last))
@@ -217,7 +245,8 @@ def accepts_handoff(text: str, history: list[dict] | None) -> bool:
 OFFTOPIC_HINT = re.compile(r"(погод|фильм|сериал|рецепт|анекдот|стих|футбол|хоккей|курс\s+(доллар|евро)|новост|гороскоп\s+на|"
                            r"кино\s+посмотреть|игр[аеуы]|уравнен|сочинени|переведи\s+текст|код\s+на)", re.I)
 REFUND = re.compile(r"(верн\w*|возвра\w*|компенс\w*)", re.I)
-NOT_HELPED = re.compile(r"(не\s+помогл|не\s+работает\s+(все\s+)?(равно|так\s+и)|так\s+и\s+не|вс[её]\s+равно\s+не|без\s+изменений)", re.I)
+NOT_HELPED = re.compile(r"(не\s+помогл|не\s+работает\s+(все\s+)?(равно|так\s+и)|так\s+и\s+не|вс[её]\s+равно\s+не|без\s+изменений|"
+                        r"ничего\s+не\s+измен|вс[её]\s+так\s+же|вс[её]\s+(по-прежнему|как\s+было))", re.I)
 
 _COMMON_NAMES = {"анна", "мария", "елена", "ольга", "наталья", "татьяна", "ирина", "светлана", "иван", "сергей",
                  "алексей", "андрей", "дмитрий", "павел", "игорь", "михаил", "николай", "роман", "юлия", "марина",
@@ -235,6 +264,29 @@ _ABOUT_BOT = re.compile(
 _REPEAT = re.compile(
     r"(повтор\w*|ещ[её]\s+раз|пропустил\w*|не\s+(увидел|успел\w*\s+прочит|расслышал)\w*"
     r"|что\s+(ты|вы)\s+(там\s+)?(написал|сказал|ответил|прислал)\w*|не\s+понял\w*\s*(\W*|что\s+(ты|вы)\s+\w+)$)", re.I)
+# Закрытие разговора и отказ от предложенного: на это не нужно ничего запускать и переспрашивать
+_BYE = r"пока|до\s+свидания|всего\s+доброго|хорошего\s+дня|удачи|спс|благодарствую"
+_THANKS = re.compile(rf"^(спасибо|благодарю|понятно|ясно|поняла?|всё|все|ок|окей|хорошо|отлично|супер|ладно|разобрал\w*|{_BYE})"
+                     rf"([\s,!.]+(спасибо|большое|огромное|благодарю|понятно|ясно|всё|все|вопросов\s+нет|больше\s+ничего|{_BYE}))*"
+                     r"[\s!.)]*$", re.I)
+_DECLINE = re.compile(r"^(нет|не\s+надо|не\s+нужно|не\s+стоит|пока\s+не\s+надо|не,?\s+спасибо|нет,?\s+спасибо|отмена"
+                      r"|не\s+передавай\w*|не\s+сейчас)([\s,!.]+(спасибо|не\s+надо|не\s+нужно))*[\s!.]*$"
+                      # «нашёлся, блокировать не надо», «оставлю как есть»
+                      r"|^([а-яё]+[\s,]+){0,4}(не\s+надо|не\s+нужно|не\s+требуется|уже\s+не\s+актуально)[\s!.]*$"
+                      r"|^(нет,?\s+)?(оставлю|оставим)\s+(как\s+есть|так|прежн\w+|сво\w+)[\s!.]*$", re.I)
+
+# Темы, где следующий шаг — оператор. Для них важно отличить просьбу от раздумья (см. deliberation)
+OPERATOR_LABELS = {"block_number", "other_motiv"}   # смена тарифа — всегда в чате (правила организаторов)
+# Признаки раздумья и сравнения. Решение по ним не принимается: реплика уходит модели (поле act)
+_DELIBERATION = re.compile(r"(\bдума\w*|подумыва\w*|задумыва\w*|\bесли\b|может\s*быть|\bможет,|стоит\s+ли|сравн\w*"
+                           r"|вариант\w*|не\s+знаю|сомнева\w*|колеблю|присматрива\w*|прикидыва\w*|расскаж\w*|подробн\w*)",
+                           re.I)
+
+
+def deliberation(text: str) -> bool:
+    return bool(_DELIBERATION.search(normalize(text)))
+
+
 _MD = re.compile(r"\*\*|`|\[|\]\([^)]*\)")
 
 
@@ -251,12 +303,16 @@ def is_quote(text: str, history: list[dict] | None) -> bool:
 
 
 def dialog_act(text: str, history: list[dict] | None) -> str | None:
-    """about_bot | repeat | quote | None — только для реплик без признаков намерения."""
+    """about_bot | repeat | quote | thanks | decline | None — только для реплик без признаков намерения."""
     t = normalize(text)
     words = re.findall(r"[а-яa-z0-9]+", t)
     has_bot_turn = any(h.get("role") == "assistant" for h in (history or []))
     if has_bot_turn and is_quote(text, history):
         return "quote"
+    if has_bot_turn and _DECLINE.match(t):
+        return "decline"
+    if has_bot_turn and _THANKS.match(t):
+        return "thanks"
     if len(words) > 12:
         return None
     if has_bot_turn and _REPEAT.search(t):
@@ -281,7 +337,8 @@ class RuleResult:
     refund: bool = False
     operator_request: bool = False
     not_helped: bool = False
-    dialog: str | None = None  # greeting | about_bot | repeat | quote
+    dialog: str | None = None  # greeting | about_bot | repeat | quote | thanks | decline
+    act: str | None = None     # вид реплики, если правила в нём уверены (thanks | decline)
 
 
 def classify(text: str, history: list[dict] | None = None) -> RuleResult:
@@ -298,6 +355,8 @@ def classify(text: str, history: list[dict] | None = None) -> RuleResult:
         cands.remove("balance")          # «оплатил, а баланс прежний» — платёж не зачислился
     if "package_limit" in cands and "slow_internet" in cands:
         cands.remove("slow_internet")    # «еле работает — пакет закончился»: причина названа
+    if "package_limit" in cands and "service_on" in cands:
+        cands.remove("package_limit")    # «гиги закончились, докиньте 3 гига» — просьба подключить пакет
     if "change_tariff" in cands and "tariff_info" in cands:
         cands.remove("tariff_info")      # «что-то выгоднее моего тарифа? хочу поменять» — смена тарифа
     if "package_limit" in cands and "tariff_info" in cands:
@@ -316,6 +375,8 @@ def classify(text: str, history: list[dict] | None = None) -> RuleResult:
     act = dialog_act(text, history)
     if act and (not cands or act == "quote"):
         res.label, res.dialog = "unclear", act
+        if act in ("thanks", "decline"):
+            res.act = act
         return res
     elliptic = bool(history) and (len(words) <= 4 or t.startswith(("а ", "и ", "а если", "а как", "а что")))
     if len(cands) == 1 and not elliptic and len(words) <= 14 and not OFFTOPIC_HINT.search(t):

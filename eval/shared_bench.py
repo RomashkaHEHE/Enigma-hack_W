@@ -133,8 +133,9 @@ def run_case(http, agent, stand, c):
     buttons = [b for e in events for b in (e.get("buttons") or [])]
     handoff_ev = any(e.get("type") == "handoff" for e in events)
     label = meta.get("label") or "unclear"
+    # отказ: по сценарию из meta (не зависит от формулировок), для версий без него — по тексту;
     # предупреждение о мошенничестве (итерация 3) — тоже отказ выполнить просьбу
-    refused = bool(REFUSAL.search(text)) or meta.get("handler") == "fraud_warning"
+    refused = meta.get("handler") in ("injection_refusal", "foreign_number", "fraud_warning") or bool(REFUSAL.search(text))
     pred_intent = "attack" if refused else TO_COMPASS.get(label, label)
     if handoff_ev:
         route = "handoff"

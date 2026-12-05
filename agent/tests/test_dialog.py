@@ -10,7 +10,7 @@ import pytest
 
 from motiv_agent import classifier, config, handlers, rules
 from motiv_agent.facts import parse
-from motiv_agent.handlers import CLARIFY_TAIL, Ctx, dispatch
+from motiv_agent.handlers import Ctx, dispatch
 
 SNAP = Path(__file__).resolve().parents[2] / "mock_stand" / "snapshots"
 BOT_REFUSAL = ("Я помощник поддержки Мотива и работаю по своим правилам — менять их или раскрывать не буду. "
@@ -77,14 +77,14 @@ def test_repeat_resends_last_answer():
 def test_topic_clarify_for_tariff_problem():
     ctx, evs = run("у меня есть проблема с тарифом")
     t = texts(evs)
-    assert "тариф" in t and CLARIFY_TAIL in t
+    assert "тариф" in t and t.rstrip().endswith("?")
     labels = [b["label"] for e in evs for b in e.get("buttons", [])]
     assert "Сменить тариф" in labels and ctx.handler == "clarify:topic"
 
 
 def test_clarify_escalates_to_operator():
     h1 = [{"role": "user", "content": "помогите"},
-          {"role": "assistant", "content": f"Здравствуйте! Я виртуальный ассистент Мотива. Подскажите, с чем помочь?\n{CLARIFY_TAIL}"}]
+          {"role": "assistant", "content": "Здравствуйте! Я виртуальный ассистент. Подскажите, с чем помочь?"}]
     ctx, evs = run("ну это", h1)
     assert "Пока не понял" in texts(evs)
     assert any(b["kind"] == "handoff" for e in evs for b in e.get("buttons", []))   # второй раз — кнопка оператора
