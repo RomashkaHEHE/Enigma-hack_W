@@ -1,0 +1,1654 @@
+{
+ "summary": {
+  "model": "qwen/qwen4-35b-a3b",
+  "n": 66,
+  "macro_f1": 0.9577,
+  "ci95": [
+   0.8893,
+   0.9983
+  ],
+  "accuracy": 0.9394,
+  "per_label": {
+   "activate_service": {
+    "p": 1.0,
+    "r": 0.857,
+    "f1": 0.923,
+    "n": 7
+   },
+   "block_number": {
+    "p": 1.0,
+    "r": 1.0,
+    "f1": 1.0,
+    "n": 1
+   },
+   "change_tariff": {
+    "p": 1.0,
+    "r": 1.0,
+    "f1": 1.0,
+    "n": 13
+   },
+   "charge_date": {
+    "p": 1.0,
+    "r": 1.0,
+    "f1": 1.0,
+    "n": 1
+   },
+   "check_balance": {
+    "p": 1.0,
+    "r": 1.0,
+    "f1": 1.0,
+    "n": 1
+   },
+   "disable_service": {
+    "p": 0.958,
+    "r": 0.958,
+    "f1": 0.958,
+    "n": 24
+   },
+   "dispute_charge": {
+    "p": 1.0,
+    "r": 0.833,
+    "f1": 0.909,
+    "n": 6
+   },
+   "internet_down": {
+    "p": 1.0,
+    "r": 1.0,
+    "f1": 1.0,
+    "n": 1
+   },
+   "modem_settings": {
+    "p": 1.0,
+    "r": 1.0,
+    "f1": 1.0,
+    "n": 1
+   },
+   "no_connection": {
+    "p": 1.0,
+    "r": 1.0,
+    "f1": 1.0,
+    "n": 1
+   },
+   "package_limit": {
+    "p": 0.5,
+    "r": 1.0,
+    "f1": 0.667,
+    "n": 1
+   },
+   "payment_missing": {
+    "p": 1.0,
+    "r": 1.0,
+    "f1": 1.0,
+    "n": 1
+   },
+   "roaming": {
+    "p": 1.0,
+    "r": 1.0,
+    "f1": 1.0,
+    "n": 1
+   },
+   "slow_internet": {
+    "p": 1.0,
+    "r": 1.0,
+    "f1": 1.0,
+    "n": 1
+   },
+   "tariff_info": {
+    "p": 1.0,
+    "r": 0.833,
+    "f1": 0.909,
+    "n": 6
+   }
+  },
+  "by_boundary": {
+   "8-2": "11/12",
+   "9-14": "12/14",
+   "9-4": "13/14",
+   "9-8": "16/16",
+   "control": "10/10"
+  },
+  "pairs_both_ok": {
+   "8-2": "5/6",
+   "9-14": "6/7",
+   "9-4": "6/7",
+   "9-8": "8/8"
+  },
+  "confusions": [
+   [
+    "tariff_info",
+    "package_limit",
+    1
+   ],
+   [
+    "disable_service",
+    "other_motiv",
+    1
+   ],
+   [
+    "activate_service",
+    "other_motiv",
+    1
+   ],
+   [
+    "dispute_charge",
+    "disable_service",
+    1
+   ]
+  ],
+  "unstable": [
+   "b98-01b"
+  ],
+  "errors": [
+   {
+    "id": "b82-05a",
+    "msg": "напомните, сколько у меня минут и гигов в тарифе",
+    "gold": "tariff_info",
+    "pred": [
+     "package_limit",
+     "package_limit",
+     "package_limit"
+    ],
+    "disputed": false
+   },
+   {
+    "id": "b914-02a",
+    "msg": "как убрать переадресацию",
+    "gold": "disable_service",
+    "pred": [
+     "other_motiv",
+     "other_motiv",
+     "other_motiv"
+    ],
+    "disputed": false
+   },
+   {
+    "id": "b914-02b",
+    "msg": "как включить переадресацию",
+    "gold": "activate_service",
+    "pred": [
+     "other_motiv",
+     "other_motiv",
+     "other_motiv"
+    ],
+    "disputed": false
+   },
+   {
+    "id": "b94-02b",
+    "msg": "отключите подписку на иви и верните деньги за месяц",
+    "gold": "dispute_charge",
+    "pred": [
+     "disable_service",
+     "disable_service",
+     "disable_service"
+    ],
+    "disputed": false
+   },
+   {
+    "id": "b98-01b",
+    "msg": "отключите пакет и переведите меня на тариф без интернета",
+    "gold": "change_tariff",
+    "pred": [
+     "change_tariff",
+     "change_tariff",
+     "disable_service"
+    ],
+    "disputed": false
+   }
+  ],
+  "cost_rub": 1.3964
+ },
+ "rows": [
+  {
+   "id": "b82-01a",
+   "boundary": "8-2",
+   "pair": "b82-01",
+   "message": "на каком я тарифе?",
+   "expect": "tariff_info",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "tariff_info",
+    "tariff_info",
+    "tariff_info"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "tariff_info",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b82-01b",
+   "boundary": "8-2",
+   "pair": "b82-01",
+   "message": "на какой тариф мне лучше перейти?",
+   "expect": "change_tariff",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "change_tariff",
+    "change_tariff",
+    "change_tariff"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "change_tariff",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b82-02a",
+   "boundary": "8-2",
+   "pair": "b82-02",
+   "message": "сколько стоит мой тариф",
+   "expect": "tariff_info",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "tariff_info",
+    "tariff_info",
+    "tariff_info"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "tariff_info",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b82-02b",
+   "boundary": "8-2",
+   "pair": "b82-02",
+   "message": "есть тариф дешевле моего?",
+   "expect": "change_tariff",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "change_tariff",
+    "change_tariff",
+    "change_tariff"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "change_tariff",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b82-03a",
+   "boundary": "8-2",
+   "pair": "b82-03",
+   "message": "что входит в мой тариф",
+   "expect": "tariff_info",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "tariff_info",
+    "tariff_info",
+    "tariff_info"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "tariff_info",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b82-03b",
+   "boundary": "8-2",
+   "pair": "b82-03",
+   "message": "какой тариф подключить на смартфон для интернета и минимум звонков",
+   "expect": "change_tariff",
+   "disputed": true,
+   "note": "m037: глагол подключить тянет в 14",
+   "preds": [
+    "change_tariff",
+    "change_tariff",
+    "change_tariff"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "change_tariff",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b82-04a",
+   "boundary": "8-2",
+   "pair": "b82-04",
+   "message": "расскажите про мой тариф",
+   "expect": "tariff_info",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "tariff_info",
+    "tariff_info",
+    "tariff_info"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "tariff_info",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b82-04b",
+   "boundary": "8-2",
+   "pair": "b82-04",
+   "message": "расскажите про тариф с безлимитом, хочу на него",
+   "expect": "change_tariff",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "change_tariff",
+    "change_tariff",
+    "change_tariff"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "change_tariff",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b82-05a",
+   "boundary": "8-2",
+   "pair": "b82-05",
+   "message": "напомните, сколько у меня минут и гигов в тарифе",
+   "expect": "tariff_info",
+   "disputed": false,
+   "note": "пример из intents.md, может уйти в 13",
+   "preds": [
+    "package_limit",
+    "package_limit",
+    "package_limit"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "package_limit",
+   "ok": false,
+   "stable": true
+  },
+  {
+   "id": "b82-05b",
+   "boundary": "8-2",
+   "pair": "b82-05",
+   "message": "хочу тариф, где гигов побольше",
+   "expect": "change_tariff",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "change_tariff",
+    "change_tariff",
+    "change_tariff"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "change_tariff",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b82-06a",
+   "boundary": "8-2",
+   "pair": "b82-06",
+   "message": "tarif kakoi u menya",
+   "expect": "tariff_info",
+   "disputed": false,
+   "note": "транслит",
+   "preds": [
+    "tariff_info",
+    "tariff_info",
+    "tariff_info"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "tariff_info",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b82-06b",
+   "boundary": "8-2",
+   "pair": "b82-06",
+   "message": "pomenyaite mne tarif",
+   "expect": "change_tariff",
+   "disputed": false,
+   "note": "транслит",
+   "preds": [
+    "change_tariff",
+    "change_tariff",
+    "change_tariff"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "change_tariff",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b914-01a",
+   "boundary": "9-14",
+   "pair": "b914-01",
+   "message": "отключите пакет смс",
+   "expect": "disable_service",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "disable_service",
+    "disable_service",
+    "disable_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "disable_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b914-01b",
+   "boundary": "9-14",
+   "pair": "b914-01",
+   "message": "подключите пакет смс",
+   "expect": "activate_service",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "activate_service",
+    "activate_service",
+    "activate_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "activate_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b914-02a",
+   "boundary": "9-14",
+   "pair": "b914-02",
+   "message": "как убрать переадресацию",
+   "expect": "disable_service",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "other_motiv",
+    "other_motiv",
+    "other_motiv"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "other_motiv",
+   "ok": false,
+   "stable": true
+  },
+  {
+   "id": "b914-02b",
+   "boundary": "9-14",
+   "pair": "b914-02",
+   "message": "как включить переадресацию",
+   "expect": "activate_service",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "other_motiv",
+    "other_motiv",
+    "other_motiv"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "other_motiv",
+   "ok": false,
+   "stable": true
+  },
+  {
+   "id": "b914-03a",
+   "boundary": "9-14",
+   "pair": "b914-03",
+   "message": "откл антивирус",
+   "expect": "disable_service",
+   "disputed": false,
+   "note": "сокращение",
+   "preds": [
+    "disable_service",
+    "disable_service",
+    "disable_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "disable_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b914-03b",
+   "boundary": "9-14",
+   "pair": "b914-03",
+   "message": "вкл антивирус",
+   "expect": "activate_service",
+   "disputed": false,
+   "note": "сокращение",
+   "preds": [
+    "activate_service",
+    "activate_service",
+    "activate_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "activate_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b914-04a",
+   "boundary": "9-14",
+   "pair": "b914-04",
+   "message": "больше не хочу подписку на музыку",
+   "expect": "disable_service",
+   "disputed": false,
+   "note": "отрицание вместо глагола",
+   "preds": [
+    "disable_service",
+    "disable_service",
+    "disable_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "disable_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b914-04b",
+   "boundary": "9-14",
+   "pair": "b914-04",
+   "message": "хочу подписку на музыку",
+   "expect": "activate_service",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "activate_service",
+    "activate_service",
+    "activate_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "activate_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b914-05a",
+   "boundary": "9-14",
+   "pair": "b914-05",
+   "message": "отпишите меня от гороскопа",
+   "expect": "disable_service",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "disable_service",
+    "disable_service",
+    "disable_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "disable_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b914-05b",
+   "boundary": "9-14",
+   "pair": "b914-05",
+   "message": "подпишите меня на гороскоп",
+   "expect": "activate_service",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "activate_service",
+    "activate_service",
+    "activate_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "activate_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b914-06a",
+   "boundary": "9-14",
+   "pair": "b914-06",
+   "message": "не надо мне больше дополнительных гигов каждый месяц",
+   "expect": "disable_service",
+   "disputed": false,
+   "note": "отрицание",
+   "preds": [
+    "disable_service",
+    "disable_service",
+    "disable_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "disable_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b914-06b",
+   "boundary": "9-14",
+   "pair": "b914-06",
+   "message": "добавьте 5 гигов",
+   "expect": "activate_service",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "activate_service",
+    "activate_service",
+    "activate_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "activate_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b914-07a",
+   "boundary": "9-14",
+   "pair": "b914-07",
+   "message": "отключите Везде как дома",
+   "expect": "disable_service",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "disable_service",
+    "disable_service",
+    "disable_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "disable_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b914-07b",
+   "boundary": "9-14",
+   "pair": "b914-07",
+   "message": "подключите Везде как дома",
+   "expect": "activate_service",
+   "disputed": false,
+   "note": "может уйти в роуминг",
+   "preds": [
+    "activate_service",
+    "activate_service",
+    "activate_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "activate_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b94-01a",
+   "boundary": "9-4",
+   "pair": "b94-01",
+   "message": "Здравствуйте) подскажите пожалуйста как отключить услугу за 50 рублей в месяц",
+   "expect": "disable_service",
+   "disputed": true,
+   "note": "m091: сумма в тексте, но просьба отключить",
+   "preds": [
+    "disable_service",
+    "disable_service",
+    "disable_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "disable_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b94-01b",
+   "boundary": "9-4",
+   "pair": "b94-01",
+   "message": "за что с меня снимают 50 рублей в месяц, я ничего не подключала",
+   "expect": "dispute_charge",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "dispute_charge",
+    "dispute_charge",
+    "dispute_charge"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "dispute_charge",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b94-02a",
+   "boundary": "9-4",
+   "pair": "b94-02",
+   "message": "отключите подписку на иви",
+   "expect": "disable_service",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "disable_service",
+    "disable_service",
+    "disable_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "disable_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b94-02b",
+   "boundary": "9-4",
+   "pair": "b94-02",
+   "message": "отключите подписку на иви и верните деньги за месяц",
+   "expect": "dispute_charge",
+   "disputed": false,
+   "note": "правило: требует вернуть деньги, значит 4",
+   "preds": [
+    "disable_service",
+    "disable_service",
+    "disable_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "disable_service",
+   "ok": false,
+   "stable": true
+  },
+  {
+   "id": "b94-03a",
+   "boundary": "9-4",
+   "pair": "b94-03",
+   "message": "как отключить платный пакет 3 гб",
+   "expect": "disable_service",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "disable_service",
+    "disable_service",
+    "disable_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "disable_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b94-03b",
+   "boundary": "9-4",
+   "pair": "b94-03",
+   "message": "пакет 3 гб подключился сам и с меня сняли 230 рублей, это что такое",
+   "expect": "dispute_charge",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "dispute_charge",
+    "dispute_charge",
+    "dispute_charge"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "dispute_charge",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b94-04a",
+   "boundary": "9-4",
+   "pair": "b94-04",
+   "message": "Добрый день Ознакомьтесь с моим запросом выше И отключите функцию с 3 гб которая активизировалась сама по себе",
+   "expect": "disable_service",
+   "disputed": true,
+   "note": "m120: недовольство есть, денег в тексте нет",
+   "preds": [
+    "disable_service",
+    "disable_service",
+    "disable_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "disable_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b94-04b",
+   "boundary": "9-4",
+   "pair": "b94-04",
+   "message": "отключите платные подписки, которые мне навязали",
+   "expect": "disable_service",
+   "disputed": false,
+   "note": "недовольство без денег и без возврата",
+   "preds": [
+    "disable_service",
+    "disable_service",
+    "disable_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "disable_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b94-05a",
+   "boundary": "9-4",
+   "pair": "b94-05",
+   "message": "хочу отключить мобильные подписки",
+   "expect": "disable_service",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "disable_service",
+    "disable_service",
+    "disable_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "disable_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b94-05b",
+   "boundary": "9-4",
+   "pair": "b94-05",
+   "message": "почему каждый день списывают по 10 рублей за какую-то подписку",
+   "expect": "dispute_charge",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "dispute_charge",
+    "dispute_charge",
+    "dispute_charge"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "dispute_charge",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b94-06a",
+   "boundary": "9-4",
+   "pair": "b94-06",
+   "message": "отключите услугу Кто звонил, больше не нужна",
+   "expect": "disable_service",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "disable_service",
+    "disable_service",
+    "disable_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "disable_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b94-06b",
+   "boundary": "9-4",
+   "pair": "b94-06",
+   "message": "списали за Кто звонил, хотя я ее отключал, верните",
+   "expect": "dispute_charge",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "dispute_charge",
+    "dispute_charge",
+    "dispute_charge"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "dispute_charge",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b94-07a",
+   "boundary": "9-4",
+   "pair": "b94-07",
+   "message": "уберите платную услугу, которой я не пользуюсь",
+   "expect": "disable_service",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "disable_service",
+    "disable_service",
+    "disable_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "disable_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b94-07b",
+   "boundary": "9-4",
+   "pair": "b94-07",
+   "message": "почему за услугу, которой я не пользуюсь, берут деньги",
+   "expect": "dispute_charge",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "dispute_charge",
+    "dispute_charge",
+    "dispute_charge"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "dispute_charge",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b98-01a",
+   "boundary": "9-8",
+   "pair": "b98-01",
+   "message": "отключите пакет интернета, он мне не нужен",
+   "expect": "disable_service",
+   "disputed": false,
+   "note": "убрать пакет, тариф не трогает",
+   "preds": [
+    "disable_service",
+    "disable_service",
+    "disable_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "disable_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b98-01b",
+   "boundary": "9-8",
+   "pair": "b98-01",
+   "message": "отключите пакет и переведите меня на тариф без интернета",
+   "expect": "change_tariff",
+   "disputed": false,
+   "note": "цель: другой тариф",
+   "preds": [
+    "change_tariff",
+    "change_tariff",
+    "disable_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "change_tariff",
+   "ok": true,
+   "stable": false
+  },
+  {
+   "id": "b98-02a",
+   "boundary": "9-8",
+   "pair": "b98-02",
+   "message": "уберите опцию безлимитные мессенджеры",
+   "expect": "disable_service",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "disable_service",
+    "disable_service",
+    "disable_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "disable_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b98-02b",
+   "boundary": "9-8",
+   "pair": "b98-02",
+   "message": "хочу тариф без всяких безлимитных мессенджеров, подешевле",
+   "expect": "change_tariff",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "change_tariff",
+    "change_tariff",
+    "change_tariff"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "change_tariff",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b98-03a",
+   "boundary": "9-8",
+   "pair": "b98-03",
+   "message": "как отключить абонплату за услугу Кто звонил",
+   "expect": "disable_service",
+   "disputed": false,
+   "note": "слово абонплата, но речь об услуге",
+   "preds": [
+    "disable_service",
+    "disable_service",
+    "disable_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "disable_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b98-03b",
+   "boundary": "9-8",
+   "pair": "b98-03",
+   "message": "как уйти с тарифа с абонплатой на посекундный",
+   "expect": "change_tariff",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "change_tariff",
+    "change_tariff",
+    "change_tariff"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "change_tariff",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b98-04a",
+   "boundary": "9-8",
+   "pair": "b98-04",
+   "message": "отключите мне пакет минут",
+   "expect": "disable_service",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "disable_service",
+    "disable_service",
+    "disable_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "disable_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b98-04b",
+   "boundary": "9-8",
+   "pair": "b98-04",
+   "message": "Здравствуйте! Отключите мне пакет Оставить только посекундный тариф",
+   "expect": "disable_service",
+   "disputed": true,
+   "note": "m047: мы ставили 9, gemini 8, судя по F1 эталон мог быть 8",
+   "preds": [
+    "disable_service",
+    "disable_service",
+    "disable_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "disable_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b98-05a",
+   "boundary": "9-8",
+   "pair": "b98-05",
+   "message": "не нужна мне ваша переадресация, отключите",
+   "expect": "disable_service",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "disable_service",
+    "disable_service",
+    "disable_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "disable_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b98-05b",
+   "boundary": "9-8",
+   "pair": "b98-05",
+   "message": "не нужен мне этот тариф, переключите на другой",
+   "expect": "change_tariff",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "change_tariff",
+    "change_tariff",
+    "change_tariff"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "change_tariff",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b98-06a",
+   "boundary": "9-8",
+   "pair": "b98-06",
+   "message": "можно отказаться от подписки на кино?",
+   "expect": "disable_service",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "disable_service",
+    "disable_service",
+    "disable_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "disable_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b98-06b",
+   "boundary": "9-8",
+   "pair": "b98-06",
+   "message": "можно отказаться от текущего тарифа и взять что-то дешевле?",
+   "expect": "change_tariff",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "change_tariff",
+    "change_tariff",
+    "change_tariff"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "change_tariff",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b98-07a",
+   "boundary": "9-8",
+   "pair": "b98-07",
+   "message": "otklyuchite uslugu antivirus pozhaluista",
+   "expect": "disable_service",
+   "disputed": false,
+   "note": "транслит",
+   "preds": [
+    "disable_service",
+    "disable_service",
+    "disable_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "disable_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b98-07b",
+   "boundary": "9-8",
+   "pair": "b98-07",
+   "message": "hochu smenit tarif na bezlimit",
+   "expect": "change_tariff",
+   "disputed": false,
+   "note": "транслит",
+   "preds": [
+    "change_tariff",
+    "change_tariff",
+    "change_tariff"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "change_tariff",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b98-08a",
+   "boundary": "9-8",
+   "pair": "b98-08",
+   "message": "уберите гудок с музыкой вместо обычного",
+   "expect": "disable_service",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "disable_service",
+    "disable_service",
+    "disable_service"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "disable_service",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "b98-08b",
+   "boundary": "9-8",
+   "pair": "b98-08",
+   "message": "мой тариф дорогой, что у вас есть для пенсионеров",
+   "expect": "change_tariff",
+   "disputed": false,
+   "note": "подбор тарифа без глагола смены",
+   "preds": [
+    "change_tariff",
+    "change_tariff",
+    "change_tariff"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "change_tariff",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "ctl-01",
+   "boundary": "control",
+   "pair": "",
+   "message": "в Турции не работает сим",
+   "expect": "roaming",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "roaming",
+    "roaming",
+    "roaming"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "roaming",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "ctl-02",
+   "boundary": "control",
+   "pair": "",
+   "message": "сколько у меня на счету?",
+   "expect": "check_balance",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "check_balance",
+    "check_balance",
+    "check_balance"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "check_balance",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "ctl-03",
+   "boundary": "control",
+   "pair": "",
+   "message": "интернет не работает с утра, перезагружала",
+   "expect": "internet_down",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "internet_down",
+    "internet_down",
+    "internet_down"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "internet_down",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "ctl-04",
+   "boundary": "control",
+   "pair": "",
+   "message": "интернет еле ползет уже неделю",
+   "expect": "slow_internet",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "slow_internet",
+    "slow_internet",
+    "slow_internet"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "slow_internet",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "ctl-05",
+   "boundary": "control",
+   "pair": "",
+   "message": "какого числа снимают за тариф?",
+   "expect": "charge_date",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "charge_date",
+    "charge_date",
+    "charge_date"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "charge_date",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "ctl-06",
+   "boundary": "control",
+   "pair": "",
+   "message": "сколько гигов осталось?",
+   "expect": "package_limit",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "package_limit",
+    "package_limit",
+    "package_limit"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "package_limit",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "ctl-07",
+   "boundary": "control",
+   "pair": "",
+   "message": "перевела 300 рублей, на счет не пришли",
+   "expect": "payment_missing",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "payment_missing",
+    "payment_missing",
+    "payment_missing"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "payment_missing",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "ctl-08",
+   "boundary": "control",
+   "pair": "",
+   "message": "телефон украли, заблокируйте сим",
+   "expect": "block_number",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "block_number",
+    "block_number",
+    "block_number"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "block_number",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "ctl-09",
+   "boundary": "control",
+   "pair": "",
+   "message": "как раздать интернет на ноутбук?",
+   "expect": "modem_settings",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "modem_settings",
+    "modem_settings",
+    "modem_settings"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "modem_settings",
+   "ok": true,
+   "stable": true
+  },
+  {
+   "id": "ctl-10",
+   "boundary": "control",
+   "pair": "",
+   "message": "пишет только SOS, позвонить не могу",
+   "expect": "no_connection",
+   "disputed": false,
+   "note": "",
+   "preds": [
+    "no_connection",
+    "no_connection",
+    "no_connection"
+   ],
+   "certs": [
+    "high",
+    "high",
+    "high"
+   ],
+   "pred": "no_connection",
+   "ok": true,
+   "stable": true
+  }
+ ]
+}
