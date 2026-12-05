@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 KEYS = ("LLM_BASE_URL", "LLM_API_KEY", "LLM_MODEL", "LLM_ESCALATION_MODEL", "LLM_WRITER_MODEL", "LLM_EXTRA_BODY",
         "STAND_URL", "CLIENT_ID", "CLIENT_SECRET", "RULES_FIRST", "WHITELIST_URL", "COOLING_CHECK_URL",
-        "AGENT_DEBUG_EVENTS", "AGENT_DEBUG_HEADER")
+        "AGENT_DEBUG_EVENTS", "AGENT_DEBUG_HEADER", "AGENT_CLASSIFY_ENDPOINT")
 PIDS = ROOT / ".local" / "run_local.pids"   # stop_local.ps1 останавливает только эти процессы
 
 
@@ -47,6 +47,7 @@ def main():
     ap.add_argument("--app-port", default="3101")
     a = ap.parse_args()
     env = {**os.environ, **read_env(Path(a.env_file)), "PYTHONIOENCODING": "utf-8"}
+    env.setdefault("AGENT_DEBUG_HEADER", "1")   # локально разбор хода доступен; в проде по умолчанию выключен
     procs = []
     live = a.live and env.get("CLIENT_ID") and env.get("CLIENT_SECRET")
     if a.live and not live:

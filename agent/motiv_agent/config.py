@@ -44,7 +44,9 @@ APN_NAME = _env("APN_NAME", "inet.ycc.ru")
 # AGENT_DEBUG_EVENTS=1 — всегда; иначе по заголовку X-Debug-Events: 1, если он не запрещён (AGENT_DEBUG_HEADER=0 в проде).
 # Секретов и данных профиля в meta нет: только метки, времена, токены и стоимость.
 DEBUG_EVENTS = _env("AGENT_DEBUG_EVENTS", "0") == "1"
-DEBUG_HEADER_ALLOWED = _env("AGENT_DEBUG_HEADER", "1") == "1"
+DEBUG_HEADER_ALLOWED = _env("AGENT_DEBUG_HEADER", "0") == "1"
+# /classify — служебный метод для перекрёстной оценки: вызывает модель без входа абонента, поэтому по умолчанию выключен
+CLASSIFY_ENDPOINT = _env("AGENT_CLASSIFY_ENDPOINT", "0") == "1"
 
 # Доступ команды к стенду — только для шлюза входа /stand/oauth/token. Агенту для чтения он не нужен.
 CLIENT_ID = _env("CLIENT_ID")

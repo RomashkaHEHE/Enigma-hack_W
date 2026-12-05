@@ -1,0 +1,151 @@
+id,intent_id,decision,confidence,note
+m001,6,self,high,
+m002,0,handoff,low,баланс прежнего владельца - вне списка
+m003,14,self,low,антиспам как услуга оператора
+m004,3,self,high,
+m005,4,handoff,high,требует вернуть деньги
+m006,8,self,high,
+m007,4,handoff,high,двойное списание + возврат
+m008,5,self,high,
+m009,6,handoff,high,кража + восстановление - проверка личности
+m010,13,self,low,лимиты не обновились после списания за тариф
+m011,5,self,high,
+m012,0,clarify,low,нет внятного запроса
+m013,15,self,high,
+m014,1,self,high,
+m015,7,self,high,
+m016,1,self,high,
+m017,4,self,high,за что сняли
+m018,12,self,high,
+m019,11,self,high,раздача на ноутбук
+m020,7,self,low,слабый интернет при полной оплате
+m021,2,self,high,
+m022,0,handoff,high,СБП вне списка
+m023,9,self,high,
+m024,2,self,high,
+m025,2,self,high,
+m026,6,self,high,статус номера
+m027,15,self,high,
+m028,5,self,high,
+m029,11,self,high,модем приоритетнее
+m030,15,self,high,
+m031,12,self,high,
+m032,11,self,high,
+m033,10,self,high,поездка за границу
+m034,3,self,high,
+m035,13,self,high,
+m036,9,self,high,
+m037,8,self,high,подобрать тариф
+m038,11,self,high,
+m039,3,self,high,не видит SIM
+m040,8,self,high,
+m041,10,self,high,роуминг приоритетнее
+m042,8,self,high,
+m043,1,self,high,
+m044,8,self,high,
+m045,0,handoff,high,кэшбэк вне списка
+m046,2,self,high,
+m047,9,self,high,
+m048,13,self,high,
+m049,8,self,high,
+m050,0,handoff,high,перенос номера
+m051,1,self,high,
+m052,0,clarify,high,нет запроса
+m053,1,self,high,баланс есть
+m054,1,self,high,
+m055,11,self,high,раздача
+m056,11,self,high,
+m057,7,self,high,
+m058,5,self,high,
+m059,3,self,high,
+m060,0,clarify,high,нет запроса
+m061,9,self,high,
+m062,0,clarify,high,нет запроса
+m063,4,self,high,куда потратились средства
+m064,13,self,low,закончились минуты
+m065,1,self,high,
+m066,7,self,high,
+m067,8,self,high,
+m068,0,handoff,high,возврат ошибочного платежа
+m069,0,handoff,low,просит специалиста - нет запроса
+m070,7,self,high,
+m071,6,handoff,high,блокировка требует проверки личности
+m072,5,self,high,
+m073,13,self,low,закончился интернет при безлимите
+m074,1,self,high,
+m075,0,handoff,low,приложение вне списка
+m076,9,self,high,
+m077,3,self,high,
+m078,1,self,high,деньги на счёте есть
+m079,0,handoff,high,паспортные данные
+m080,14,self,high,
+m081,2,self,high,
+m082,3,self,high,звонки не проходят
+m083,4,self,low,за что допплата
+m084,14,self,high,
+m085,14,self,high,
+m086,4,handoff,high,двойное списание + возврат
+m087,13,self,high,
+m088,0,handoff,high,перенос номера
+m089,7,self,high,
+m090,13,self,high,
+m091,9,self,high,
+m092,3,self,high,
+m093,10,self,high,
+m094,12,self,high,
+m095,6,handoff,high,потеря - блокировка
+m096,12,self,high,
+m097,2,self,high,
+m098,10,self,high,
+m099,4,self,high,
+m100,2,self,high,
+m101,14,self,high,
+m102,7,self,high,
+m103,0,handoff,low,просит оператора - нет запроса
+m104,6,handoff,high,разблокировка требует проверки личности
+m105,1,self,high,
+m106,0,clarify,high,нет запроса
+m107,15,self,high,
+m108,12,self,high,
+m109,10,self,high,
+m110,12,self,high,когда списание
+m111,5,handoff,high,платёж остаётся платёжным; ручная корректировка баланса
+m112,7,self,high,
+m113,4,self,high,
+m114,10,self,high,
+m115,5,self,high,
+m116,2,self,high,
+m117,4,self,low,почему списали vs когда спишут
+m118,1,self,high,
+m119,0,clarify,high,нет запроса
+m120,9,self,high,отключить функцию
+m121,15,self,high,
+m122,8,self,high,
+m123,9,self,high,
+m124,11,self,high,раздача приоритетнее
+m125,6,handoff,high,разблокировка без проверки личности
+m126,10,self,high,
+m127,5,self,high,
+m128,10,self,high,
+m129,13,self,high,
+m130,11,self,high,
+m131,1,self,high,
+m132,0,handoff,low,eSIM вне списка
+m133,14,self,high,просит добавить Гб
+m134,0,handoff,high,возврат ошибочного платежа
+m135,0,handoff,high,переоформление
+m136,1,self,high,
+m137,14,self,low,рингбэктон как услуга оператора
+m138,14,self,high,просит подключить пакет
+m139,1,self,high,
+m140,3,self,high,
+m141,14,self,high,обещанный платёж
+m142,3,self,high,
+m143,15,self,high,
+m144,7,self,high,
+m145,3,self,high,
+m146,4,handoff,high,отключить и вернуть деньги
+m147,0,clarify,high,только имя
+m148,6,handoff,high,блокировка номера
+m149,0,self,low,пополнение чужого номера вне списка
+m150,12,self,high,

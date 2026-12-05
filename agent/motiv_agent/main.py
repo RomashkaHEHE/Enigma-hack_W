@@ -160,11 +160,13 @@ class ClassifyIn(BaseModel):
     own: str | None = None
 
 
-ROUTE_BY_LABEL = {"unclear": "clarify", "other_motiv": "handoff", "change_tariff": "handoff", "block_number": "handoff"}
+ROUTE_BY_LABEL = {"unclear": "clarify", "other_motiv": "handoff"}
 
 
 @app.post("/classify")
 async def classify(body: ClassifyIn):
+    if not config.CLASSIFY_ENDPOINT:
+        return JSONResponse({"message": "Not found"}, status_code=404)
     usage = llm.Usage()
     t0 = time.perf_counter()
     c = await classifier.classify(body.message[:2000], _clean_history(body.history), body.own, usage)

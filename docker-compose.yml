@@ -36,7 +36,7 @@ services:
       CLIENT_ID: ${CLIENT_ID:-demo}
       CLIENT_SECRET: ${CLIENT_SECRET:-demo}
       AGENT_DEBUG_EVENTS: ${AGENT_DEBUG_EVENTS:-0}
-      AGENT_DEBUG_HEADER: ${AGENT_DEBUG_HEADER:-1}
+      AGENT_DEBUG_HEADER: ${AGENT_DEBUG_HEADER:-0}
     ports: ["8101:8101"]
     depends_on: [stand-mock]
 
