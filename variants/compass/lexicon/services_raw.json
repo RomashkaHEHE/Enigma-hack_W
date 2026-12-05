@@ -1,0 +1,1214 @@
+[
+  {
+    "code": 1,
+    "alt_codes": [],
+    "name": "Телефония Исх.",
+    "short_name": null,
+    "name_variants": [],
+    "name_sources": {
+      "Телефония Исх.": [
+        "live_profiles.json:billing.services.service"
+      ]
+    },
+    "kind": "service",
+    "price": null,
+    "period": null,
+    "description": null,
+    "can_self": false,
+    "can_activate": null,
+    "can_deactivate": null,
+    "origin": "live",
+    "seen": {
+      "live_connected": 11
+    },
+    "variants": {},
+    "kb_mock": [],
+    "sources": [
+      "live_profiles.json:billing.services.service"
+    ],
+    "notes": [
+      "can_self=false выведено: услуга подключена у абонентов, но ее нет в available_services (live)"
+    ]
+  },
+  {
+    "code": 2,
+    "alt_codes": [],
+    "name": "Передача SMS",
+    "short_name": "ПЕРSMS",
+    "name_variants": [],
+    "name_sources": {
+      "Передача SMS": [
+        "live_profiles.json:billing.services.service"
+      ]
+    },
+    "kind": "service",
+    "price": null,
+    "period": null,
+    "description": null,
+    "can_self": false,
+    "can_activate": null,
+    "can_deactivate": null,
+    "origin": "live",
+    "seen": {
+      "live_connected": 11
+    },
+    "variants": {},
+    "kb_mock": [],
+    "sources": [
+      "live_profiles.json:billing.services.service"
+    ],
+    "notes": [
+      "can_self=false выведено: услуга подключена у абонентов, но ее нет в available_services (live)"
+    ]
+  },
+  {
+    "code": 4,
+    "alt_codes": [],
+    "name": "Международная связь",
+    "short_name": null,
+    "name_variants": [],
+    "name_sources": {
+      "Международная связь": [
+        "live_profiles.json:billing.services.service"
+      ]
+    },
+    "kind": "service",
+    "price": null,
+    "period": null,
+    "description": null,
+    "can_self": false,
+    "can_activate": null,
+    "can_deactivate": null,
+    "origin": "live",
+    "seen": {
+      "live_connected": 11
+    },
+    "variants": {},
+    "kb_mock": [],
+    "sources": [
+      "live_profiles.json:billing.services.service"
+    ],
+    "notes": [
+      "can_self=false выведено: услуга подключена у абонентов, но ее нет в available_services (live)"
+    ]
+  },
+  {
+    "code": 5,
+    "alt_codes": [],
+    "name": "Роуминг",
+    "short_name": "Р",
+    "name_variants": [],
+    "name_sources": {
+      "Роуминг": [
+        "live_profiles.json:available_services",
+        "live_profiles.json:billing.services.service",
+        "mock:profiles.json:available_services",
+        "mock:stand_mock/data.py:CATALOG",
+        "mock:stand_mock/data.py:FULL_NAMES"
+      ]
+    },
+    "kind": "service",
+    "price": 0,
+    "period": "бесплатно",
+    "description": "Звонки и интернет в поездках по тарифам роуминга.",
+    "can_self": true,
+    "can_activate": null,
+    "can_deactivate": true,
+    "origin": "live",
+    "seen": {
+      "live_connected": 11,
+      "live_available": 11,
+      "mock_available": 4
+    },
+    "variants": {
+      "period": [
+        {
+          "value": "бесплатно",
+          "sources": [
+            "live_profiles.json:available_services"
+          ]
+        },
+        {
+          "value": "бессрочно",
+          "sources": [
+            "mock:profiles.json:available_services",
+            "mock:stand_mock/data.py:CATALOG"
+          ]
+        }
+      ],
+      "description": [
+        {
+          "value": "Звонки и интернет в поездках по тарифам роуминга.",
+          "sources": [
+            "live_profiles.json:available_services"
+          ]
+        },
+        {
+          "value": "Пользование сетью партнёров вне домашнего региона. Подключение и отключение бесплатные.",
+          "sources": [
+            "mock:profiles.json:available_services",
+            "mock:stand_mock/data.py:CATALOG"
+          ]
+        }
+      ]
+    },
+    "kb_mock": [
+      {
+        "article_id": 9001,
+        "title": "Роуминг по России"
+      },
+      {
+        "article_id": 9002,
+        "title": "Роуминг за границей"
+      }
+    ],
+    "sources": [
+      "live_profiles.json:billing.services.service",
+      "live_profiles.json:available_services",
+      "mock:profiles.json:available_services",
+      "mock:stand_mock/data.py:CATALOG",
+      "mock:stand_mock/data.py:FULL_NAMES",
+      "mock:stand_mock/kb.py:9001",
+      "mock:stand_mock/kb.py:9002"
+    ],
+    "notes": []
+  },
+  {
+    "code": 7,
+    "alt_codes": [],
+    "name": "АОН",
+    "short_name": "АОН",
+    "name_variants": [],
+    "name_sources": {
+      "АОН": [
+        "live_profiles.json:billing.services.service"
+      ]
+    },
+    "kind": "service",
+    "price": null,
+    "period": null,
+    "description": null,
+    "can_self": false,
+    "can_activate": null,
+    "can_deactivate": null,
+    "origin": "live",
+    "seen": {
+      "live_connected": 11
+    },
+    "variants": {},
+    "kb_mock": [],
+    "sources": [
+      "live_profiles.json:billing.services.service"
+    ],
+    "notes": [
+      "can_self=false выведено: услуга подключена у абонентов, но ее нет в available_services (live)"
+    ]
+  },
+  {
+    "code": 113,
+    "alt_codes": [],
+    "name": "Переадресация",
+    "short_name": "ПЕРВ",
+    "name_variants": [],
+    "name_sources": {
+      "Переадресация": [
+        "live_profiles.json:available_services",
+        "live_profiles.json:billing.services.service",
+        "live_profiles.json:detalization.operations"
+      ]
+    },
+    "kind": "service",
+    "price": 12,
+    "period": "в месяц",
+    "description": "Переадресация вызовов на другой номер.",
+    "can_self": true,
+    "can_activate": true,
+    "can_deactivate": true,
+    "origin": "live",
+    "seen": {
+      "live_available": 11,
+      "live_connected": 1
+    },
+    "variants": {},
+    "kb_mock": [],
+    "sources": [
+      "live_profiles.json:available_services",
+      "live_profiles.json:billing.services.service",
+      "live_profiles.json:detalization.operations"
+    ],
+    "notes": []
+  },
+  {
+    "code": 114,
+    "alt_codes": [],
+    "name": "Ожидание вызова",
+    "short_name": null,
+    "name_variants": [],
+    "name_sources": {
+      "Ожидание вызова": [
+        "live_profiles.json:billing.services.service"
+      ]
+    },
+    "kind": "service",
+    "price": null,
+    "period": null,
+    "description": null,
+    "can_self": false,
+    "can_activate": null,
+    "can_deactivate": null,
+    "origin": "live",
+    "seen": {
+      "live_connected": 11
+    },
+    "variants": {},
+    "kb_mock": [],
+    "sources": [
+      "live_profiles.json:billing.services.service"
+    ],
+    "notes": [
+      "can_self=false выведено: услуга подключена у абонентов, но ее нет в available_services (live)"
+    ]
+  },
+  {
+    "code": 1244,
+    "alt_codes": [],
+    "name": "Мобильный интернет",
+    "short_name": "МИ",
+    "name_variants": [],
+    "name_sources": {
+      "Мобильный интернет": [
+        "live_profiles.json:available_services",
+        "live_profiles.json:billing.services.service",
+        "team-kit/README.md:L108",
+        "mock:profiles.json:billing.services.service",
+        "mock:profiles.json:available_services",
+        "mock:stand_mock/data.py:CATALOG",
+        "mock:stand_mock/data.py:FULL_NAMES"
+      ]
+    },
+    "kind": "service",
+    "price": 0,
+    "period": "бесплатно",
+    "description": "Базовая услуга доступа в интернет.",
+    "can_self": true,
+    "can_activate": true,
+    "can_deactivate": true,
+    "origin": "live",
+    "seen": {
+      "live_connected": 9,
+      "live_available": 11,
+      "mock_connected": 4,
+      "mock_available": 4
+    },
+    "variants": {
+      "period": [
+        {
+          "value": "бесплатно",
+          "sources": [
+            "live_profiles.json:available_services"
+          ]
+        },
+        {
+          "value": "бессрочно",
+          "sources": [
+            "mock:profiles.json:available_services",
+            "mock:stand_mock/data.py:CATALOG"
+          ]
+        }
+      ],
+      "description": [
+        {
+          "value": "Базовая услуга доступа в интернет.",
+          "sources": [
+            "live_profiles.json:available_services"
+          ]
+        },
+        {
+          "value": "Доступ в мобильный интернет по условиям тарифа. Подключение бесплатное.",
+          "sources": [
+            "mock:profiles.json:available_services",
+            "mock:stand_mock/data.py:CATALOG"
+          ]
+        }
+      ]
+    },
+    "kb_mock": [
+      {
+        "article_id": 9001,
+        "title": "Роуминг по России"
+      },
+      {
+        "article_id": 9008,
+        "title": "Период охлаждения SIM-карты"
+      }
+    ],
+    "sources": [
+      "live_profiles.json:billing.services.service",
+      "live_profiles.json:available_services",
+      "mock:profiles.json:billing.services.service",
+      "mock:profiles.json:available_services",
+      "team-kit/README.md:L108",
+      "mock:stand_mock/data.py:CATALOG",
+      "mock:stand_mock/data.py:FULL_NAMES",
+      "mock:stand_mock/kb.py:9001",
+      "mock:stand_mock/kb.py:9008"
+    ],
+    "notes": []
+  },
+  {
+    "code": 1249,
+    "alt_codes": [],
+    "name": "Досрочная перезагрузка тарифа",
+    "short_name": null,
+    "name_variants": [],
+    "name_sources": {
+      "Досрочная перезагрузка тарифа": [
+        "live_profiles.json:available_services",
+        "mock:profiles.json:available_services",
+        "mock:stand_mock/data.py:CATALOG"
+      ],
+      "досрочная перезагрузка тарифа": [
+        "team-kit/README.md:L108"
+      ]
+    },
+    "kind": "service",
+    "price": null,
+    "period": "разово",
+    "description": "Списывается абонплата, пакеты минут, SMS и ГБ обновляются, дата списания сдвигается.",
+    "can_self": true,
+    "can_activate": true,
+    "can_deactivate": null,
+    "origin": "live",
+    "seen": {
+      "live_available": 11,
+      "mock_available": 4
+    },
+    "variants": {
+      "price": [
+        {
+          "value": 313,
+          "sources": [
+            "live_profiles.json:available_services",
+            "mock:profiles.json:available_services"
+          ]
+        },
+        {
+          "value": 450,
+          "sources": [
+            "live_profiles.json:available_services"
+          ]
+        },
+        {
+          "value": 290,
+          "sources": [
+            "mock:profiles.json:available_services"
+          ]
+        },
+        {
+          "value": 420,
+          "sources": [
+            "mock:profiles.json:available_services"
+          ]
+        }
+      ],
+      "description": [
+        {
+          "value": "Списывается абонплата, пакеты минут, SMS и ГБ обновляются, дата списания сдвигается.",
+          "sources": [
+            "live_profiles.json:available_services"
+          ]
+        },
+        {
+          "value": "Пакеты тарифа обновляются сразу, не дожидаясь даты списания. Стоит как абонентская плата, следующее списание сдвигается.",
+          "sources": [
+            "mock:profiles.json:available_services",
+            "mock:stand_mock/data.py:CATALOG"
+          ]
+        }
+      ]
+    },
+    "kb_mock": [],
+    "sources": [
+      "live_profiles.json:available_services",
+      "mock:profiles.json:available_services",
+      "team-kit/README.md:L108",
+      "mock:stand_mock/data.py:CATALOG"
+    ],
+    "notes": [
+      "README: стоит как абонплата",
+      "в самом надежном источнике несколько цен: 313, 450"
+    ]
+  },
+  {
+    "code": 1256,
+    "alt_codes": [],
+    "name": "Телефония Вх.",
+    "short_name": null,
+    "name_variants": [],
+    "name_sources": {
+      "Телефония Вх.": [
+        "live_profiles.json:billing.services.service"
+      ]
+    },
+    "kind": "service",
+    "price": null,
+    "period": null,
+    "description": null,
+    "can_self": false,
+    "can_activate": null,
+    "can_deactivate": null,
+    "origin": "live",
+    "seen": {
+      "live_connected": 11
+    },
+    "variants": {},
+    "kb_mock": [],
+    "sources": [
+      "live_profiles.json:billing.services.service"
+    ],
+    "notes": [
+      "can_self=false выведено: услуга подключена у абонентов, но ее нет в available_services (live)"
+    ]
+  },
+  {
+    "code": 1257,
+    "alt_codes": [],
+    "name": "Междугородная связь",
+    "short_name": null,
+    "name_variants": [],
+    "name_sources": {
+      "Междугородная связь": [
+        "live_profiles.json:billing.services.service"
+      ]
+    },
+    "kind": "service",
+    "price": null,
+    "period": null,
+    "description": null,
+    "can_self": false,
+    "can_activate": null,
+    "can_deactivate": null,
+    "origin": "live",
+    "seen": {
+      "live_connected": 11
+    },
+    "variants": {},
+    "kb_mock": [],
+    "sources": [
+      "live_profiles.json:billing.services.service"
+    ],
+    "notes": [
+      "can_self=false выведено: услуга подключена у абонентов, но ее нет в available_services (live)"
+    ]
+  },
+  {
+    "code": 1304,
+    "alt_codes": [],
+    "name": "Прием SMS",
+    "short_name": "ПSMS",
+    "name_variants": [],
+    "name_sources": {
+      "Прием SMS": [
+        "live_profiles.json:billing.services.service"
+      ]
+    },
+    "kind": "service",
+    "price": null,
+    "period": null,
+    "description": null,
+    "can_self": false,
+    "can_activate": null,
+    "can_deactivate": null,
+    "origin": "live",
+    "seen": {
+      "live_connected": 11
+    },
+    "variants": {},
+    "kb_mock": [],
+    "sources": [
+      "live_profiles.json:billing.services.service"
+    ],
+    "notes": [
+      "can_self=false выведено: услуга подключена у абонентов, но ее нет в available_services (live)"
+    ]
+  },
+  {
+    "code": 1682,
+    "alt_codes": [],
+    "name": "Удержание вызова",
+    "short_name": null,
+    "name_variants": [],
+    "name_sources": {
+      "Удержание вызова": [
+        "live_profiles.json:billing.services.service"
+      ]
+    },
+    "kind": "service",
+    "price": null,
+    "period": null,
+    "description": null,
+    "can_self": false,
+    "can_activate": null,
+    "can_deactivate": null,
+    "origin": "live",
+    "seen": {
+      "live_connected": 11
+    },
+    "variants": {},
+    "kb_mock": [],
+    "sources": [
+      "live_profiles.json:billing.services.service"
+    ],
+    "notes": [
+      "can_self=false выведено: услуга подключена у абонентов, но ее нет в available_services (live)"
+    ]
+  },
+  {
+    "code": 1700,
+    "alt_codes": [],
+    "name": "Свой тариф Свердловская",
+    "short_name": null,
+    "name_variants": [
+      "Свой тариф Курганская",
+      "Свой тариф Ханты-Мансийский",
+      "Свой тариф Ямало-Ненецкий"
+    ],
+    "name_sources": {
+      "Свой тариф Свердловская": [
+        "live_profiles.json:billing.services.service"
+      ],
+      "Свой тариф Курганская": [
+        "live_profiles.json:billing.services.service"
+      ],
+      "Свой тариф Ханты-Мансийский": [
+        "live_profiles.json:billing.services.service"
+      ],
+      "Свой тариф Ямало-Ненецкий": [
+        "live_profiles.json:billing.services.service"
+      ]
+    },
+    "kind": "tariff",
+    "price": null,
+    "period": null,
+    "description": null,
+    "can_self": false,
+    "can_activate": null,
+    "can_deactivate": null,
+    "origin": "live",
+    "seen": {
+      "live_connected": 11
+    },
+    "variants": {},
+    "kb_mock": [],
+    "sources": [
+      "live_profiles.json:billing.services.service"
+    ],
+    "notes": [
+      "на один код несколько названий в самом надежном источнике",
+      "can_self=false выведено: услуга подключена у абонентов, но ее нет в available_services (live)",
+      "название совпадает с названием тарифа в billing.tariff.tariffPlan: это тариф, а не услуга"
+    ]
+  },
+  {
+    "code": 1740,
+    "alt_codes": [],
+    "name": "Пакет интернета 3 ГБ",
+    "short_name": null,
+    "name_variants": [
+      "пакет 3 ГБ"
+    ],
+    "name_sources": {
+      "Пакет интернета 3 ГБ": [
+        "live_profiles.json:available_services"
+      ],
+      "пакет 3 ГБ": [
+        "team-kit/README.md:L108"
+      ],
+      "Пакет 3 ГБ": [
+        "mock:profiles.json:available_services",
+        "mock:stand_mock/data.py:CATALOG"
+      ]
+    },
+    "kind": "service",
+    "price": 230,
+    "period": "разово",
+    "description": "3 ГБ добавляются к остатку и действуют до даты следующего списания абонплаты.",
+    "can_self": true,
+    "can_activate": true,
+    "can_deactivate": null,
+    "origin": "live",
+    "seen": {
+      "live_available": 11,
+      "mock_available": 4
+    },
+    "variants": {
+      "description": [
+        {
+          "value": "3 ГБ добавляются к остатку и действуют до даты следующего списания абонплаты.",
+          "sources": [
+            "live_profiles.json:available_services"
+          ]
+        },
+        {
+          "value": "Дополнительный пакет 3 ГБ интернета. 230 ₽ списываются с баланса сразу при подключении. Пакет можно подключать повторно.",
+          "sources": [
+            "mock:profiles.json:available_services",
+            "mock:stand_mock/data.py:CATALOG"
+          ]
+        }
+      ]
+    },
+    "kb_mock": [],
+    "sources": [
+      "live_profiles.json:available_services",
+      "mock:profiles.json:available_services",
+      "team-kit/README.md:L108",
+      "mock:stand_mock/data.py:CATALOG"
+    ],
+    "notes": []
+  },
+  {
+    "code": 1809,
+    "alt_codes": [],
+    "name": "Передача MMS",
+    "short_name": null,
+    "name_variants": [],
+    "name_sources": {
+      "Передача MMS": [
+        "live_profiles.json:billing.services.service"
+      ]
+    },
+    "kind": "service",
+    "price": null,
+    "period": null,
+    "description": null,
+    "can_self": false,
+    "can_activate": null,
+    "can_deactivate": null,
+    "origin": "live",
+    "seen": {
+      "live_connected": 11
+    },
+    "variants": {},
+    "kb_mock": [],
+    "sources": [
+      "live_profiles.json:billing.services.service"
+    ],
+    "notes": [
+      "can_self=false выведено: услуга подключена у абонентов, но ее нет в available_services (live)"
+    ]
+  },
+  {
+    "code": 1825,
+    "alt_codes": [],
+    "name": "Информирование об окончании средств на балансе",
+    "short_name": null,
+    "name_variants": [],
+    "name_sources": {
+      "Информирование об окончании средств на балансе": [
+        "live_profiles.json:billing.services.service"
+      ]
+    },
+    "kind": "service",
+    "price": null,
+    "period": null,
+    "description": null,
+    "can_self": false,
+    "can_activate": null,
+    "can_deactivate": null,
+    "origin": "live",
+    "seen": {
+      "live_connected": 11
+    },
+    "variants": {},
+    "kb_mock": [],
+    "sources": [
+      "live_profiles.json:billing.services.service"
+    ],
+    "notes": [
+      "can_self=false выведено: услуга подключена у абонентов, но ее нет в available_services (live)"
+    ]
+  },
+  {
+    "code": 1910,
+    "alt_codes": [],
+    "name": "Интернет-пакет (Свой Тариф)",
+    "short_name": "ИП",
+    "name_variants": [],
+    "name_sources": {
+      "Интернет-пакет (Свой Тариф)": [
+        "live_profiles.json:billing.services.ownTariffService",
+        "live_profiles.json:roaming.options"
+      ]
+    },
+    "kind": "service",
+    "price": null,
+    "period": null,
+    "description": null,
+    "can_self": false,
+    "can_activate": null,
+    "can_deactivate": null,
+    "origin": "live",
+    "seen": {
+      "live_connected": 11
+    },
+    "variants": {},
+    "kb_mock": [],
+    "sources": [
+      "live_profiles.json:billing.services.ownTariffService",
+      "live_profiles.json:roaming.options"
+    ],
+    "notes": [
+      "can_self=false выведено: услуга подключена у абонентов, но ее нет в available_services (live)"
+    ]
+  },
+  {
+    "code": 2027,
+    "alt_codes": [],
+    "name": "Доступный интернет",
+    "short_name": null,
+    "name_variants": [],
+    "name_sources": {
+      "Доступный интернет": [
+        "live_profiles.json:available_services",
+        "live_profiles.json:billing.services.service",
+        "team-kit/README.md:L108",
+        "mock:profiles.json:available_services",
+        "mock:stand_mock/data.py:CATALOG",
+        "mock:stand_mock/data.py:FULL_NAMES"
+      ]
+    },
+    "kind": "service",
+    "price": 0,
+    "period": "бесплатно",
+    "description": "Работают только Госуслуги и ВКонтакте. Отключение бесплатное.",
+    "can_self": true,
+    "can_activate": true,
+    "can_deactivate": true,
+    "origin": "live",
+    "seen": {
+      "live_available": 11,
+      "live_connected": 1,
+      "mock_available": 4
+    },
+    "variants": {
+      "period": [
+        {
+          "value": "бесплатно",
+          "sources": [
+            "live_profiles.json:available_services"
+          ]
+        },
+        {
+          "value": "бессрочно",
+          "sources": [
+            "mock:profiles.json:available_services",
+            "mock:stand_mock/data.py:CATALOG"
+          ]
+        }
+      ],
+      "description": [
+        {
+          "value": "Работают только Госуслуги и ВКонтакте. Отключение бесплатное.",
+          "sources": [
+            "live_profiles.json:available_services"
+          ]
+        },
+        {
+          "value": "Режим с ограниченным доступом: работают только Госуслуги и ВКонтакте. После отключения доступ в интернет возвращается полностью.",
+          "sources": [
+            "mock:profiles.json:available_services",
+            "mock:stand_mock/data.py:CATALOG"
+          ]
+        }
+      ]
+    },
+    "kb_mock": [
+      {
+        "article_id": 9009,
+        "title": "Услуга «Доступный интернет»"
+      }
+    ],
+    "sources": [
+      "live_profiles.json:available_services",
+      "live_profiles.json:billing.services.service",
+      "mock:profiles.json:available_services",
+      "team-kit/README.md:L108",
+      "mock:stand_mock/data.py:CATALOG",
+      "mock:stand_mock/data.py:FULL_NAMES",
+      "mock:stand_mock/kb.py:9009"
+    ],
+    "notes": []
+  },
+  {
+    "code": 2060,
+    "alt_codes": [],
+    "name": "Прием MMS",
+    "short_name": null,
+    "name_variants": [],
+    "name_sources": {
+      "Прием MMS": [
+        "live_profiles.json:billing.services.service"
+      ]
+    },
+    "kind": "service",
+    "price": null,
+    "period": null,
+    "description": null,
+    "can_self": false,
+    "can_activate": null,
+    "can_deactivate": null,
+    "origin": "live",
+    "seen": {
+      "live_connected": 11
+    },
+    "variants": {},
+    "kb_mock": [],
+    "sources": [
+      "live_profiles.json:billing.services.service"
+    ],
+    "notes": [
+      "can_self=false выведено: услуга подключена у абонентов, но ее нет в available_services (live)"
+    ]
+  },
+  {
+    "code": 2086,
+    "alt_codes": [],
+    "name": "Везде как дома (параметр Своего тарифа)",
+    "short_name": "ВКД",
+    "name_variants": [],
+    "name_sources": {
+      "Везде как дома (параметр Своего тарифа)": [
+        "live_profiles.json:billing.services.ownTariffService"
+      ]
+    },
+    "kind": "service",
+    "price": null,
+    "period": null,
+    "description": null,
+    "can_self": false,
+    "can_activate": null,
+    "can_deactivate": null,
+    "origin": "live",
+    "seen": {
+      "live_connected": 11
+    },
+    "variants": {},
+    "kb_mock": [],
+    "sources": [
+      "live_profiles.json:billing.services.ownTariffService"
+    ],
+    "notes": [
+      "can_self=false выведено: услуга подключена у абонентов, но ее нет в available_services (live)"
+    ]
+  },
+  {
+    "code": 2101,
+    "alt_codes": [],
+    "name": "Мелодия вместо гудка",
+    "short_name": null,
+    "name_variants": [],
+    "name_sources": {
+      "Мелодия вместо гудка": [
+        "live_profiles.json:available_services",
+        "live_profiles.json:billing.services.service",
+        "live_profiles.json:detalization.operations"
+      ]
+    },
+    "kind": "service",
+    "price": 3,
+    "period": "в сутки",
+    "description": "Мелодия для звонящих вместо гудка.",
+    "can_self": true,
+    "can_activate": true,
+    "can_deactivate": true,
+    "origin": "live",
+    "seen": {
+      "live_available": 11,
+      "live_connected": 1
+    },
+    "variants": {},
+    "kb_mock": [],
+    "sources": [
+      "live_profiles.json:available_services",
+      "live_profiles.json:billing.services.service",
+      "live_profiles.json:detalization.operations"
+    ],
+    "notes": []
+  },
+  {
+    "code": 2102,
+    "alt_codes": [],
+    "name": "Контент-подписка «Гороскоп дня»",
+    "short_name": null,
+    "name_variants": [],
+    "name_sources": {
+      "Контент-подписка «Гороскоп дня»": [
+        "live_profiles.json:available_services",
+        "live_profiles.json:billing.services.service",
+        "live_profiles.json:detalization.operations"
+      ]
+    },
+    "kind": "service",
+    "price": 15,
+    "period": "в сутки",
+    "description": "Ежедневная SMS с гороскопом.",
+    "can_self": true,
+    "can_activate": false,
+    "can_deactivate": true,
+    "origin": "live",
+    "seen": {
+      "live_available": 11,
+      "live_connected": 1
+    },
+    "variants": {},
+    "kb_mock": [],
+    "sources": [
+      "live_profiles.json:available_services",
+      "live_profiles.json:billing.services.service",
+      "live_profiles.json:detalization.operations"
+    ],
+    "notes": []
+  },
+  {
+    "code": 2207,
+    "alt_codes": [],
+    "name": "Период охлаждения SIM-карты",
+    "short_name": null,
+    "name_variants": [
+      "период охлаждения SIM"
+    ],
+    "name_sources": {
+      "Период охлаждения SIM-карты": [
+        "live_profiles.json:billing.services.service",
+        "mock:stand_mock/data.py:FULL_NAMES"
+      ],
+      "период охлаждения SIM": [
+        "team-kit/README.md:L108"
+      ]
+    },
+    "kind": "service",
+    "price": null,
+    "period": null,
+    "description": null,
+    "can_self": false,
+    "can_activate": null,
+    "can_deactivate": null,
+    "origin": "live",
+    "seen": {
+      "live_connected": 1
+    },
+    "variants": {},
+    "kb_mock": [
+      {
+        "article_id": 9008,
+        "title": "Период охлаждения SIM-карты"
+      }
+    ],
+    "sources": [
+      "live_profiles.json:billing.services.service",
+      "team-kit/README.md:L108",
+      "mock:stand_mock/data.py:FULL_NAMES",
+      "mock:stand_mock/kb.py:9008"
+    ],
+    "notes": [
+      "can_self=false выведено: услуга подключена у абонентов, но ее нет в available_services (live)"
+    ]
+  },
+  {
+    "code": 2208,
+    "alt_codes": [],
+    "name": "Период охлаждения SIM-карты (после возвращения из-за рубежа)",
+    "short_name": null,
+    "name_variants": [
+      "период охлаждения SIM",
+      "Период охлаждения SIM-карты (повторный)"
+    ],
+    "name_sources": {
+      "Период охлаждения SIM-карты (после возвращения из-за рубежа)": [
+        "live_profiles.json:billing.services.service"
+      ],
+      "период охлаждения SIM": [
+        "team-kit/README.md:L108"
+      ],
+      "Период охлаждения SIM-карты (повторный)": [
+        "mock:stand_mock/data.py:FULL_NAMES"
+      ]
+    },
+    "kind": "service",
+    "price": null,
+    "period": null,
+    "description": null,
+    "can_self": false,
+    "can_activate": null,
+    "can_deactivate": null,
+    "origin": "live",
+    "seen": {
+      "live_connected": 1
+    },
+    "variants": {},
+    "kb_mock": [
+      {
+        "article_id": 9008,
+        "title": "Период охлаждения SIM-карты"
+      }
+    ],
+    "sources": [
+      "live_profiles.json:billing.services.service",
+      "team-kit/README.md:L108",
+      "mock:stand_mock/data.py:FULL_NAMES",
+      "mock:stand_mock/kb.py:9008"
+    ],
+    "notes": [
+      "can_self=false выведено: услуга подключена у абонентов, но ее нет в available_services (live)"
+    ]
+  },
+  {
+    "code": 3001,
+    "alt_codes": [],
+    "name": "Голосовая связь по тарифу",
+    "short_name": null,
+    "name_variants": [],
+    "name_sources": {
+      "Голосовая связь по тарифу": [
+        "mock:profiles.json:billing.services.ownTariffService"
+      ]
+    },
+    "kind": "service",
+    "price": null,
+    "period": null,
+    "description": null,
+    "can_self": false,
+    "can_activate": null,
+    "can_deactivate": null,
+    "origin": "mock",
+    "seen": {
+      "mock_connected": 4
+    },
+    "variants": {},
+    "kb_mock": [],
+    "sources": [
+      "mock:profiles.json:billing.services.ownTariffService"
+    ],
+    "notes": [
+      "только мок стенда, не боевые данные",
+      "can_self=false выведено: услуга подключена у абонентов, но ее нет в available_services (mock)",
+      "can_self взят из мока"
+    ]
+  },
+  {
+    "code": 3002,
+    "alt_codes": [],
+    "name": "SMS по тарифу",
+    "short_name": null,
+    "name_variants": [],
+    "name_sources": {
+      "SMS по тарифу": [
+        "mock:profiles.json:billing.services.ownTariffService"
+      ]
+    },
+    "kind": "service",
+    "price": null,
+    "period": null,
+    "description": null,
+    "can_self": false,
+    "can_activate": null,
+    "can_deactivate": null,
+    "origin": "mock",
+    "seen": {
+      "mock_connected": 4
+    },
+    "variants": {},
+    "kb_mock": [],
+    "sources": [
+      "mock:profiles.json:billing.services.ownTariffService"
+    ],
+    "notes": [
+      "только мок стенда, не боевые данные",
+      "can_self=false выведено: услуга подключена у абонентов, но ее нет в available_services (mock)",
+      "can_self взят из мока"
+    ]
+  },
+  {
+    "code": 5101,
+    "alt_codes": [],
+    "name": "Подписка «Музыка»",
+    "short_name": null,
+    "name_variants": [],
+    "name_sources": {
+      "Подписка «Музыка»": [
+        "mock:profiles.json:billing.services.service",
+        "mock:profiles.json:available_services",
+        "mock:profiles.json:detalization.operations",
+        "mock:stand_mock/data.py:CATALOG",
+        "mock:stand_mock/data.py:FULL_NAMES"
+      ]
+    },
+    "kind": "service",
+    "price": 199,
+    "period": "в месяц",
+    "description": "Музыкальный сервис. 199 ₽ списываются каждый месяц. Отключить можно в любой момент.",
+    "can_self": true,
+    "can_activate": null,
+    "can_deactivate": true,
+    "origin": "mock",
+    "seen": {
+      "mock_connected": 1,
+      "mock_available": 1
+    },
+    "variants": {},
+    "kb_mock": [],
+    "sources": [
+      "mock:profiles.json:billing.services.service",
+      "mock:profiles.json:available_services",
+      "mock:profiles.json:detalization.operations",
+      "mock:stand_mock/data.py:CATALOG",
+      "mock:stand_mock/data.py:FULL_NAMES"
+    ],
+    "notes": [
+      "только мок стенда, не боевые данные",
+      "can_self взят из мока"
+    ]
+  },
+  {
+    "code": 5102,
+    "alt_codes": [],
+    "name": "Антивирус",
+    "short_name": null,
+    "name_variants": [],
+    "name_sources": {
+      "Антивирус": [
+        "mock:profiles.json:billing.services.service",
+        "mock:profiles.json:available_services",
+        "mock:profiles.json:detalization.operations",
+        "mock:stand_mock/data.py:CATALOG",
+        "mock:stand_mock/data.py:FULL_NAMES"
+      ]
+    },
+    "kind": "service",
+    "price": 99,
+    "period": "в месяц",
+    "description": "Защита от вредоносных ссылок. 99 ₽ списываются каждый месяц. Отключить можно в любой момент.",
+    "can_self": true,
+    "can_activate": null,
+    "can_deactivate": true,
+    "origin": "mock",
+    "seen": {
+      "mock_connected": 1,
+      "mock_available": 1
+    },
+    "variants": {},
+    "kb_mock": [],
+    "sources": [
+      "mock:profiles.json:billing.services.service",
+      "mock:profiles.json:available_services",
+      "mock:profiles.json:detalization.operations",
+      "mock:stand_mock/data.py:CATALOG",
+      "mock:stand_mock/data.py:FULL_NAMES"
+    ],
+    "notes": [
+      "только мок стенда, не боевые данные",
+      "can_self взят из мока"
+    ]
+  }
+]
