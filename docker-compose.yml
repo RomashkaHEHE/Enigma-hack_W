@@ -1,0 +1,38 @@
+# Запуск: cp .env.example .env  (впишите доступ команды)  &&  docker compose up --build
+# Приложение: http://localhost:3201   Агент: http://localhost:8201/health
+# Без доступа к живому стенду: docker compose --profile mock up --build  (мок стенда на http://localhost:8291)
+# ВНИМАНИЕ: этот файл написан, но `docker compose` на машине автора не запускался (Docker не установлен).
+name: compass
+
+services:
+  app:
+    build:
+      context: ./app
+      args:
+        REACT_APP_STAND_URL: ${STAND_URL}
+        REACT_APP_CLIENT_ID: ${CLIENT_ID}
+        REACT_APP_CLIENT_SECRET: ${CLIENT_SECRET}
+        # адрес агента так, как его видит БРАУЗЕР
+        REACT_APP_AGENT_URL: ${AGENT_PUBLIC_URL:-http://localhost:8201/chat}
+    ports: ["3201:80"]
+    depends_on: [agent]
+
+  agent:
+    build: ./agent
+    environment:
+      # агент ходит на стенд из контейнера: с моком это http://stand-mock:8000, иначе тот же STAND_URL
+      STAND_URL: ${AGENT_STAND_URL:-${STAND_URL}}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://routerai.ru/api/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-qwen/qwen4-35b-a3b}
+      LLM_MODEL_STRONG: ${LLM_MODEL_STRONG-mistralai/mistral-small-3.2-24b-instruct}
+      CASCADE_ESCALATE: ${CASCADE_ESCALATE:-medium}
+      LLM_REASONING: ${LLM_REASONING:-none}
+      WHITELIST_URL: ${WHITELIST_URL:-https://motivtelecom.ru/}
+      CAPTCHA_URL: ${CAPTCHA_URL:-https://motivtelecom.ru/}
+    ports: ["8201:8201"]
+
+  stand-mock:
+    profiles: ["mock"]
+    build: ./stand_mock
+    ports: ["8291:8000"]

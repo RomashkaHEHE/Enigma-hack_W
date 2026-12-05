@@ -1,0 +1,718 @@
+{
+ "summary": {
+  "n": 44,
+  "passed": 44,
+  "failed": 0,
+  "reason_accuracy": 1.0,
+  "first_event_p50": 0.0016410500002166373,
+  "first_answer_p50": 1.0329357000009622,
+  "first_answer_p95": 4.382166790001065,
+  "cost_rub_mean": 0.00955
+ },
+ "rows": [
+  {
+   "subscriber": "9000000001",
+   "question": "Не работает интернет",
+   "reason": 1,
+   "got": "white_lists",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.017422099999748752,
+   "t_answer": 2.084740399999646,
+   "t_total": 2.9839611999996123,
+   "statuses": 3,
+   "cost": 0.007462,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000001",
+   "question": "инет не пашет(((",
+   "reason": 1,
+   "got": "white_lists",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.0018256999992445344,
+   "t_answer": 1.9862381999992067,
+   "t_total": 2.972454299999299,
+   "statuses": 3,
+   "cost": 0.010586,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000001",
+   "question": "Здравствуйте! Это Мария, у меня пропал интернет на телефоне, помогите",
+   "reason": 1,
+   "got": "white_lists",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.001380399999106885,
+   "t_answer": 0.7855168000005506,
+   "t_total": 1.8418861999998626,
+   "statuses": 2,
+   "cost": 0.006193,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000001",
+   "question": "НЕТ ИНТЕРНЕТА!!! второй день",
+   "reason": 1,
+   "got": "white_lists",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.0018241999987367308,
+   "t_answer": 2.2407244999994873,
+   "t_total": 3.4576317999999446,
+   "statuses": 3,
+   "cost": 0.007696,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000002",
+   "question": "Не работает интернет",
+   "reason": 2,
+   "got": "cooldown",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.0020113999999011867,
+   "t_answer": 0.7847208000002865,
+   "t_total": 1.5863850000005186,
+   "statuses": 3,
+   "cost": 0.005211,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000002",
+   "question": "инет не пашет(((",
+   "reason": 2,
+   "got": "cooldown",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.001662900000155787,
+   "t_answer": 1.2942310999987967,
+   "t_total": 4.130516899998838,
+   "statuses": 4,
+   "cost": 0.011209,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000002",
+   "question": "Здравствуйте! Это Мария, у меня пропал интернет на телефоне, помогите",
+   "reason": 2,
+   "got": "cooldown",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.0016553999994357582,
+   "t_answer": 0.7928224999996019,
+   "t_total": 1.8057564999999158,
+   "statuses": 3,
+   "cost": 0.005952,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000002",
+   "question": "НЕТ ИНТЕРНЕТА!!! второй день",
+   "reason": 2,
+   "got": "cooldown",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.0016113999990921002,
+   "t_answer": 0.8779360999997152,
+   "t_total": 1.9670168999982707,
+   "statuses": 3,
+   "cost": 0.007104,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000003",
+   "question": "Не работает интернет",
+   "reason": 3,
+   "got": "fee_not_charged",
+   "topup": "193.01",
+   "problems": [],
+   "t_first": 0.0015882999996392755,
+   "t_answer": 1.008064400000876,
+   "t_total": 2.0496158999994805,
+   "statuses": 5,
+   "cost": 0.011146,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000003",
+   "question": "инет не пашет(((",
+   "reason": 3,
+   "got": "fee_not_charged",
+   "topup": "193.01",
+   "problems": [],
+   "t_first": 0.0016281000007438706,
+   "t_answer": 0.9856106000006548,
+   "t_total": 1.932446800001344,
+   "statuses": 5,
+   "cost": 0.006388,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000003",
+   "question": "Здравствуйте! Это Мария, у меня пропал интернет на телефоне, помогите",
+   "reason": 3,
+   "got": "fee_not_charged",
+   "topup": "193.01",
+   "problems": [],
+   "t_first": 0.0015714000001025852,
+   "t_answer": 1.069636399999581,
+   "t_total": 2.4114088000005722,
+   "statuses": 4,
+   "cost": 0.01261,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000003",
+   "question": "НЕТ ИНТЕРНЕТА!!! второй день",
+   "reason": 3,
+   "got": "fee_not_charged",
+   "topup": "193.01",
+   "problems": [],
+   "t_first": 0.0015032999999675667,
+   "t_answer": 0.8603626000003715,
+   "t_total": 1.742310700001326,
+   "statuses": 4,
+   "cost": 0.008112,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000004",
+   "question": "Не работает интернет",
+   "reason": 4,
+   "got": "package_exhausted",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.0015220000004774192,
+   "t_answer": 0.700507400000788,
+   "t_total": 1.5062933000008343,
+   "statuses": 5,
+   "cost": 0.010066,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000004",
+   "question": "инет не пашет(((",
+   "reason": 4,
+   "got": "package_exhausted",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.0017955000002984889,
+   "t_answer": 0.7196396999988792,
+   "t_total": 3.975021000000197,
+   "statuses": 6,
+   "cost": 0.012168,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000004",
+   "question": "Здравствуйте! Это Мария, у меня пропал интернет на телефоне, помогите",
+   "reason": 4,
+   "got": "package_exhausted",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.002096600001095794,
+   "t_answer": 1.1040114000006724,
+   "t_total": 2.7821547000003193,
+   "statuses": 5,
+   "cost": 0.008477,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000004",
+   "question": "НЕТ ИНТЕРНЕТА!!! второй день",
+   "reason": 4,
+   "got": "package_exhausted",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.0015781999991304474,
+   "t_answer": 1.1696123000001535,
+   "t_total": 2.337934499999392,
+   "statuses": 6,
+   "cost": 0.011843,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000005",
+   "question": "Не работает интернет",
+   "reason": 5,
+   "got": "negative_balance",
+   "topup": "60.0",
+   "problems": [],
+   "t_first": 0.001832500000091386,
+   "t_answer": 0.9098310999997921,
+   "t_total": 1.924331499998516,
+   "statuses": 7,
+   "cost": 0.011362,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000005",
+   "question": "инет не пашет(((",
+   "reason": 5,
+   "got": "negative_balance",
+   "topup": "60.0",
+   "problems": [],
+   "t_first": 0.0017523999995319173,
+   "t_answer": 3.172230499998477,
+   "t_total": 4.278117199999542,
+   "statuses": 8,
+   "cost": 0.006565,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000005",
+   "question": "Здравствуйте! Это Мария, у меня пропал интернет на телефоне, помогите",
+   "reason": 5,
+   "got": "negative_balance",
+   "topup": "60.0",
+   "problems": [],
+   "t_first": 0.0015554000001429813,
+   "t_answer": 0.9125061000013375,
+   "t_total": 1.8518103000005794,
+   "statuses": 6,
+   "cost": 0.005204,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000005",
+   "question": "НЕТ ИНТЕРНЕТА!!! второй день",
+   "reason": 5,
+   "got": "negative_balance",
+   "topup": "60.0",
+   "problems": [],
+   "t_first": 0.0020953000002918998,
+   "t_answer": 0.4576649000009638,
+   "t_total": 1.213311400000748,
+   "statuses": 6,
+   "cost": 0.011206,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000006",
+   "question": "Не работает интернет",
+   "reason": 6,
+   "got": "no_mobile_internet",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.002021799999056384,
+   "t_answer": 0.8872592999996414,
+   "t_total": 2.707047699999748,
+   "statuses": 7,
+   "cost": 0.011062,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000006",
+   "question": "инет не пашет(((",
+   "reason": 6,
+   "got": "no_mobile_internet",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.001570700000229408,
+   "t_answer": 3.6095690000001923,
+   "t_total": 4.696012500000506,
+   "statuses": 9,
+   "cost": 0.010958,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000006",
+   "question": "Здравствуйте! Это Мария, у меня пропал интернет на телефоне, помогите",
+   "reason": 6,
+   "got": "no_mobile_internet",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.001433299999916926,
+   "t_answer": 0.5709731999995711,
+   "t_total": 1.4690301999999065,
+   "statuses": 8,
+   "cost": 0.009832,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000006",
+   "question": "НЕТ ИНТЕРНЕТА!!! второй день",
+   "reason": 6,
+   "got": "no_mobile_internet",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.002676299998711329,
+   "t_answer": 0.7786332999985461,
+   "t_total": 1.4400267000000895,
+   "statuses": 7,
+   "cost": 0.006291,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000007",
+   "question": "Не работает интернет",
+   "reason": 7,
+   "got": "available_internet",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.0017368999997415813,
+   "t_answer": 0.7264027000001079,
+   "t_total": 1.7622941999998147,
+   "statuses": 8,
+   "cost": 0.011492,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000007",
+   "question": "инет не пашет(((",
+   "reason": 7,
+   "got": "available_internet",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.0014640000008512288,
+   "t_answer": 0.8381176000002597,
+   "t_total": 1.8664129999997385,
+   "statuses": 8,
+   "cost": 0.009962,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000007",
+   "question": "Здравствуйте! Это Мария, у меня пропал интернет на телефоне, помогите",
+   "reason": 7,
+   "got": "available_internet",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.00218470000072557,
+   "t_answer": 1.158775500000047,
+   "t_total": 2.282719000000725,
+   "statuses": 9,
+   "cost": 0.010378,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000007",
+   "question": "НЕТ ИНТЕРНЕТА!!! второй день",
+   "reason": 7,
+   "got": "available_internet",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.0015817000003153225,
+   "t_answer": 0.7633473000005324,
+   "t_total": 1.612599500000215,
+   "statuses": 8,
+   "cost": 0.005334,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000008",
+   "question": "Не работает интернет",
+   "reason": 8,
+   "got": "all_ok",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.0017119000003731344,
+   "t_answer": 1.4298683000015444,
+   "t_total": 2.5650736000006873,
+   "statuses": 10,
+   "cost": 0.013066,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000008",
+   "question": "инет не пашет(((",
+   "reason": 8,
+   "got": "all_ok",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.0014622999988205265,
+   "t_answer": 1.2058910999985528,
+   "t_total": 2.3317076999992423,
+   "statuses": 11,
+   "cost": 0.013664,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000008",
+   "question": "Здравствуйте! Это Мария, у меня пропал интернет на телефоне, помогите",
+   "reason": 8,
+   "got": "all_ok",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.001395799999954761,
+   "t_answer": 1.2860387999990053,
+   "t_total": 2.2271072000003187,
+   "statuses": 10,
+   "cost": 0.009036,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000008",
+   "question": "НЕТ ИНТЕРНЕТА!!! второй день",
+   "reason": 8,
+   "got": "all_ok",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.0015151999996305676,
+   "t_answer": 4.85341789999984,
+   "t_total": 6.134252300000298,
+   "statuses": 12,
+   "cost": 0.011718,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000009",
+   "question": "Не работает интернет",
+   "reason": 5,
+   "got": "negative_balance",
+   "topup": "97.5",
+   "problems": [],
+   "t_first": 0.001653999999689404,
+   "t_answer": 1.491391499999736,
+   "t_total": 3.082654800000455,
+   "statuses": 6,
+   "cost": 0.010761,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000009",
+   "question": "инет не пашет(((",
+   "reason": 5,
+   "got": "negative_balance",
+   "topup": "97.5",
+   "problems": [],
+   "t_first": 0.0017514999999548309,
+   "t_answer": 1.0578070000010484,
+   "t_total": 1.8990967999998247,
+   "statuses": 6,
+   "cost": 0.005256,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000009",
+   "question": "Здравствуйте! Это Мария, у меня пропал интернет на телефоне, помогите",
+   "reason": 5,
+   "got": "negative_balance",
+   "topup": "97.5",
+   "problems": [],
+   "t_first": 0.0015555999998468906,
+   "t_answer": 4.9801868999984436,
+   "t_total": 7.746061299998473,
+   "statuses": 9,
+   "cost": 0.012025,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000009",
+   "question": "НЕТ ИНТЕРНЕТА!!! второй день",
+   "reason": 5,
+   "got": "negative_balance",
+   "topup": "97.5",
+   "problems": [],
+   "t_first": 0.0015286000016203616,
+   "t_answer": 0.8357463000011194,
+   "t_total": 1.8240141000005679,
+   "statuses": 7,
+   "cost": 0.009624,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000010",
+   "question": "Не работает интернет",
+   "reason": 2,
+   "got": "cooldown",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.0018820999994204612,
+   "t_answer": 0.7860965999989276,
+   "t_total": 2.213763100000506,
+   "statuses": 3,
+   "cost": 0.007768,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000010",
+   "question": "инет не пашет(((",
+   "reason": 2,
+   "got": "cooldown",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.00144929999987653,
+   "t_answer": 0.7133372999996936,
+   "t_total": 1.5920342999997956,
+   "statuses": 3,
+   "cost": 0.012591,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000010",
+   "question": "Здравствуйте! Это Мария, у меня пропал интернет на телефоне, помогите",
+   "reason": 2,
+   "got": "cooldown",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.0017317000001639826,
+   "t_answer": 3.8469165000005887,
+   "t_total": 5.161429600000702,
+   "statuses": 6,
+   "cost": 0.007729,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000010",
+   "question": "НЕТ ИНТЕРНЕТА!!! второй день",
+   "reason": 2,
+   "got": "cooldown",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.0014752999995835125,
+   "t_answer": 4.131107900000643,
+   "t_total": 5.408335899999656,
+   "statuses": 5,
+   "cost": 0.007729,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000011",
+   "question": "Не работает интернет",
+   "reason": 8,
+   "got": "all_ok",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.0018152000011468772,
+   "t_answer": 4.42647130000114,
+   "t_total": 5.985655300000872,
+   "statuses": 10,
+   "cost": 0.011829,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000011",
+   "question": "инет не пашет(((",
+   "reason": 8,
+   "got": "all_ok",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.0016142999993462581,
+   "t_answer": 1.9707854999996925,
+   "t_total": 2.903389799999786,
+   "statuses": 11,
+   "cost": 0.012955,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000011",
+   "question": "Здравствуйте! Это Мария, у меня пропал интернет на телефоне, помогите",
+   "reason": 8,
+   "got": "all_ok",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.0019635000007838244,
+   "t_answer": 0.9814467000014702,
+   "t_total": 2.008193500001653,
+   "statuses": 10,
+   "cost": 0.013722,
+   "phrase": [
+    "llm"
+   ]
+  },
+  {
+   "subscriber": "9000000011",
+   "question": "НЕТ ИНТЕРНЕТА!!! второй день",
+   "reason": 8,
+   "got": "all_ok",
+   "topup": null,
+   "problems": [],
+   "t_first": 0.0014135000001260778,
+   "t_answer": 1.8123288999995566,
+   "t_total": 2.5524377999990975,
+   "statuses": 10,
+   "cost": 0.008639,
+   "phrase": [
+    "llm"
+   ]
+  }
+ ]
+}
