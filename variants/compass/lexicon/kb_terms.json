@@ -1,0 +1,124 @@
+[
+ {
+  "term": "Мобильный интернет",
+  "evidence": [
+   "mock-kb:9001",
+   "doc:01-Кейс.docx",
+   "doc:team-kit/README.md"
+  ],
+  "codes": [
+   "1244",
+   "2207",
+   "2208"
+  ],
+  "bound_code": 1244,
+  "bound_name": "Мобильный интернет"
+ },
+ {
+  "term": "Роуминг",
+  "evidence": [
+   "mock-kb:9002"
+  ],
+  "codes": [],
+  "bound_code": 5,
+  "bound_name": "Роуминг"
+ },
+ {
+  "term": "Доступный интернет",
+  "evidence": [
+   "mock-kb:9009",
+   "doc:01-Кейс.docx",
+   "doc:team-kit/README.md"
+  ],
+  "codes": [
+   "1740",
+   "2027",
+   "230"
+  ],
+  "bound_code": 2027,
+  "bound_name": "Доступный интернет"
+ },
+ {
+  "term": "Когда спишут",
+  "evidence": [
+   "doc:intents.md"
+  ],
+  "codes": [],
+  "bound_code": null,
+  "bound_name": null
+ },
+ {
+  "term": "За что / почему списали",
+  "evidence": [
+   "doc:intents.md"
+  ],
+  "codes": [],
+  "bound_code": null,
+  "bound_name": null
+ },
+ {
+  "term": "Пройти проверку",
+  "evidence": [
+   "doc:01-Кейс.docx"
+  ],
+  "codes": [
+   "2208"
+  ],
+  "bound_code": null,
+  "bound_name": null
+ },
+ {
+  "term": "Баланс",
+  "evidence": [
+   "doc:team-kit/README.md"
+  ],
+  "codes": [
+   "133"
+  ],
+  "bound_code": 1825,
+  "bound_name": "Информирование об окончании средств на балансе"
+ },
+ {
+  "term": "Пополнить на 193,01 ₽",
+  "evidence": [
+   "doc:team-kit/README.md"
+  ],
+  "codes": [
+   "193"
+  ],
+  "bound_code": null,
+  "bound_name": null
+ },
+ {
+  "term": "Подключить 3 ГБ",
+  "evidence": [
+   "doc:team-kit/README.md"
+  ],
+  "codes": [
+   "1740"
+  ],
+  "bound_code": 1740,
+  "bound_name": "Пакет интернета 3 ГБ"
+ },
+ {
+  "term": "Мобильного интернета",
+  "evidence": [
+   "doc:team-kit/README.md"
+  ],
+  "codes": [
+   "1244",
+   "2027"
+  ],
+  "bound_code": 1244,
+  "bound_name": "Мобильный интернет"
+ },
+ {
+  "term": "Почему списали деньги?",
+  "evidence": [
+   "doc:team-kit/README.md"
+  ],
+  "codes": [],
+  "bound_code": null,
+  "bound_name": null
+ }
+]
