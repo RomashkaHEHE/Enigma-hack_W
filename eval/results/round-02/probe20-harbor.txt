@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\Roma\Desktop\projects\hackathons\Enigma\variants\harbor\eval\probe20.py", line 59, in <module>
+    print(f"### [{u}] {msg[:70]!r}  expect={expect}  first={first*1000:.0f}ms total={total:.2f}s")
+                                                            ~~~~~^~~~~
+TypeError: unsupported operand type(s) for *: 'NoneType' and 'int'

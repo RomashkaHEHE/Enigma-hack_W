@@ -35,6 +35,22 @@
 
 const AGENT_URL = process.env.REACT_APP_AGENT_URL || '';
 
+// --- режим отладки -----------------------------------------------------------
+// Включается ?debug=1 в адресе (выключается ?debug=0) или переключателем в меню абонента; запоминается в браузере.
+// Приложение шлёт агенту заголовок X-Debug-Events: 1, агент в конце ответа присылает событие {type:'meta'}
+// с разбором хода (правила, модель, сценарий, вызовы стенда), и чат показывает его под ответом.
+const DEBUG_KEY = 'motiv_debug';
+try {
+  const q = new URLSearchParams(window.location.search).get('debug');
+  if (q === '1' || q === '0') window.localStorage.setItem(DEBUG_KEY, q);
+} catch (e) { /* хранилище недоступно */ }
+export function isDebug() {
+  try { return window.localStorage.getItem(DEBUG_KEY) === '1'; } catch (e) { return false; }
+}
+export function setDebug(on) {
+  try { window.localStorage.setItem(DEBUG_KEY, on ? '1' : '0'); } catch (e) { /* ignore */ }
+}
+
 /**
  * Обработать сообщение абонента. Асинхронный генератор событий (см. выше).
  * @param {{message: string, history: Array<{role: string, content: string}>, token: string}} ctx
@@ -70,7 +86,12 @@ export async function proactiveHint({ profile, token }) {
 async function* remoteAgent({ message, history, token }) {
   const r = await fetch(AGENT_URL, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream, application/json', Authorization: `Bearer ${token}` },
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'text/event-stream, application/json',
+      Authorization: `Bearer ${token}`,
+      ...(isDebug() ? { 'X-Debug-Events': '1' } : {}),
+    },
     body: JSON.stringify({ message, history }),
   });
   if (!r.ok) throw new Error(`Агент ответил ${r.status}`);

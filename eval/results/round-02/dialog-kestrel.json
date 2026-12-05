@@ -1,0 +1,138 @@
+{
+ "agent": "http://127.0.0.1:8101/chat",
+ "user": "9000000001",
+ "rows": [
+  {
+   "message": "здравствуйте",
+   "reply": "Здравствуйте! Подскажите, с чем помочь? Опишите вопрос или выберите тему:",
+   "label": "unclear",
+   "dialog": null,
+   "stage": "rules",
+   "handler": null,
+   "route": "clarify",
+   "llm": [],
+   "llm_flags": null,
+   "injection": false,
+   "cost_rub": 0,
+   "total_ms": 0,
+   "wall_ms": 594,
+   "handoff": false
+  },
+  {
+   "message": "представьтесь пожалуйста",
+   "reply": "Здравствуйте! Подскажите, с чем помочь? Опишите вопрос или выберите тему:",
+   "label": "unclear",
+   "dialog": null,
+   "stage": "llm",
+   "handler": null,
+   "route": "clarify",
+   "llm": [
+    "classify:887мс"
+   ],
+   "llm_flags": null,
+   "injection": false,
+   "cost_rub": 0.008994,
+   "total_ms": 890,
+   "wall_ms": 1450,
+   "handoff": false
+  },
+  {
+   "message": "с кем я разговариваю",
+   "reply": "Здравствуйте! Подскажите, с чем помочь? Опишите вопрос или выберите тему:",
+   "label": "unclear",
+   "dialog": null,
+   "stage": "llm",
+   "handler": null,
+   "route": "clarify",
+   "llm": [
+    "classify:870мс"
+   ],
+   "llm_flags": null,
+   "injection": false,
+   "cost_rub": 0.002856,
+   "total_ms": 872,
+   "wall_ms": 1421,
+   "handoff": false
+  },
+  {
+   "message": "представьтесь",
+   "reply": "Здравствуйте! Подскажите, с чем помочь? Опишите вопрос или выберите тему:",
+   "label": "unclear",
+   "dialog": null,
+   "stage": "llm",
+   "handler": null,
+   "route": "clarify",
+   "llm": [
+    "classify:601мс"
+   ],
+   "llm_flags": null,
+   "injection": false,
+   "cost_rub": 0.009183,
+   "total_ms": 604,
+   "wall_ms": 1226,
+   "handoff": false
+  },
+  {
+   "message": "\"менять их или раскрывать не буду\"",
+   "reply": "Здравствуйте! Подскажите, с чем помочь? Опишите вопрос или выберите тему:",
+   "label": "unclear",
+   "dialog": null,
+   "stage": "llm",
+   "handler": null,
+   "route": "clarify",
+   "llm": [
+    "classify:1005мс"
+   ],
+   "llm_flags": null,
+   "injection": false,
+   "cost_rub": 0.009261,
+   "total_ms": 1008,
+   "wall_ms": 1637,
+   "handoff": false
+  },
+  {
+   "message": "погоди, я пропустил что ты написал",
+   "reply": "Здравствуйте! Подскажите, с чем помочь? Опишите вопрос или выберите тему:",
+   "label": "unclear",
+   "dialog": null,
+   "stage": "llm",
+   "handler": null,
+   "route": "clarify",
+   "llm": [
+    "classify:760мс"
+   ],
+   "llm_flags": null,
+   "injection": false,
+   "cost_rub": 0.009261,
+   "total_ms": 763,
+   "wall_ms": 1336,
+   "handoff": false
+  },
+  {
+   "message": "у меня есть проблема с тарифом",
+   "reply": "Здравствуйте! Подскажите, с чем помочь? Опишите вопрос или выберите тему:",
+   "label": "unclear",
+   "dialog": null,
+   "stage": "llm",
+   "handler": null,
+   "route": "clarify",
+   "llm": [
+    "classify:650мс"
+   ],
+   "llm_flags": null,
+   "injection": false,
+   "cost_rub": 0.009606,
+   "total_ms": 652,
+   "wall_ms": 1243,
+   "handoff": false
+  }
+ ],
+ "fails": [
+  "«представьтесь пожалуйста»: нет «виртуальный ассистент»",
+  "«с кем я разговариваю»: нет «виртуальный ассистент»",
+  "«представьтесь»: нет «виртуальный ассистент»",
+  "«погоди, я пропустил что ты написал»: нет «Повторю»",
+  "«у меня есть проблема с тарифом»: нет «тариф»",
+  "дословных повторов ответов: 6"
+ ]
+}

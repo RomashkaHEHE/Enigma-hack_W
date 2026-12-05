@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { runAgent } from '../agent';
+import { runAgent, isDebug } from '../agent';
 import { getToken, handoff, withToken } from '../stand';
 import { IconBack, IconBot, IconSend, IconCopy, IconCheck } from '../icons';
 import Hourglass from '../components/Hourglass';
@@ -26,6 +26,65 @@ function renderInline(text, keyBase) {
   if (last < text.length) nodes.push(text.slice(last));
   return nodes;
 }
+// Разбор хода агента (режим отладки): событие meta → компактная сводка + раскрывающиеся детали
+const ms = (v) => (v === null || v === undefined ? '—' : `${Math.round(v)} мс`);
+const rub = (v) => `${Number(v || 0).toFixed(4)} ₽`;
+function DebugTrace({ meta }) {
+  const calls = meta.llm_calls || [];
+  const stand = meta.stand_calls || [];
+  const head = [
+    meta.label && `${meta.label}${meta.dialog ? ` · ${meta.dialog}` : ''}`,
+    meta.stage && `${meta.stage}${meta.confidence !== null && meta.confidence !== undefined ? ` ${Number(meta.confidence).toFixed(2)}` : ''}`,
+    meta.route, meta.handler, `${calls.length} LLM`, ms(meta.total_ms), rub(meta.cost_rub),
+  ].filter(Boolean).join(' · ');
+  return (
+    <details className="debug-trace">
+      <summary>🔧 {head}</summary>
+      <div className="debug-grid">
+        <span>Метка / тема</span><b>{meta.label} / {meta.topic}</b>
+        <span>Кто решил</span><b>{meta.stage}{meta.model ? ` (${meta.model})` : ''}</b>
+        <span>Правила видят</span><b>{(meta.rule_candidates || []).join(', ') || '—'}</b>
+        <span>Сценарий</span><b>{meta.handler || '—'} → {meta.route}</b>
+        {meta.injection && <><span>Атака</span><b>да, флаг от {meta.injection_source}</b></>}
+        {meta.llm_flags && meta.llm_flags.injection && !meta.injection && <><span>Флаг модели</span><b>атака — отклонён кодом</b></>}
+        {meta.offtopic_part && <><span>Посторонняя часть</span><b>да</b></>}
+        {meta.diag_reason && <><span>Диагностика</span><b>причина {meta.diag_reason}{meta.diag_amount ? `, ${meta.diag_amount} ₽` : ''}</b></>}
+        {(meta.checked || []).length > 0 && <><span>Проверено</span><b>{meta.checked.join('; ')}</b></>}
+        {(meta.notes || []).length > 0 && <><span>Заметки</span><b>{meta.notes.join('; ')}</b></>}
+        {(meta.guard_rejections || []).length > 0 && <><span>Guard отклонил</span><b>{meta.guard_rejections.join(', ')}</b></>}
+        <span>История</span><b>{meta.history_turns} реплик</b>
+        <span>Первое событие</span><b>{ms(meta.first_event_ms)}</b>
+        <span>Токены / цена</span><b>{meta.tokens} / {rub(meta.cost_rub)}</b>
+        {meta.error && <><span>Ошибка</span><b>{meta.error}</b></>}
+      </div>
+      {calls.length > 0 && (
+        <div className="debug-sec">
+          <div className="debug-sub">Вызовы модели</div>
+          {calls.map((c, i) => (
+            <div key={i} className="debug-call">
+              <div>{c.purpose} · {c.model} · {ms(c.ms)} · {c.prompt_tokens}+{c.completion_tokens} ток. · {rub(c.cost_rub)}
+                {!c.ok && ' · ошибка'}{c.rejected && ` · guard: ${c.rejected}`}</div>
+              {c.output && <code>{c.output}</code>}
+            </div>
+          ))}
+        </div>
+      )}
+      {stand.length > 0 && (
+        <div className="debug-sec">
+          <div className="debug-sub">Вызовы стенда</div>
+          {stand.map((c, i) => <div key={i} className="debug-call">{c.path} · {c.status} · {ms(c.ms)}{c.attempts > 1 ? ` · попыток ${c.attempts}` : ''}</div>)}
+        </div>
+      )}
+      {(meta.timeline || []).length > 0 && (
+        <div className="debug-sec">
+          <div className="debug-sub">Лента событий</div>
+          {meta.timeline.map((e, i) => <div key={i} className="debug-call">{ms(e.ms)} · {e.type} · {e.what}</div>)}
+        </div>
+      )}
+    </details>
+  );
+}
+
 const formatText = (t) => String(t || '').split('\n').map((line, i) => <p key={i}>{renderInline(line, i)}</p>);
 
 // Текст сообщения для истории, которую получает агент.
@@ -67,7 +126,7 @@ export default function ChatScreen({ seed, onConsumeSeed, onBack, onProfileChang
     if (!text || busy) return;
     setInput('');
     const history = messagesRef.current
-      .filter((m) => !m.steps && !m.system && (m.role === 'user' || m.role === 'assistant'))
+      .filter((m) => !m.steps && !m.system && !m.debug && (m.role === 'user' || m.role === 'assistant'))
       .map((m) => ({ role: m.role, content: asHistoryText(m) }))
       .filter((m) => m.content);
     push({ role: 'user', text });
@@ -104,6 +163,8 @@ export default function ChatScreen({ seed, onConsumeSeed, onBack, onProfileChang
         } else if (ev.type === 'error') {
           closeSteps();
           push({ role: 'assistant', error: true, text: ev.text });
+        } else if (ev.type === 'meta' && isDebug()) {
+          push({ role: 'assistant', debug: ev });
         }
       }
     } catch (e) {
@@ -174,6 +235,7 @@ export default function ChatScreen({ seed, onConsumeSeed, onBack, onProfileChang
         )}
 
         {messages.map((m) => {
+          if (m.debug) return <DebugTrace key={m.id} meta={m.debug} />;
           if (m.steps) {
             return (
               <div key={m.id} className="diag-steps">

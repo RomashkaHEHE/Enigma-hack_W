@@ -6,8 +6,8 @@ RUN npm ci --no-audit --no-fund
 COPY public ./public
 COPY src ./src
 ARG REACT_APP_STAND_URL
-ARG REACT_APP_CLIENT_ID
-ARG REACT_APP_CLIENT_SECRET
+# Секрет команды в сборку не передаём: вход идёт через шлюз агента (REACT_APP_AUTH_URL)
+ARG REACT_APP_AUTH_URL
 ARG REACT_APP_AGENT_URL
 RUN npm run build
 

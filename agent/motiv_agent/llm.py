@@ -16,9 +16,12 @@ class Usage:
 
     def add(self, model: str, purpose: str, data: dict, ms: float, ok: bool):
         u = (data or {}).get("usage") or {}
+        out = (((data or {}).get("choices") or [{}])[0].get("message") or {}).get("content") or ""
         self.calls.append({"model": model, "purpose": purpose, "ms": round(ms), "ok": ok,
                            "prompt_tokens": u.get("prompt_tokens", 0), "completion_tokens": u.get("completion_tokens", 0),
-                           "cost_rub": float(u.get("cost") or 0)})
+                           "cost_rub": float(u.get("cost") or 0),
+                           # начало ответа модели — для режима отладки (в журнал сервера не пишется)
+                           "output": out[:300]})
 
     @property
     def cost_rub(self) -> float:

@@ -334,3 +334,16 @@ button { font-family: inherit; }
 
 .presets { display: flex; gap: 8px; flex-wrap: wrap; }
 .presets .btn-ghost { flex: 1; padding: 9px 6px; font-size: 14px; }
+
+/* Режим отладки: разбор хода агента под ответом */
+.debug-trace { margin: 2px 12px 10px; padding: 6px 10px; border: 1px dashed #9aa4b2; border-radius: 10px;
+  background: #f6f8fb; color: #374151; font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.debug-trace summary { cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.debug-grid { display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; margin-top: 6px; }
+.debug-grid span { color: #6b7280; }
+.debug-grid b { font-weight: 600; word-break: break-word; }
+.debug-sec { margin-top: 6px; }
+.debug-sub { color: #6b7280; margin-bottom: 2px; }
+.debug-call { padding: 2px 0; border-top: 1px solid #e5e7eb; word-break: break-word; }
+.debug-call code { display: block; margin-top: 2px; color: #1f2937; background: #eef1f5; padding: 2px 4px;
+  border-radius: 4px; white-space: pre-wrap; }

@@ -1,5 +1,6 @@
 import React from 'react';
 import { logout, resetSubscriber, phoneUrl } from '../stand';
+import { isDebug, setDebug } from '../agent';
 
 // Меню абонента: телефон с SMS, сброс данных на стенде, смена абонента.
 export default function AccountMenu({ onClose, onChanged, onLogout }) {
@@ -16,6 +17,9 @@ export default function AccountMenu({ onClose, onChanged, onLogout }) {
           📱 Телефон абонента (входящие SMS)
         </a>
         <button className="sheet-row" onClick={reset}>↺ Вернуть данные абонента в исходное состояние</button>
+        <button className="sheet-row" onClick={() => { setDebug(!isDebug()); onClose(); }}>
+          🔧 Режим отладки: {isDebug() ? 'включён' : 'выключен'}
+        </button>
         <button className="sheet-row" onClick={() => { logout(); onLogout(); }}>⇄ Сменить абонента</button>
         <button className="sheet-row muted" onClick={onClose}>Закрыть</button>
       </div>

@@ -32,15 +32,22 @@ ESCALATE_BELOW = float(_env("ESCALATE_BELOW", "0.6"))
 # Первая ступень на правилах: уверенные случаи без вызова модели (1 — вкл.)
 RULES_FIRST = _env("RULES_FIRST", "1") == "1"
 
-# Ссылки для причин 1 и 2. Реальных адресов в комплекте и в базе знаний стенда нет.
-# WHITELIST_URL пустой → вместо ссылки кнопка-вопрос, ответ на который собирается из статьи «Белые списки» базы знаний.
-# COOLING_CHECK_URL — ЗАГЛУШКА (главная сайта), заменить на страницу капчи Мотива.
-WHITELIST_URL = _env("WHITELIST_URL")
+# Ссылки для причин 1 и 2.
+# WHITELIST_URL — из статьи «Белые списки» базы знаний стенда (/kb/search «белые списки», проверено 05.12.2026).
+# COOLING_CHECK_URL — ЗАГЛУШКА (главная сайта): в базе знаний адреса капчи нет, заменить на страницу проверки Мотива.
+WHITELIST_URL = _env("WHITELIST_URL", "https://whitelist.motivtelecom.ru/")
 COOLING_CHECK_URL = _env("COOLING_CHECK_URL", "https://motivtelecom.ru/")
 # Точка доступа — из статьи «Мобильный Интернет» базы знаний стенда (05.12.2026)
 APN_NAME = _env("APN_NAME", "inet.ycc.ru")
 
-# Отдавать служебное событие {"type":"meta"} (тема, намерение, маршрут, стоимость). Приложение его игнорирует.
+# Режим отладки: служебное событие {"type":"meta"} в конце ответа (тема, намерение, маршрут, вызовы модели и стенда).
+# AGENT_DEBUG_EVENTS=1 — всегда; иначе по заголовку X-Debug-Events: 1, если он не запрещён (AGENT_DEBUG_HEADER=0 в проде).
+# Секретов и данных профиля в meta нет: только метки, времена, токены и стоимость.
 DEBUG_EVENTS = _env("AGENT_DEBUG_EVENTS", "0") == "1"
+DEBUG_HEADER_ALLOWED = _env("AGENT_DEBUG_HEADER", "1") == "1"
 
-USER_AGENT = "motiv-agent/0.1"
+# Доступ команды к стенду — только для шлюза входа /stand/oauth/token. Агенту для чтения он не нужен.
+CLIENT_ID = _env("CLIENT_ID")
+CLIENT_SECRET = _env("CLIENT_SECRET")
+
+USER_AGENT = "motiv-agent/0.2"

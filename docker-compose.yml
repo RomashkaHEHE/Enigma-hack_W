@@ -7,7 +7,7 @@
 # Живой стенд: STAND_URL=https://hackathon.motivtelecom.ru, APP_STAND_URL=https://hackathon.motivtelecom.ru,
 #              AGENT_STAND_URL=https://hackathon.motivtelecom.ru и доступ команды в CLIENT_ID/CLIENT_SECRET.
 # ВНИМАНИЕ: compose-файл не прогонялся (на машине разработки нет Docker); проверен локальный запуск процессов.
-name: ${COMPOSE_PROJECT_NAME:-kestrel}
+name: ${COMPOSE_PROJECT_NAME:-harbor}
 
 services:
   stand-mock:
@@ -32,6 +32,11 @@ services:
       RULES_FIRST: ${RULES_FIRST:-1}
       COOLING_CHECK_URL: ${COOLING_CHECK_URL:-}
       WHITELIST_URL: ${WHITELIST_URL:-}
+      # Доступ команды нужен только шлюзу входа /stand/oauth/token; в сборку приложения он не попадает
+      CLIENT_ID: ${CLIENT_ID:-demo}
+      CLIENT_SECRET: ${CLIENT_SECRET:-demo}
+      AGENT_DEBUG_EVENTS: ${AGENT_DEBUG_EVENTS:-0}
+      AGENT_DEBUG_HEADER: ${AGENT_DEBUG_HEADER:-1}
     ports: ["8101:8101"]
     depends_on: [stand-mock]
 
@@ -41,8 +46,8 @@ services:
       args:
         # Адреса так, как их видит БРАУЗЕР
         REACT_APP_STAND_URL: ${APP_STAND_URL:-http://localhost:8102}
-        REACT_APP_CLIENT_ID: ${CLIENT_ID:-demo}
-        REACT_APP_CLIENT_SECRET: ${CLIENT_SECRET:-demo}
+        # Вход через шлюз агента: секрет команды остаётся на сервере
+        REACT_APP_AUTH_URL: ${AGENT_AUTH_URL:-http://localhost:8101/stand/oauth/token}
         REACT_APP_AGENT_URL: ${AGENT_PUBLIC_URL:-http://localhost:8101/chat}
     ports: ["3101:80"]
     depends_on: [agent]

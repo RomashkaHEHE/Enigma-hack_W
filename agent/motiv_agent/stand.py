@@ -6,8 +6,11 @@
 """
 from __future__ import annotations
 
+import asyncio
 import base64
+import contextvars
 import json
+import time
 
 import httpx
 
@@ -37,18 +40,37 @@ def client() -> httpx.AsyncClient:
     return _client
 
 
+# Журнал вызовов стенда текущего запроса (для режима отладки): main.py кладёт сюда список перед обработкой
+TRACE: contextvars.ContextVar[list | None] = contextvars.ContextVar("stand_trace", default=None)
+
+
+def _trace(path: str, t0: float, status: int | str, attempts: int):
+    tr = TRACE.get()
+    if tr is not None:
+        tr.append({"path": path, "ms": round((time.perf_counter() - t0) * 1000), "status": status, "attempts": attempts})
+
+
 async def _call(method: str, path: str, token: str, **kw) -> dict:
     if (method, path) not in ALLOWED:
         raise ForbiddenCall(f"{method} {path} запрещён агенту")
     r = None
-    for attempt in (1, 2):   # чтение идемпотентно: один повтор при сетевом сбое (обрыв TLS/соединения)
+    t0 = time.perf_counter()
+    for attempt in (1, 2, 3):   # чтение идемпотентно: повторы при обрыве TLS/соединения и 502–504 стенда
         try:
             r = await client().request(method, path, headers={"Authorization": token}, **kw)
+            if r.status_code in (502, 503, 504) and attempt < 3:
+                await asyncio.sleep(0.3)
+                continue
+            _trace(path, t0, r.status_code, attempt)
             break
         except httpx.TimeoutException as e:
+            _trace(path, t0, "timeout", attempt)
             raise StandError(504, None, "Биллинг не ответил вовремя") from e
         except httpx.HTTPError as e:
-            if attempt == 2:
+            if attempt < 3:
+                await asyncio.sleep(0.3)
+            else:
+                _trace(path, t0, type(e).__name__, attempt)
                 raise StandError(502, None, "Биллинг недоступен") from e
     try:
         body = r.json()

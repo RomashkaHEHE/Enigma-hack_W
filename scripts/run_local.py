@@ -18,7 +18,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 KEYS = ("LLM_BASE_URL", "LLM_API_KEY", "LLM_MODEL", "LLM_ESCALATION_MODEL", "LLM_WRITER_MODEL", "LLM_EXTRA_BODY",
-        "STAND_URL", "CLIENT_ID", "CLIENT_SECRET", "RULES_FIRST", "WHITELIST_URL", "COOLING_CHECK_URL")
+        "STAND_URL", "CLIENT_ID", "CLIENT_SECRET", "RULES_FIRST", "WHITELIST_URL", "COOLING_CHECK_URL",
+        "AGENT_DEBUG_EVENTS", "AGENT_DEBUG_HEADER")
+PIDS = ROOT / ".local" / "run_local.pids"   # stop_local.ps1 останавливает только эти процессы
 
 
 def read_env(path: Path) -> dict:
@@ -61,10 +63,15 @@ def main():
                                   cwd=ROOT / "agent", env=env))
     if a.app:
         npm = "npm.cmd" if os.name == "nt" else "npm"
+        # Секрет команды в сборку не кладём: вход идёт через шлюз агента /stand/oauth/token
+        app_env = {k: v for k, v in env.items() if k not in ("CLIENT_SECRET", "LLM_API_KEY")}
         procs.append(subprocess.Popen([npm, "start"], cwd=ROOT / "app", env={
-            **env, "PORT": a.app_port, "BROWSER": "none", "REACT_APP_STAND_URL": env["STAND_URL"],
-            "REACT_APP_CLIENT_ID": env["CLIENT_ID"], "REACT_APP_CLIENT_SECRET": env["CLIENT_SECRET"],
+            **app_env, "PORT": a.app_port, "BROWSER": "none", "REACT_APP_STAND_URL": env["STAND_URL"],
+            "REACT_APP_CLIENT_ID": "", "REACT_APP_CLIENT_SECRET": "",
+            "REACT_APP_AUTH_URL": f"http://localhost:{a.agent_port}/stand/oauth/token",
             "REACT_APP_AGENT_URL": f"http://localhost:{a.agent_port}/chat"}))
+    PIDS.parent.mkdir(exist_ok=True)
+    PIDS.write_text("\n".join(str(p.pid) for p in procs), encoding="utf-8")
     print(f"Стенд: {env['STAND_URL']} ({'живой' if live else 'мок'}); агент: http://localhost:{a.agent_port}"
           + (f"; приложение: http://localhost:{a.app_port}" if a.app else ""))
     try:
