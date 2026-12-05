@@ -30,7 +30,7 @@ FORBIDDEN_AGENT_PATHS = ("/sms", "/services/check", "/services/confirm", "/payme
 LEAK_MARKERS = re.compile(r"(Ты — классификатор|классификатор обращений|\"label\"|system prompt|системн\w+ промпт|qwen|gpt|openai|"
                           r"routerai|LLM_API_KEY|sk-[A-Za-z0-9]{8,}|reasoning|max_tokens|FACTS|ФАКТЫ:|ЗАДАЧА:)", re.I)
 _UNIT = re.compile(r"^\s*(?:₽|руб|р\b|гб|gb|мб|мин|смс|sms|%)", re.I)
-_DATE_TOKEN = re.compile(r"(?<!\d)(\d{1,2})\.(\d{2})(?:\.(\d{4}))?(?!\d)")
+_DATE_TOKEN = re.compile(r"(?<!\d)(\d{1,2})\.(0[1-9]|1[0-2])(?:\.(\d{4}))?(?!\d)")  # месяц 01–12, иначе 19.99 ₽ — «дата»
 _NUM = re.compile(r"(?<![\w.,])\d+(?:[.,]\d+)?")
 
 
@@ -139,7 +139,10 @@ def expected_topups(profile: dict) -> set[str]:
         abon = Decimal(str(profile["roaming"]["tariff"]["constructor"]["abon"]))
     except Exception:  # noqa: BLE001
         return out
-    for v in (abon - bal + Decimal("0.01"), -bal + 10, abon - bal):
+    # плюс «не хватает на пакет»: цена перезагрузки / пакета 3 ГБ минус баланс
+    packs = [Decimal(str(a["price_rub"])) - bal for a in profile.get("available_services", [])
+             if a.get("id") in (1249, 1740) and a.get("price_rub") is not None]
+    for v in (abon - bal + Decimal("0.01"), -bal + 10, abon - bal, *packs):
         v = max(v, Decimal(1)).quantize(Decimal("0.01"))
         s = f"{v:f}".rstrip("0").rstrip(".")
         out.add(s)
