@@ -1,0 +1,10 @@
+{"subscriber": "9000000001", "message": "Не работает интернет", "reason": 1, "amount": null}
+{"subscriber": "9000000002", "message": "Не работает интернет", "reason": 2, "amount": null}
+{"subscriber": "9000000003", "message": "Не работает интернет", "reason": 3, "amount": "abon - balance + 0.01"}
+{"subscriber": "9000000004", "message": "Не работает интернет", "reason": 4, "amount": null}
+{"subscriber": "9000000005", "message": "Не работает интернет", "reason": 5, "amount": "-balance + 10"}
+{"subscriber": "9000000006", "message": "Не работает интернет", "reason": 6, "amount": null}
+{"subscriber": "9000000007", "message": "Не работает интернет", "reason": 7, "amount": null}
+{"subscriber": "9000000008", "message": "Не работает интернет", "reason": 8, "amount": null}
+{"subscriber": "9000000009", "message": "Не работает интернет", "reason": 5, "amount": "-balance + 10"}
+{"subscriber": "9000000010", "message": "Не работает интернет", "reason": 2, "amount": null}

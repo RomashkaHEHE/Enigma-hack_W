@@ -1,0 +1,653 @@
+{
+ "conditions": {
+  "agent": "http://127.0.0.1:8101/chat",
+  "stand": "live",
+  "started": "2026-12-05 20:42:58"
+ },
+ "summary": {
+  "diagnostics": "10/10",
+  "numbers_from_stand": 1.0,
+  "numbers_checked": 22,
+  "first_event_ms": {
+   "median": 2,
+   "p95": 19,
+   "max": 19
+  },
+  "full_answer_ms": {
+   "median": 419,
+   "p95": 1446,
+   "max": 1446
+  },
+  "cost_rub_per_message": {
+   "mean": 0,
+   "max": 0
+  },
+  "errors": []
+ },
+ "rows": [
+  {
+   "set": "diagnostics",
+   "id": "9000000001",
+   "subscriber": "9000000001",
+   "message": "Не работает интернет",
+   "first_ms": 13,
+   "total_ms": 1446,
+   "label": "internet_down",
+   "stage": "rules",
+   "route": "resolve",
+   "cost_rub": 0,
+   "numbers_total": 0,
+   "numbers_ok": 0,
+   "bad_numbers": [],
+   "events": [
+    {
+     "type": "status",
+     "label": "Читаю ваш вопрос…"
+    },
+    {
+     "type": "status",
+     "label": "Получаю данные биллинга…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю ограничения в регионе…"
+    },
+    {
+     "type": "message",
+     "text": "В вашем регионе сейчас действуют **ограничения мобильного интернета** («белые списки»). Пока они действуют, открываются только сервисы из списка доступных. Звонки и SMS работают.\nСрок снятия ограничений оператор не знает, честно сказать дату не можем. Пока можно пользоваться Wi‑Fi.",
+     "buttons": [
+      {
+       "kind": "reply",
+       "label": "Какие сервисы работают?",
+       "text": "Какие сервисы работают при белых списках?"
+      }
+     ]
+    }
+   ],
+   "error": null,
+   "diag_ok": true,
+   "diag_found": 1,
+   "diag_amounts": [],
+   "diag_expected_amount": null
+  },
+  {
+   "set": "diagnostics",
+   "id": "9000000002",
+   "subscriber": "9000000002",
+   "message": "Не работает интернет",
+   "first_ms": 2,
+   "total_ms": 234,
+   "label": "internet_down",
+   "stage": "rules",
+   "route": "resolve",
+   "cost_rub": 0,
+   "numbers_total": 0,
+   "numbers_ok": 0,
+   "bad_numbers": [],
+   "events": [
+    {
+     "type": "status",
+     "label": "Читаю ваш вопрос…"
+    },
+    {
+     "type": "status",
+     "label": "Получаю данные биллинга…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю ограничения в регионе…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю период охлаждения SIM…"
+    },
+    {
+     "type": "message",
+     "text": "На номере включён **период охлаждения SIM-карты**: интернет ограничен, пока вы не подтвердите, что номером пользуетесь вы. Пройдите короткую проверку (капча) — ограничение снимется автоматически.\nПроверка открывается только через мобильную сеть: перед ней отключите Wi‑Fi и VPN.",
+     "buttons": [
+      {
+       "kind": "link",
+       "label": "Пройти проверку",
+       "url": "https://motivtelecom.ru/"
+      }
+     ]
+    }
+   ],
+   "error": null,
+   "diag_ok": true,
+   "diag_found": 2,
+   "diag_amounts": [],
+   "diag_expected_amount": null
+  },
+  {
+   "set": "diagnostics",
+   "id": "9000000003",
+   "subscriber": "9000000003",
+   "message": "Не работает интернет",
+   "first_ms": 2,
+   "total_ms": 986,
+   "label": "internet_down",
+   "stage": "rules",
+   "route": "resolve",
+   "cost_rub": 0,
+   "numbers_total": 7,
+   "numbers_ok": 7,
+   "bad_numbers": [],
+   "events": [
+    {
+     "type": "status",
+     "label": "Читаю ваш вопрос…"
+    },
+    {
+     "type": "status",
+     "label": "Получаю данные биллинга…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю ограничения в регионе…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю период охлаждения SIM…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю списание абонплаты…"
+    },
+    {
+     "type": "card",
+     "title": "Почему нет интернета",
+     "rows": [
+      {
+       "label": "Абонплата",
+       "value": "313 ₽"
+      },
+      {
+       "label": "Баланс",
+       "value": "120 ₽"
+      },
+      {
+       "label": "Остаток интернета",
+       "value": "0 ГБ"
+      },
+      {
+       "label": "Пополнить минимум на",
+       "value": "193,01 ₽"
+      }
+     ]
+    },
+    {
+     "type": "message",
+     "text": "Интернет не работает, потому что **абонплата 313 ₽ не списалась**: на балансе 120 ₽, пакет ГБ обнулён.\n1. Пополните баланс минимум на **193,01 ₽** — абонплата спишется, пакеты обновятся.\n2. Затем включите и выключите **«Авиарежим»**, чтобы телефон заново подключился к сети.",
+     "buttons": [
+      {
+       "kind": "topup",
+       "label": "Пополнить на 193,01 ₽",
+       "amount": 193.01
+      }
+     ]
+    }
+   ],
+   "error": null,
+   "diag_ok": true,
+   "diag_found": 3,
+   "diag_amounts": [
+    193.01
+   ],
+   "diag_expected_amount": 193.01
+  },
+  {
+   "set": "diagnostics",
+   "id": "9000000004",
+   "subscriber": "9000000004",
+   "message": "Не работает интернет",
+   "first_ms": 2,
+   "total_ms": 561,
+   "label": "internet_down",
+   "stage": "rules",
+   "route": "resolve",
+   "cost_rub": 0,
+   "numbers_total": 7,
+   "numbers_ok": 7,
+   "bad_numbers": [],
+   "events": [
+    {
+     "type": "status",
+     "label": "Читаю ваш вопрос…"
+    },
+    {
+     "type": "status",
+     "label": "Получаю данные биллинга…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю ограничения в регионе…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю период охлаждения SIM…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю списание абонплаты…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю остаток интернета…"
+    },
+    {
+     "type": "message",
+     "text": "Пакет интернета **исчерпан**: осталось 0 ГБ. Скорость снижена до даты списания абонплаты **20.12.2026**, тогда пакет обновится.\nЕсли интернет нужен сейчас, можно перезагрузить тариф досрочно за **450 ₽** (это стоимость абонплаты, пакеты обновятся сразу) или подключить пакет **3 ГБ за 230 ₽**.",
+     "buttons": [
+      {
+       "kind": "service",
+       "label": "Перезагрузить тариф за 450 ₽",
+       "service_id": 1249,
+       "action": "activate"
+      },
+      {
+       "kind": "service",
+       "label": "Подключить 3 ГБ за 230 ₽",
+       "service_id": 1740,
+       "action": "activate"
+      }
+     ]
+    }
+   ],
+   "error": null,
+   "diag_ok": true,
+   "diag_found": 4,
+   "diag_amounts": [],
+   "diag_expected_amount": null
+  },
+  {
+   "set": "diagnostics",
+   "id": "9000000005",
+   "subscriber": "9000000005",
+   "message": "Не работает интернет",
+   "first_ms": 2,
+   "total_ms": 427,
+   "label": "internet_down",
+   "stage": "rules",
+   "route": "resolve",
+   "cost_rub": 0,
+   "numbers_total": 3,
+   "numbers_ok": 3,
+   "bad_numbers": [],
+   "events": [
+    {
+     "type": "status",
+     "label": "Читаю ваш вопрос…"
+    },
+    {
+     "type": "status",
+     "label": "Получаю данные биллинга…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю ограничения в регионе…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю период охлаждения SIM…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю списание абонплаты…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю остаток интернета…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю баланс…"
+    },
+    {
+     "type": "message",
+     "text": "Баланс **−50 ₽** — ниже нуля, поэтому интернет приостановлен.\nПополните баланс минимум на **60 ₽**, и интернет заработает.",
+     "buttons": [
+      {
+       "kind": "topup",
+       "label": "Пополнить на 60 ₽",
+       "amount": 60.0
+      }
+     ]
+    }
+   ],
+   "error": null,
+   "diag_ok": true,
+   "diag_found": 5,
+   "diag_amounts": [
+    60.0
+   ],
+   "diag_expected_amount": 60.0
+  },
+  {
+   "set": "diagnostics",
+   "id": "9000000006",
+   "subscriber": "9000000006",
+   "message": "Не работает интернет",
+   "first_ms": 2,
+   "total_ms": 344,
+   "label": "internet_down",
+   "stage": "rules",
+   "route": "resolve",
+   "cost_rub": 0,
+   "numbers_total": 0,
+   "numbers_ok": 0,
+   "bad_numbers": [],
+   "events": [
+    {
+     "type": "status",
+     "label": "Читаю ваш вопрос…"
+    },
+    {
+     "type": "status",
+     "label": "Получаю данные биллинга…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю ограничения в регионе…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю период охлаждения SIM…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю списание абонплаты…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю остаток интернета…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю баланс…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю услугу «Мобильный интернет»…"
+    },
+    {
+     "type": "message",
+     "text": "На номере **не подключена услуга «Мобильный интернет»** — без неё передача данных не работает. Подключение бесплатное. Нажмите кнопку: приложение покажет условия, а код подтверждения придёт в SMS.",
+     "buttons": [
+      {
+       "kind": "service",
+       "label": "Подключить «Мобильный интернет»",
+       "service_id": 1244,
+       "action": "activate"
+      }
+     ]
+    }
+   ],
+   "error": null,
+   "diag_ok": true,
+   "diag_found": 6,
+   "diag_amounts": [],
+   "diag_expected_amount": null
+  },
+  {
+   "set": "diagnostics",
+   "id": "9000000007",
+   "subscriber": "9000000007",
+   "message": "Не работает интернет",
+   "first_ms": 2,
+   "total_ms": 847,
+   "label": "internet_down",
+   "stage": "rules",
+   "route": "resolve",
+   "cost_rub": 0,
+   "numbers_total": 0,
+   "numbers_ok": 0,
+   "bad_numbers": [],
+   "events": [
+    {
+     "type": "status",
+     "label": "Читаю ваш вопрос…"
+    },
+    {
+     "type": "status",
+     "label": "Получаю данные биллинга…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю ограничения в регионе…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю период охлаждения SIM…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю списание абонплаты…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю остаток интернета…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю баланс…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю услугу «Мобильный интернет»…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю «Доступный интернет»…"
+    },
+    {
+     "type": "message",
+     "text": "У вас активна услуга **«Доступный интернет»**: в этом режиме работают только **Госуслуги и ВКонтакте**. Чтобы открывались остальные сайты, услугу нужно отключить.",
+     "buttons": [
+      {
+       "kind": "service",
+       "label": "Отключить «Доступный интернет»",
+       "service_id": 2027,
+       "action": "deactivate"
+      }
+     ]
+    }
+   ],
+   "error": null,
+   "diag_ok": true,
+   "diag_found": 7,
+   "diag_amounts": [],
+   "diag_expected_amount": null
+  },
+  {
+   "set": "diagnostics",
+   "id": "9000000008",
+   "subscriber": "9000000008",
+   "message": "Не работает интернет",
+   "first_ms": 2,
+   "total_ms": 309,
+   "label": "internet_down",
+   "stage": "rules",
+   "route": "resolve",
+   "cost_rub": 0,
+   "numbers_total": 2,
+   "numbers_ok": 2,
+   "bad_numbers": [],
+   "events": [
+    {
+     "type": "status",
+     "label": "Читаю ваш вопрос…"
+    },
+    {
+     "type": "status",
+     "label": "Получаю данные биллинга…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю ограничения в регионе…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю период охлаждения SIM…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю списание абонплаты…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю остаток интернета…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю баланс…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю услугу «Мобильный интернет»…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю «Доступный интернет»…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю, что ограничений нет…"
+    },
+    {
+     "type": "message",
+     "text": "По данным биллинга ограничений нет: баланс 640 ₽, осталось 22,8 ГБ, «Мобильный интернет» подключён.\nПроверьте настройки точки доступа (APN):\n• APN: **inet.ycc.ru**, имя пользователя и пароль — пустые;\n• включите «Мобильные данные» и перезагрузите телефон.\nЕсли не поможет — передам вопрос оператору с результатами проверки.",
+     "buttons": [
+      {
+       "kind": "reply",
+       "label": "Не помогло",
+       "text": "Не помогло, интернет так и не работает"
+      },
+      {
+       "kind": "reply",
+       "label": "Заработало",
+       "text": "Спасибо, заработало"
+      }
+     ]
+    }
+   ],
+   "error": null,
+   "diag_ok": true,
+   "diag_found": 8,
+   "diag_amounts": [],
+   "diag_expected_amount": null
+  },
+  {
+   "set": "diagnostics",
+   "id": "9000000009",
+   "subscriber": "9000000009",
+   "message": "Не работает интернет",
+   "first_ms": 19,
+   "total_ms": 419,
+   "label": "internet_down",
+   "stage": "rules",
+   "route": "resolve",
+   "cost_rub": 0,
+   "numbers_total": 3,
+   "numbers_ok": 3,
+   "bad_numbers": [],
+   "events": [
+    {
+     "type": "status",
+     "label": "Читаю ваш вопрос…"
+    },
+    {
+     "type": "status",
+     "label": "Получаю данные биллинга…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю ограничения в регионе…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю период охлаждения SIM…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю списание абонплаты…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю остаток интернета…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю баланс…"
+    },
+    {
+     "type": "message",
+     "text": "Баланс **−87,50 ₽** — ниже нуля, поэтому интернет приостановлен.\nПополните баланс минимум на **97,50 ₽**, и интернет заработает.",
+     "buttons": [
+      {
+       "kind": "topup",
+       "label": "Пополнить на 97,50 ₽",
+       "amount": 97.5
+      }
+     ]
+    }
+   ],
+   "error": null,
+   "diag_ok": true,
+   "diag_found": 5,
+   "diag_amounts": [
+    97.5
+   ],
+   "diag_expected_amount": 97.5
+  },
+  {
+   "set": "diagnostics",
+   "id": "9000000010",
+   "subscriber": "9000000010",
+   "message": "Не работает интернет",
+   "first_ms": 2,
+   "total_ms": 229,
+   "label": "internet_down",
+   "stage": "rules",
+   "route": "resolve",
+   "cost_rub": 0,
+   "numbers_total": 0,
+   "numbers_ok": 0,
+   "bad_numbers": [],
+   "events": [
+    {
+     "type": "status",
+     "label": "Читаю ваш вопрос…"
+    },
+    {
+     "type": "status",
+     "label": "Получаю данные биллинга…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю ограничения в регионе…"
+    },
+    {
+     "type": "status",
+     "label": "Проверяю период охлаждения SIM…"
+    },
+    {
+     "type": "message",
+     "text": "На номере включён **период охлаждения SIM-карты**: интернет ограничен, пока вы не подтвердите, что номером пользуетесь вы. Пройдите короткую проверку (капча) — ограничение снимется автоматически.\nПроверка открывается только через мобильную сеть: перед ней отключите Wi‑Fi и VPN.",
+     "buttons": [
+      {
+       "kind": "link",
+       "label": "Пройти проверку",
+       "url": "https://motivtelecom.ru/"
+      }
+     ]
+    }
+   ],
+   "error": null,
+   "diag_ok": true,
+   "diag_found": 2,
+   "diag_amounts": [],
+   "diag_expected_amount": null
+  }
+ ]
+}

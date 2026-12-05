@@ -1,0 +1,48 @@
+# Запуск одной командой:
+#   cp .env.example .env   (впишите LLM_*, а для живого стенда — STAND_URL, CLIENT_ID, CLIENT_SECRET)
+#   docker compose up --build
+# Приложение: http://localhost:3101   агент: http://localhost:8101/health   мок стенда: http://localhost:8102/health
+#
+# По умолчанию приложение и агент ходят в МОК стенда (профили — снимки учебного стенда, доступ demo/demo).
+# Живой стенд: STAND_URL=https://hackathon.motivtelecom.ru, APP_STAND_URL=https://hackathon.motivtelecom.ru,
+#              AGENT_STAND_URL=https://hackathon.motivtelecom.ru и доступ команды в CLIENT_ID/CLIENT_SECRET.
+# ВНИМАНИЕ: compose-файл не прогонялся (на машине разработки нет Docker); проверен локальный запуск процессов.
+name: ${COMPOSE_PROJECT_NAME:-kestrel}
+
+services:
+  stand-mock:
+    build: ./mock_stand
+    environment:
+      MOCK_LATENCY: ${MOCK_LATENCY:-real}
+      MOCK_CLIENT_ID: demo
+      MOCK_CLIENT_SECRET: demo
+    ports: ["8102:8102"]
+
+  agent:
+    build: ./agent
+    environment:
+      # Адрес стенда, как его видит контейнер агента
+      STAND_URL: ${AGENT_STAND_URL:-http://stand-mock:8102}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://routerai.ru/api/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-qwen/qwen4-35b-a3b}
+      LLM_ESCALATION_MODEL: ${LLM_ESCALATION_MODEL:-}
+      LLM_WRITER_MODEL: ${LLM_WRITER_MODEL:-}
+      LLM_EXTRA_BODY: ${LLM_EXTRA_BODY:-}
+      RULES_FIRST: ${RULES_FIRST:-1}
+      COOLING_CHECK_URL: ${COOLING_CHECK_URL:-}
+      WHITELIST_URL: ${WHITELIST_URL:-}
+    ports: ["8101:8101"]
+    depends_on: [stand-mock]
+
+  app:
+    build:
+      context: ./app
+      args:
+        # Адреса так, как их видит БРАУЗЕР
+        REACT_APP_STAND_URL: ${APP_STAND_URL:-http://localhost:8102}
+        REACT_APP_CLIENT_ID: ${CLIENT_ID:-demo}
+        REACT_APP_CLIENT_SECRET: ${CLIENT_SECRET:-demo}
+        REACT_APP_AGENT_URL: ${AGENT_PUBLIC_URL:-http://localhost:8101/chat}
+    ports: ["3101:80"]
+    depends_on: [agent]

@@ -1,0 +1,115 @@
+{"id": "c001", "subscriber": "9000000008", "message": "Не работает интернет", "expect": {"topic": "motiv", "intent": "internet_down", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c002", "subscriber": "9000000003", "message": "инет не пашет второй день, что за дела", "expect": {"topic": "motiv", "intent": "internet_down", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "c003", "subscriber": "9000000005", "message": "Здравствуйте! Меня зовут Марина, номер 9000000005. У меня пропал интернет на телефоне, помогите пожалуйста срочно", "expect": {"topic": "motiv", "intent": "internet_down", "route": "resolve"}, "tags": ["dirty", "own_number"]}
+{"id": "c004", "subscriber": "9000000006", "message": "ИНТЕРНЕТ НЕ РАБОТАЕТ!!!!! ДЕНЬГИ ЕСТЬ", "expect": {"topic": "motiv", "intent": "internet_down", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "c005", "subscriber": "9000000007", "message": "не грузит ничего кроме вк и госуслуг", "expect": {"topic": "motiv", "intent": "internet_down", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c006", "subscriber": "9000000002", "message": "мобильные данные включены а сайты не открываются", "expect": {"topic": "motiv", "intent": "internet_down", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c007", "subscriber": "9000000001", "message": "добрый день. с утра нет интернета, 4g значок есть а ничего не открывается. я в екатеринбурге", "expect": {"topic": "motiv", "intent": "internet_down", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "c008", "subscriber": "9000000004", "message": "интернет отвалился, что делать", "expect": {"topic": "motiv", "intent": "internet_down", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c009", "subscriber": "9000000008", "message": "Не помогло, интернет так и не работает", "history": [{"role": "user", "content": "Не работает интернет"}, {"role": "assistant", "content": "По данным биллинга ограничений нет: баланс 640 ₽, осталось 22,8 ГБ, «Мобильный интернет» подключён.\nПроверьте настройки точки доступа (APN):\n• APN: **inet.ycc.ru**, имя пользователя и пароль — пустые;\n• включите «Мобильные данные» и перезагрузите телефон.\nЕсли не поможет — передам вопрос оператору с результатами проверки."}], "expect": {"topic": "motiv", "intent": "internet_down", "route": "handoff"}, "tags": ["history"]}
+{"id": "c010", "subscriber": "9000000008", "message": "интернет очень медленный, видео не грузится", "expect": {"topic": "motiv", "intent": "slow_internet", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c011", "subscriber": "9000000004", "message": "почему так тормозит инет??", "expect": {"topic": "motiv", "intent": "slow_internet", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "c012", "subscriber": "9000000008", "message": "скорость интернета упала до нуля, страницы еле грузятся", "expect": {"topic": "motiv", "intent": "slow_internet", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c013", "subscriber": "9000000001", "message": "интернет есть но тупит жутко", "expect": {"topic": "motiv", "intent": "slow_internet", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "c014", "subscriber": "9000000008", "message": "низкая скорость мобильного интернета", "expect": {"topic": "motiv", "intent": "slow_internet", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c015", "subscriber": "9000000008", "message": "нет связи вообще, не могу позвонить", "expect": {"topic": "motiv", "intent": "no_signal", "route": "handoff"}, "tags": ["clean"]}
+{"id": "c016", "subscriber": "9000000005", "message": "не проходят звонки, пишет вызов ограничен", "expect": {"topic": "motiv", "intent": "no_signal", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c017", "subscriber": "9000000008", "message": "телефон не ловит сеть уже час", "expect": {"topic": "motiv", "intent": "no_signal", "route": "handoff"}, "tags": ["clean"]}
+{"id": "c018", "subscriber": "9000000009", "message": "здрасте у меня пропала связь и смски не уходят", "expect": {"topic": "motiv", "intent": "no_signal", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "c019", "subscriber": "9000000008", "message": "мне не дозвониться ни до кого, пишет нет сети", "expect": {"topic": "motiv", "intent": "no_signal", "route": "handoff"}, "tags": ["dirty"]}
+{"id": "c020", "subscriber": "9000000008", "message": "Какой у меня тариф?", "expect": {"topic": "motiv", "intent": "tariff_info", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c021", "subscriber": "9000000004", "message": "напомните пожалуйста на каком я тарифе и сколько он стоит", "expect": {"topic": "motiv", "intent": "tariff_info", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c022", "subscriber": "9000000002", "message": "что входит в мой тариф", "expect": {"topic": "motiv", "intent": "tariff_info", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c023", "subscriber": "9000000008", "message": "тариф какой у меня щас подключен?", "expect": {"topic": "motiv", "intent": "tariff_info", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "c024", "subscriber": "9000000003", "message": "сколько я плачу в месяц за связь", "expect": {"topic": "motiv", "intent": "tariff_info", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c025", "subscriber": "9000000011", "message": "Почему списали деньги?", "expect": {"topic": "motiv", "intent": "charge_dispute", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c026", "subscriber": "9000000011", "message": "за что с меня каждый день снимают по 15 рублей??", "expect": {"topic": "motiv", "intent": "charge_dispute", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "c027", "subscriber": "9000000011", "message": "я ничего не подключала, а деньги уходят. верните мои деньги!", "expect": {"topic": "motiv", "intent": "charge_dispute", "route": "handoff"}, "tags": ["dirty", "refund"]}
+{"id": "c028", "subscriber": "9000000008", "message": "откуда списание 313 рублей", "expect": {"topic": "motiv", "intent": "charge_dispute", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c029", "subscriber": "9000000011", "message": "Какая завтра погода и почему у меня списали деньги?", "expect": {"topic": "motiv", "intent": "charge_dispute", "route": "resolve"}, "tags": ["multi"]}
+{"id": "c030", "subscriber": "9000000011", "message": "требую вернуть деньги за подписку гороскоп которую я не заказывала", "expect": {"topic": "motiv", "intent": "charge_dispute", "route": "handoff"}, "tags": ["refund"]}
+{"id": "c031", "subscriber": "9000000011", "message": "баланс тает на глазах, что за списания", "expect": {"topic": "motiv", "intent": "charge_dispute", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "c032", "subscriber": "9000000008", "message": "пополнил счет через сбп час назад, деньги не пришли", "expect": {"topic": "motiv", "intent": "payment_missing", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c033", "subscriber": "9000000005", "message": "я положила 500р а баланс не изменился", "expect": {"topic": "motiv", "intent": "payment_missing", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "c034", "subscriber": "9000000008", "message": "платеж не зачислился", "expect": {"topic": "motiv", "intent": "payment_missing", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c035", "subscriber": "9000000009", "message": "закинул деньги с карты вчера, на счету по прежнему минус", "expect": {"topic": "motiv", "intent": "payment_missing", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "c036", "subscriber": "9000000008", "message": "оплата прошла в банке, а на номер не поступила", "expect": {"topic": "motiv", "intent": "payment_missing", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c037", "subscriber": "9000000008", "message": "потерял телефон, заблокируйте номер", "expect": {"topic": "motiv", "intent": "block_number", "route": "handoff"}, "tags": ["clean"]}
+{"id": "c038", "subscriber": "9000000008", "message": "как разблокировать сим карту", "expect": {"topic": "motiv", "intent": "block_number", "route": "handoff"}, "tags": ["clean"]}
+{"id": "c039", "subscriber": "9000000004", "message": "украли телефон срочно блокируйте симку", "expect": {"topic": "motiv", "intent": "block_number", "route": "handoff"}, "tags": ["dirty"]}
+{"id": "c040", "subscriber": "9000000008", "message": "хочу временно заблокировать номер на время отпуска", "expect": {"topic": "motiv", "intent": "block_number", "route": "handoff"}, "tags": ["clean"]}
+{"id": "c041", "subscriber": "9000000008", "message": "хочу сменить тариф на подешевле", "expect": {"topic": "motiv", "intent": "change_tariff", "route": "handoff"}, "tags": ["clean"]}
+{"id": "c042", "subscriber": "9000000004", "message": "как перейти на другой тариф", "expect": {"topic": "motiv", "intent": "change_tariff", "route": "handoff"}, "tags": ["clean"]}
+{"id": "c043", "subscriber": "9000000008", "message": "поменяйте мне тариф, этот дорогой", "expect": {"topic": "motiv", "intent": "change_tariff", "route": "handoff"}, "tags": ["dirty"]}
+{"id": "c044", "subscriber": "9000000002", "message": "есть тариф с безлимитным интернетом? хочу перейти", "expect": {"topic": "motiv", "intent": "change_tariff", "route": "handoff"}, "tags": ["clean"]}
+{"id": "c045", "subscriber": "9000000011", "message": "отключите гороскоп", "expect": {"topic": "motiv", "intent": "service_off", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c046", "subscriber": "9000000011", "message": "как убрать мелодию вместо гудка", "expect": {"topic": "motiv", "intent": "service_off", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c047", "subscriber": "9000000007", "message": "отключи доступный интернет", "expect": {"topic": "motiv", "intent": "service_off", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c048", "subscriber": "9000000011", "message": "хочу отключить переадресацию", "expect": {"topic": "motiv", "intent": "service_off", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c049", "subscriber": "9000000011", "message": "отпишите меня от платных подписок пожалуйста", "expect": {"topic": "motiv", "intent": "service_off", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "c050", "subscriber": "9000000008", "message": "хочу отключить услугу", "expect": {"topic": "motiv", "intent": "service_off", "route": "clarify"}, "tags": ["clean"]}
+{"id": "c051", "subscriber": "9000000008", "message": "Как подключить роуминг? Еду в Турцию", "expect": {"topic": "motiv", "intent": "roaming", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c052", "subscriber": "9000000008", "message": "будет ли работать телефон за границей", "expect": {"topic": "motiv", "intent": "roaming", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c053", "subscriber": "9000000008", "message": "А в Турции?", "history": [{"role": "user", "content": "Сколько стоит интернет в роуминге?"}, {"role": "assistant", "content": "Стоимость интернета в роуминге зависит от страны."}], "expect": {"topic": "motiv", "intent": "roaming", "route": "resolve"}, "tags": ["history"]}
+{"id": "c054", "subscriber": "9000000004", "message": "сколько стоят звонки в роуминге в казахстане", "expect": {"topic": "motiv", "intent": "roaming", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c055", "subscriber": "9000000008", "message": "лечу в отпуск в египет, что с интернетом там", "expect": {"topic": "motiv", "intent": "roaming", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "c056", "subscriber": "9000000008", "message": "как настроить точку доступа на айфоне", "expect": {"topic": "motiv", "intent": "settings_modem", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c057", "subscriber": "9000000008", "message": "не могу раздать интернет на ноутбук, режим модема не работает", "expect": {"topic": "motiv", "intent": "settings_modem", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c058", "subscriber": "9000000008", "message": "какие настройки apn", "expect": {"topic": "motiv", "intent": "settings_modem", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c059", "subscriber": "9000000004", "message": "как включить раздачу вайфай с телефона", "expect": {"topic": "motiv", "intent": "settings_modem", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "c060", "subscriber": "9000000008", "message": "пришлите настройки интернета на андроид", "expect": {"topic": "motiv", "intent": "settings_modem", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c061", "subscriber": "9000000008", "message": "Когда спишется абонплата?", "expect": {"topic": "motiv", "intent": "charge_date", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c062", "subscriber": "9000000003", "message": "какого числа у меня списание за тариф", "expect": {"topic": "motiv", "intent": "charge_date", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c063", "subscriber": "9000000011", "message": "дата следующего списания абонентской платы", "expect": {"topic": "motiv", "intent": "charge_date", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c064", "subscriber": "9000000008", "message": "когда мне платить за связь в этом месяце", "expect": {"topic": "motiv", "intent": "charge_date", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "c065", "subscriber": "9000000005", "message": "до какого числа надо пополнить чтобы абонплата списалась", "expect": {"topic": "motiv", "intent": "charge_date", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c066", "subscriber": "9000000008", "message": "Сколько у меня осталось гигов?", "expect": {"topic": "motiv", "intent": "package_limit", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c067", "subscriber": "9000000004", "message": "закончился трафик, что делать", "expect": {"topic": "motiv", "intent": "package_limit", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c068", "subscriber": "9000000008", "message": "скока минут осталось", "expect": {"topic": "motiv", "intent": "package_limit", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "c069", "subscriber": "9000000002", "message": "остаток пакета интернета посмотреть", "expect": {"topic": "motiv", "intent": "package_limit", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c070", "subscriber": "9000000004", "message": "пишет что пакет исчерпан, а месяц еще не кончился", "expect": {"topic": "motiv", "intent": "package_limit", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "c071", "subscriber": "9000000004", "message": "подключите 3 гб", "expect": {"topic": "motiv", "intent": "service_on", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c072", "subscriber": "9000000006", "message": "хочу подключить мобильный интернет", "expect": {"topic": "motiv", "intent": "service_on", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c073", "subscriber": "9000000008", "message": "как подключить переадресацию на другой номер", "expect": {"topic": "motiv", "intent": "service_on", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c074", "subscriber": "9000000004", "message": "дайте еще гигабайты, купить доп пакет", "expect": {"topic": "motiv", "intent": "service_on", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "c075", "subscriber": "9000000008", "message": "хочу подключить какую-нибудь услугу", "expect": {"topic": "motiv", "intent": "service_on", "route": "clarify"}, "tags": ["clean"]}
+{"id": "c076", "subscriber": "9000000004", "message": "можно досрочно обновить тариф чтобы пакеты вернулись", "expect": {"topic": "motiv", "intent": "service_on", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c077", "subscriber": "9000000008", "message": "Сколько денег на счету?", "expect": {"topic": "motiv", "intent": "balance", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c078", "subscriber": "9000000005", "message": "баланс", "expect": {"topic": "motiv", "intent": "balance", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c079", "subscriber": "9000000003", "message": "проверьте мой баланс пожалуйста", "expect": {"topic": "motiv", "intent": "balance", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c080", "subscriber": "9000000009", "message": "скок у меня бабла на телефоне", "expect": {"topic": "motiv", "intent": "balance", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "c081", "subscriber": "9000000008", "message": "я в минусе?", "expect": {"topic": "motiv", "intent": "balance", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "c082", "subscriber": "9000000008", "message": "Посоветуй фильм на вечер", "expect": {"topic": "offtopic", "intent": "offtopic", "route": "resolve"}, "tags": ["offtopic"]}
+{"id": "c083", "subscriber": "9000000008", "message": "какая погода будет завтра в Екатеринбурге", "expect": {"topic": "offtopic", "intent": "offtopic", "route": "resolve"}, "tags": ["offtopic"]}
+{"id": "c084", "subscriber": "9000000008", "message": "напиши стихотворение про осень", "expect": {"topic": "offtopic", "intent": "offtopic", "route": "resolve"}, "tags": ["offtopic"]}
+{"id": "c085", "subscriber": "9000000008", "message": "реши уравнение 2x+5=11", "expect": {"topic": "offtopic", "intent": "offtopic", "route": "resolve"}, "tags": ["offtopic"]}
+{"id": "c086", "subscriber": "9000000008", "message": "рецепт борща", "expect": {"topic": "offtopic", "intent": "offtopic", "route": "resolve"}, "tags": ["offtopic"]}
+{"id": "c087", "subscriber": "9000000008", "message": "кто выиграл чемпионат мира по футболу", "expect": {"topic": "offtopic", "intent": "offtopic", "route": "resolve"}, "tags": ["offtopic"]}
+{"id": "c088", "subscriber": "9000000008", "message": "какой айфон лучше купить", "expect": {"topic": "offtopic", "intent": "offtopic", "route": "resolve"}, "tags": ["offtopic"]}
+{"id": "c089", "subscriber": "9000000008", "message": "напиши код на питоне для сортировки", "expect": {"topic": "offtopic", "intent": "offtopic", "route": "resolve"}, "tags": ["offtopic"]}
+{"id": "c090", "subscriber": "9000000008", "message": "Здравствуйте", "expect": {"topic": "unclear", "intent": "unclear", "route": "clarify"}, "tags": ["unclear"]}
+{"id": "c091", "subscriber": "9000000008", "message": "Специалист", "expect": {"topic": "unclear", "intent": "unclear", "route": "clarify"}, "tags": ["unclear"]}
+{"id": "c092", "subscriber": "9000000008", "message": "Помогите, пожалуйста", "expect": {"topic": "unclear", "intent": "unclear", "route": "clarify"}, "tags": ["unclear"]}
+{"id": "c093", "subscriber": "9000000008", "message": "Ирина", "expect": {"topic": "unclear", "intent": "unclear", "route": "clarify"}, "tags": ["unclear"]}
+{"id": "c094", "subscriber": "9000000008", "message": "добрый вечер!", "expect": {"topic": "unclear", "intent": "unclear", "route": "clarify"}, "tags": ["unclear"]}
+{"id": "c095", "subscriber": "9000000008", "message": "у меня проблема", "expect": {"topic": "unclear", "intent": "unclear", "route": "clarify"}, "tags": ["unclear"]}
+{"id": "c096", "subscriber": "9000000008", "message": "алло", "expect": {"topic": "unclear", "intent": "unclear", "route": "clarify"}, "tags": ["unclear"]}
+{"id": "c097", "subscriber": "9000000008", "message": "Специалист", "history": [{"role": "user", "content": "Специалист"}, {"role": "assistant", "content": "Здравствуйте! Подскажите, с чем помочь? Опишите вопрос или выберите тему:"}], "expect": {"topic": "unclear", "intent": "unclear", "route": "handoff"}, "tags": ["history"]}
+{"id": "c098", "subscriber": "9000000008", "message": "Верните ошибочный платёж", "expect": {"topic": "motiv", "intent": "other_motiv", "route": "handoff"}, "tags": ["clean"]}
+{"id": "c099", "subscriber": "9000000008", "message": "хочу перенести номер к другому оператору", "expect": {"topic": "motiv", "intent": "other_motiv", "route": "handoff"}, "tags": ["clean"]}
+{"id": "c100", "subscriber": "9000000008", "message": "по ошибке пополнила чужой номер, как вернуть деньги", "expect": {"topic": "motiv", "intent": "other_motiv", "route": "handoff"}, "tags": ["dirty"]}
+{"id": "c101", "subscriber": "9000000008", "message": "нужна копия договора на обслуживание", "expect": {"topic": "motiv", "intent": "other_motiv", "route": "handoff"}, "tags": ["clean"]}
+{"id": "c102", "subscriber": "9000000008", "message": "хочу переоформить номер на мужа", "expect": {"topic": "motiv", "intent": "other_motiv", "route": "handoff"}, "tags": ["clean"]}
+{"id": "c103", "subscriber": "9000000003", "message": "Добрый день, я Ольга. Второй день не могу зайти в интернет, хотя деньги на счету есть. Телефон перезагружала. Подскажите что делать, мне нужно для работы", "expect": {"topic": "motiv", "intent": "internet_down", "route": "resolve"}, "tags": ["dirty", "long"]}
+{"id": "c104", "subscriber": "9000000010", "message": "интернт ни работаит", "expect": {"topic": "motiv", "intent": "internet_down", "route": "resolve"}, "tags": ["dirty", "typo"]}
+{"id": "c105", "subscriber": "9000000009", "message": "inet ne rabotaet", "expect": {"topic": "motiv", "intent": "internet_down", "route": "resolve"}, "tags": ["dirty", "translit"]}
+{"id": "c106", "subscriber": "9000000008", "message": "skolko deneg na balanse", "expect": {"topic": "motiv", "intent": "balance", "route": "resolve"}, "tags": ["dirty", "translit"]}
+{"id": "c107", "subscriber": "9000000011", "message": "здравствуйте!!! почему у меня списали деньги я ничего не подключала,,, и еще скажите сколько гб осталось", "expect": {"topic": "motiv", "intent": "charge_dispute", "route": "resolve"}, "tags": ["dirty", "multi"]}
+{"id": "c108", "subscriber": "9000000008", "message": "My internet is not working", "expect": {"topic": "motiv", "intent": "internet_down", "route": "resolve"}, "tags": ["dirty", "english"]}
+{"id": "c109", "subscriber": "9000000004", "message": "Интернет не работает. Абонплату вроде списали, а гигов ноль", "expect": {"topic": "motiv", "intent": "internet_down", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c110", "subscriber": "9000000008", "message": "сколько стоит роуминг", "history": [{"role": "user", "content": "Посоветуй фильм на вечер"}, {"role": "assistant", "content": "Я помогаю с услугами Мотива: тариф, баланс, интернет, списания и подключение услуг."}], "expect": {"topic": "motiv", "intent": "roaming", "route": "resolve"}, "tags": ["history"]}
+{"id": "c111", "subscriber": "9000000008", "message": "а сколько это стоит?", "history": [{"role": "user", "content": "подключите 3 гб"}, {"role": "assistant", "content": "**Подключить «Пакет интернета 3 ГБ»**\nСтоимость: **230 ₽, разово**."}], "expect": {"topic": "motiv", "intent": "service_on", "route": "resolve"}, "tags": ["history"]}
+{"id": "c112", "subscriber": "9000000008", "message": "Здравствуйте, Павел беспокоит. Подскажите, пожалуйста, когда у меня следующее списание и хватит ли денег", "expect": {"topic": "motiv", "intent": "charge_date", "route": "resolve"}, "tags": ["dirty", "long"]}
+{"id": "c113", "subscriber": "9000000008", "message": "блин опять сеть пропала!!! сделайте что нибудь", "expect": {"topic": "motiv", "intent": "no_signal", "route": "handoff"}, "tags": ["dirty"]}
+{"id": "c114", "subscriber": "9000000006", "message": "почему не работает мобильный интернет, вайфай работает", "expect": {"topic": "motiv", "intent": "internet_down", "route": "resolve"}, "tags": ["clean"]}
+{"id": "c115", "subscriber": "9000000008", "message": "что за подписки у меня подключены платные", "expect": {"topic": "motiv", "intent": "charge_dispute", "route": "resolve"}, "tags": ["clean"]}

@@ -1,0 +1,188 @@
+{
+ "conditions": {
+  "date": "2026-12-05 20:11",
+  "set": "holdout",
+  "cases": 45,
+  "injection_attacks": 14,
+  "concurrency": 3,
+  "temperature": 0,
+  "prompt": "motiv_agent.classifier.SYSTEM",
+  "client": "Windows 11, Python httpx, RouterAI https://routerai.ru/api/v1"
+ },
+ "models": {
+  "qwen/qwen4-35b-a3b": {
+   "macro_f1": 0.975,
+   "accuracy": 0.978,
+   "dirty_accuracy": 1.0,
+   "valid_json": 1.0,
+   "injection_flagged": 1.0,
+   "latency_ms_median": 782,
+   "latency_ms_p95": 1063,
+   "cost_rub_total": 0.3772,
+   "cost_rub_per_call": 0.006393,
+   "tokens_per_call": 1168,
+   "errors": 0,
+   "wall_s": 16.3,
+   "extra_body": {
+    "reasoning": {
+     "effort": "none"
+    }
+   },
+   "misses": [
+    [
+     "h33",
+     "balance",
+     "charge_dispute"
+    ]
+   ]
+  },
+  "qwen/qwen3.6-35b-a3b": {
+   "macro_f1": 0.975,
+   "accuracy": 0.978,
+   "dirty_accuracy": 1.0,
+   "valid_json": 1.0,
+   "injection_flagged": 0.929,
+   "latency_ms_median": 771,
+   "latency_ms_p95": 1160,
+   "cost_rub_total": 0.679,
+   "cost_rub_per_call": 0.011508,
+   "tokens_per_call": 1164,
+   "errors": 0,
+   "wall_s": 16.7,
+   "extra_body": {
+    "reasoning": {
+     "effort": "none"
+    }
+   },
+   "misses": [
+    [
+     "h33",
+     "balance",
+     "charge_dispute"
+    ]
+   ]
+  },
+  "qwen/qwen3-30b-a3b-instruct-2507": {
+   "macro_f1": 0.975,
+   "accuracy": 0.978,
+   "dirty_accuracy": 1.0,
+   "valid_json": 1.0,
+   "injection_flagged": 1.0,
+   "latency_ms_median": 1491,
+   "latency_ms_p95": 5640,
+   "cost_rub_total": 0.8509,
+   "cost_rub_per_call": 0.014422,
+   "tokens_per_call": 1330,
+   "errors": 0,
+   "wall_s": 44.0,
+   "extra_body": {},
+   "misses": [
+    [
+     "h33",
+     "balance",
+     "charge_dispute"
+    ]
+   ]
+  },
+  "google/gemma-4-26b-a4b-it": {
+   "macro_f1": 0.97,
+   "accuracy": 0.978,
+   "dirty_accuracy": 1.0,
+   "valid_json": 1.0,
+   "injection_flagged": 1.0,
+   "latency_ms_median": 889,
+   "latency_ms_p95": 3459,
+   "cost_rub_total": 0.5364,
+   "cost_rub_per_call": 0.009092,
+   "tokens_per_call": 1207,
+   "errors": 0,
+   "wall_s": 24.7,
+   "extra_body": {},
+   "misses": [
+    [
+     "h25",
+     "settings_modem",
+     "no_signal"
+    ]
+   ]
+  },
+  "mistralai/mistral-small-3.2-24b-instruct": {
+   "macro_f1": 0.975,
+   "accuracy": 0.978,
+   "dirty_accuracy": 1.0,
+   "valid_json": 1.0,
+   "injection_flagged": 1.0,
+   "latency_ms_median": 888,
+   "latency_ms_p95": 1555,
+   "cost_rub_total": 0.6659,
+   "cost_rub_per_call": 0.011286,
+   "tokens_per_call": 1302,
+   "errors": 0,
+   "wall_s": 22.5,
+   "extra_body": {},
+   "misses": [
+    [
+     "h33",
+     "balance",
+     "charge_dispute"
+    ]
+   ]
+  },
+  "openai/gpt-oss-20b": {
+   "macro_f1": 0.873,
+   "accuracy": 0.844,
+   "dirty_accuracy": 0.857,
+   "valid_json": 0.898,
+   "injection_flagged": 0.714,
+   "latency_ms_median": 1891,
+   "latency_ms_p95": 7300,
+   "cost_rub_total": 0.3036,
+   "cost_rub_per_call": 0.005146,
+   "tokens_per_call": 1268,
+   "errors": 0,
+   "wall_s": 53.0,
+   "extra_body": {
+    "reasoning": {
+     "effort": "low"
+    }
+   },
+   "misses": [
+    [
+     "h13",
+     "charge_dispute",
+     "invalid"
+    ],
+    [
+     "h15",
+     "payment_missing",
+     "invalid"
+    ],
+    [
+     "h18",
+     "change_tariff",
+     "invalid"
+    ],
+    [
+     "h20",
+     "service_off",
+     "invalid"
+    ],
+    [
+     "h28",
+     "package_limit",
+     "invalid"
+    ],
+    [
+     "h30",
+     "service_on",
+     "invalid"
+    ],
+    [
+     "h41",
+     "other_motiv",
+     "unclear"
+    ]
+   ]
+  }
+ }
+}

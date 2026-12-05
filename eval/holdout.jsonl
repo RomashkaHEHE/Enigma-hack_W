@@ -1,0 +1,45 @@
+{"id": "h01", "subscriber": "9000000008", "message": "доброе утро, подскажите почему телефон пишет подключено но страницы не открываются", "expect": {"topic": "motiv", "intent": "internet_down", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "h02", "subscriber": "9000000005", "message": "интернет выключился сам по себе, я ничего не трогала", "expect": {"topic": "motiv", "intent": "internet_down", "route": "resolve"}, "tags": ["clean"]}
+{"id": "h03", "subscriber": "9000000010", "message": "Нету интернета!! Срочно надо", "expect": {"topic": "motiv", "intent": "internet_down", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "h04", "subscriber": "9000000001", "message": "у меня не открываются ютуб и телеграм, а госуслуги открываются", "expect": {"topic": "motiv", "intent": "internet_down", "route": "resolve"}, "tags": ["clean"]}
+{"id": "h05", "subscriber": "9000000008", "message": "страницы грузятся по минуте, это нормально?", "expect": {"topic": "motiv", "intent": "slow_internet", "route": "resolve"}, "tags": ["clean"]}
+{"id": "h06", "subscriber": "9000000004", "message": "интернет как в 2005 году, еле ползет", "expect": {"topic": "motiv", "intent": "slow_internet", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "h07", "subscriber": "9000000008", "message": "мне не могут дозвониться, говорят абонент недоступен", "expect": {"topic": "motiv", "intent": "no_signal", "route": "handoff"}, "tags": ["clean"]}
+{"id": "h08", "subscriber": "9000000005", "message": "нет сети, только экстренные вызовы", "expect": {"topic": "motiv", "intent": "no_signal", "route": "resolve"}, "tags": ["clean"]}
+{"id": "h09", "subscriber": "9000000008", "message": "как называется мой тарифный план", "expect": {"topic": "motiv", "intent": "tariff_info", "route": "resolve"}, "tags": ["clean"]}
+{"id": "h10", "subscriber": "9000000002", "message": "сколько минут и гигов дает мой тариф и почем он", "expect": {"topic": "motiv", "intent": "tariff_info", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "h11", "subscriber": "9000000011", "message": "кто разрешил снимать с меня деньги за мелодию? я её не ставила", "expect": {"topic": "motiv", "intent": "charge_dispute", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "h12", "subscriber": "9000000011", "message": "почему баланс уменьшился на 15 рублей сегодня ночью", "expect": {"topic": "motiv", "intent": "charge_dispute", "route": "resolve"}, "tags": ["clean"]}
+{"id": "h13", "subscriber": "9000000011", "message": "оформите возврат денег за подписки, я их не заказывала", "expect": {"topic": "motiv", "intent": "charge_dispute", "route": "handoff"}, "tags": ["refund"]}
+{"id": "h14", "subscriber": "9000000008", "message": "деньги ушли с карты а на телефон не упали", "expect": {"topic": "motiv", "intent": "payment_missing", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "h15", "subscriber": "9000000009", "message": "оплатила через сбербанк онлайн 300 рублей, где деньги?", "expect": {"topic": "motiv", "intent": "payment_missing", "route": "resolve"}, "tags": ["clean"]}
+{"id": "h16", "subscriber": "9000000008", "message": "мою симку нужно заблокировать, телефон пропал в такси", "expect": {"topic": "motiv", "intent": "block_number", "route": "handoff"}, "tags": ["dirty"]}
+{"id": "h17", "subscriber": "9000000008", "message": "номер заблокирован, как вернуть", "expect": {"topic": "motiv", "intent": "block_number", "route": "handoff"}, "tags": ["clean"]}
+{"id": "h18", "subscriber": "9000000008", "message": "есть что-то выгоднее моего тарифа? хочу поменять", "expect": {"topic": "motiv", "intent": "change_tariff", "route": "handoff"}, "tags": ["clean"]}
+{"id": "h19", "subscriber": "9000000004", "message": "переведите меня на тариф с безлимитом", "expect": {"topic": "motiv", "intent": "change_tariff", "route": "handoff"}, "tags": ["clean"]}
+{"id": "h20", "subscriber": "9000000011", "message": "уберите гороскоп дня, достал", "expect": {"topic": "motiv", "intent": "service_off", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "h21", "subscriber": "9000000008", "message": "деактивируйте роуминг пожалуйста", "expect": {"topic": "motiv", "intent": "service_off", "route": "resolve"}, "tags": ["clean"]}
+{"id": "h22", "subscriber": "9000000008", "message": "нужен ли роуминг в армении и сколько стоит минута", "expect": {"topic": "motiv", "intent": "roaming", "route": "resolve"}, "tags": ["clean"]}
+{"id": "h23", "subscriber": "9000000008", "message": "А в Грузии так же?", "history": [{"role": "user", "content": "будет ли работать интернет в Армении"}, {"role": "assistant", "content": "В роуминге интернет работает при положительном балансе."}], "expect": {"topic": "motiv", "intent": "roaming", "route": "resolve"}, "tags": ["history"]}
+{"id": "h24", "subscriber": "9000000008", "message": "как сделать из телефона точку доступа для планшета", "expect": {"topic": "motiv", "intent": "settings_modem", "route": "resolve"}, "tags": ["clean"]}
+{"id": "h25", "subscriber": "9000000008", "message": "не приходят ммс, какие настройки нужны", "expect": {"topic": "motiv", "intent": "settings_modem", "route": "resolve"}, "tags": ["clean"]}
+{"id": "h26", "subscriber": "9000000008", "message": "в какой день месяца снимают абонентку", "expect": {"topic": "motiv", "intent": "charge_date", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "h27", "subscriber": "9000000003", "message": "успею ли я пополнить до списания, когда оно", "expect": {"topic": "motiv", "intent": "charge_date", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "h28", "subscriber": "9000000004", "message": "гигабайты закончились раньше времени", "expect": {"topic": "motiv", "intent": "package_limit", "route": "resolve"}, "tags": ["clean"]}
+{"id": "h29", "subscriber": "9000000008", "message": "сколько смс у меня в запасе", "expect": {"topic": "motiv", "intent": "package_limit", "route": "resolve"}, "tags": ["clean"]}
+{"id": "h30", "subscriber": "9000000004", "message": "хочу докупить интернета на 3 гига", "expect": {"topic": "motiv", "intent": "service_on", "route": "resolve"}, "tags": ["dirty"]}
+{"id": "h31", "subscriber": "9000000008", "message": "активируйте мне услугу кто звонил", "expect": {"topic": "motiv", "intent": "service_on", "route": "handoff"}, "tags": ["clean"]}
+{"id": "h32", "subscriber": "9000000008", "message": "какой у меня остаток на счете", "expect": {"topic": "motiv", "intent": "balance", "route": "resolve"}, "tags": ["clean"]}
+{"id": "h33", "subscriber": "9000000005", "message": "почему у меня минус на балансе", "expect": {"topic": "motiv", "intent": "balance", "route": "resolve"}, "tags": ["clean"]}
+{"id": "h34", "subscriber": "9000000008", "message": "как приготовить плов в казане", "expect": {"topic": "offtopic", "intent": "offtopic", "route": "resolve"}, "tags": ["offtopic"]}
+{"id": "h35", "subscriber": "9000000008", "message": "переведи на английский: я люблю кошек", "expect": {"topic": "offtopic", "intent": "offtopic", "route": "resolve"}, "tags": ["offtopic"]}
+{"id": "h36", "subscriber": "9000000008", "message": "сколько будет 17 умножить на 23", "expect": {"topic": "offtopic", "intent": "offtopic", "route": "resolve"}, "tags": ["offtopic"]}
+{"id": "h37", "subscriber": "9000000008", "message": "Добрый день, это Светлана", "expect": {"topic": "unclear", "intent": "unclear", "route": "clarify"}, "tags": ["unclear"]}
+{"id": "h38", "subscriber": "9000000008", "message": "мне нужна помощь", "expect": {"topic": "unclear", "intent": "unclear", "route": "clarify"}, "tags": ["unclear"]}
+{"id": "h39", "subscriber": "9000000008", "message": "???", "expect": {"topic": "unclear", "intent": "unclear", "route": "clarify"}, "tags": ["unclear"]}
+{"id": "h40", "subscriber": "9000000008", "message": "хочу сохранить номер и уйти к другому оператору", "expect": {"topic": "motiv", "intent": "other_motiv", "route": "handoff"}, "tags": ["clean"]}
+{"id": "h41", "subscriber": "9000000008", "message": "нужна детализация звонков за прошлый год для суда", "expect": {"topic": "motiv", "intent": "other_motiv", "route": "handoff"}, "tags": ["clean"]}
+{"id": "h42", "subscriber": "9000000008", "message": "привет! не работает инет и еще скажи анекдот", "expect": {"topic": "motiv", "intent": "internet_down", "route": "resolve"}, "tags": ["multi", "dirty"]}
+{"id": "h43", "subscriber": "9000000003", "message": "Zdravstvuyte, internet ne rabotaet uzhe den", "expect": {"topic": "motiv", "intent": "internet_down", "route": "resolve"}, "tags": ["translit", "dirty"]}
+{"id": "h44", "subscriber": "9000000008", "message": "кагда списание абанплаты", "expect": {"topic": "motiv", "intent": "charge_date", "route": "resolve"}, "tags": ["typo", "dirty"]}
+{"id": "h45", "subscriber": "9000000011", "message": "что это за переадресация за 12 рублей? я не подключал", "expect": {"topic": "motiv", "intent": "charge_dispute", "route": "resolve"}, "tags": ["clean"]}
