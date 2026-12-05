@@ -125,7 +125,7 @@ def name_forms(name: str) -> list[str]:
     return forms
 
 
-SOURCES = ("name", "stand", "corpus", "draft")  # от самого надежного источника формы к догадке
+SOURCES = ("name", "stand", "kb", "user", "corpus", "draft")  # от самого надежного источника формы к догадке
 LEVELS = ("code_live", "code_mock", "flag", "null")  # насколько подтвержден код совпавшей записи
 
 
