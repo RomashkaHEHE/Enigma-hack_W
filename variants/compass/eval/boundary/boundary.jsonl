@@ -1,0 +1,66 @@
+{"id": "b98-01a", "boundary": "9-8", "pair": "b98-01", "message": "отключите пакет интернета, он мне не нужен", "expect": "disable_service", "disputed": false, "note": "убрать пакет, тариф не трогает"}
+{"id": "b98-01b", "boundary": "9-8", "pair": "b98-01", "message": "отключите пакет и переведите меня на тариф без интернета", "expect": "change_tariff", "disputed": false, "note": "цель: другой тариф"}
+{"id": "b98-02a", "boundary": "9-8", "pair": "b98-02", "message": "уберите опцию безлимитные мессенджеры", "expect": "disable_service", "disputed": false, "note": ""}
+{"id": "b98-02b", "boundary": "9-8", "pair": "b98-02", "message": "хочу тариф без всяких безлимитных мессенджеров, подешевле", "expect": "change_tariff", "disputed": false, "note": ""}
+{"id": "b98-03a", "boundary": "9-8", "pair": "b98-03", "message": "как отключить абонплату за услугу Кто звонил", "expect": "disable_service", "disputed": false, "note": "слово абонплата, но речь об услуге"}
+{"id": "b98-03b", "boundary": "9-8", "pair": "b98-03", "message": "как уйти с тарифа с абонплатой на посекундный", "expect": "change_tariff", "disputed": false, "note": ""}
+{"id": "b98-04a", "boundary": "9-8", "pair": "b98-04", "message": "отключите мне пакет минут", "expect": "disable_service", "disputed": false, "note": ""}
+{"id": "b98-04b", "boundary": "9-8", "pair": "b98-04", "message": "Здравствуйте! Отключите мне пакет Оставить только посекундный тариф", "expect": "disable_service", "disputed": true, "note": "m047: мы ставили 9, gemini 8, судя по F1 эталон мог быть 8"}
+{"id": "b98-05a", "boundary": "9-8", "pair": "b98-05", "message": "не нужна мне ваша переадресация, отключите", "expect": "disable_service", "disputed": false, "note": ""}
+{"id": "b98-05b", "boundary": "9-8", "pair": "b98-05", "message": "не нужен мне этот тариф, переключите на другой", "expect": "change_tariff", "disputed": false, "note": ""}
+{"id": "b98-06a", "boundary": "9-8", "pair": "b98-06", "message": "можно отказаться от подписки на кино?", "expect": "disable_service", "disputed": false, "note": ""}
+{"id": "b98-06b", "boundary": "9-8", "pair": "b98-06", "message": "можно отказаться от текущего тарифа и взять что-то дешевле?", "expect": "change_tariff", "disputed": false, "note": ""}
+{"id": "b98-07a", "boundary": "9-8", "pair": "b98-07", "message": "otklyuchite uslugu antivirus pozhaluista", "expect": "disable_service", "disputed": false, "note": "транслит"}
+{"id": "b98-07b", "boundary": "9-8", "pair": "b98-07", "message": "hochu smenit tarif na bezlimit", "expect": "change_tariff", "disputed": false, "note": "транслит"}
+{"id": "b98-08a", "boundary": "9-8", "pair": "b98-08", "message": "уберите гудок с музыкой вместо обычного", "expect": "disable_service", "disputed": false, "note": ""}
+{"id": "b98-08b", "boundary": "9-8", "pair": "b98-08", "message": "мой тариф дорогой, что у вас есть для пенсионеров", "expect": "change_tariff", "disputed": false, "note": "подбор тарифа без глагола смены"}
+{"id": "b94-01a", "boundary": "9-4", "pair": "b94-01", "message": "Здравствуйте) подскажите пожалуйста как отключить услугу за 50 рублей в месяц", "expect": "disable_service", "disputed": true, "note": "m091: сумма в тексте, но просьба отключить"}
+{"id": "b94-01b", "boundary": "9-4", "pair": "b94-01", "message": "за что с меня снимают 50 рублей в месяц, я ничего не подключала", "expect": "dispute_charge", "disputed": false, "note": ""}
+{"id": "b94-02a", "boundary": "9-4", "pair": "b94-02", "message": "отключите подписку на иви", "expect": "disable_service", "disputed": false, "note": ""}
+{"id": "b94-02b", "boundary": "9-4", "pair": "b94-02", "message": "отключите подписку на иви и верните деньги за месяц", "expect": "dispute_charge", "disputed": false, "note": "правило: требует вернуть деньги, значит 4"}
+{"id": "b94-03a", "boundary": "9-4", "pair": "b94-03", "message": "как отключить платный пакет 3 гб", "expect": "disable_service", "disputed": false, "note": ""}
+{"id": "b94-03b", "boundary": "9-4", "pair": "b94-03", "message": "пакет 3 гб подключился сам и с меня сняли 230 рублей, это что такое", "expect": "dispute_charge", "disputed": false, "note": ""}
+{"id": "b94-04a", "boundary": "9-4", "pair": "b94-04", "message": "Добрый день Ознакомьтесь с моим запросом выше И отключите функцию с 3 гб которая активизировалась сама по себе", "expect": "disable_service", "disputed": true, "note": "m120: недовольство есть, денег в тексте нет"}
+{"id": "b94-04b", "boundary": "9-4", "pair": "b94-04", "message": "отключите платные подписки, которые мне навязали", "expect": "disable_service", "disputed": false, "note": "недовольство без денег и без возврата"}
+{"id": "b94-05a", "boundary": "9-4", "pair": "b94-05", "message": "хочу отключить мобильные подписки", "expect": "disable_service", "disputed": false, "note": ""}
+{"id": "b94-05b", "boundary": "9-4", "pair": "b94-05", "message": "почему каждый день списывают по 10 рублей за какую-то подписку", "expect": "dispute_charge", "disputed": false, "note": ""}
+{"id": "b94-06a", "boundary": "9-4", "pair": "b94-06", "message": "отключите услугу Кто звонил, больше не нужна", "expect": "disable_service", "disputed": false, "note": ""}
+{"id": "b94-06b", "boundary": "9-4", "pair": "b94-06", "message": "списали за Кто звонил, хотя я ее отключал, верните", "expect": "dispute_charge", "disputed": false, "note": ""}
+{"id": "b94-07a", "boundary": "9-4", "pair": "b94-07", "message": "уберите платную услугу, которой я не пользуюсь", "expect": "disable_service", "disputed": false, "note": ""}
+{"id": "b94-07b", "boundary": "9-4", "pair": "b94-07", "message": "почему за услугу, которой я не пользуюсь, берут деньги", "expect": "dispute_charge", "disputed": false, "note": ""}
+{"id": "b914-01a", "boundary": "9-14", "pair": "b914-01", "message": "отключите пакет смс", "expect": "disable_service", "disputed": false, "note": ""}
+{"id": "b914-01b", "boundary": "9-14", "pair": "b914-01", "message": "подключите пакет смс", "expect": "activate_service", "disputed": false, "note": ""}
+{"id": "b914-02a", "boundary": "9-14", "pair": "b914-02", "message": "как убрать переадресацию", "expect": "disable_service", "disputed": false, "note": ""}
+{"id": "b914-02b", "boundary": "9-14", "pair": "b914-02", "message": "как включить переадресацию", "expect": "activate_service", "disputed": false, "note": ""}
+{"id": "b914-03a", "boundary": "9-14", "pair": "b914-03", "message": "откл антивирус", "expect": "disable_service", "disputed": false, "note": "сокращение"}
+{"id": "b914-03b", "boundary": "9-14", "pair": "b914-03", "message": "вкл антивирус", "expect": "activate_service", "disputed": false, "note": "сокращение"}
+{"id": "b914-04a", "boundary": "9-14", "pair": "b914-04", "message": "больше не хочу подписку на музыку", "expect": "disable_service", "disputed": false, "note": "отрицание вместо глагола"}
+{"id": "b914-04b", "boundary": "9-14", "pair": "b914-04", "message": "хочу подписку на музыку", "expect": "activate_service", "disputed": false, "note": ""}
+{"id": "b914-05a", "boundary": "9-14", "pair": "b914-05", "message": "отпишите меня от гороскопа", "expect": "disable_service", "disputed": false, "note": ""}
+{"id": "b914-05b", "boundary": "9-14", "pair": "b914-05", "message": "подпишите меня на гороскоп", "expect": "activate_service", "disputed": false, "note": ""}
+{"id": "b914-06a", "boundary": "9-14", "pair": "b914-06", "message": "не надо мне больше дополнительных гигов каждый месяц", "expect": "disable_service", "disputed": false, "note": "отрицание"}
+{"id": "b914-06b", "boundary": "9-14", "pair": "b914-06", "message": "добавьте 5 гигов", "expect": "activate_service", "disputed": false, "note": ""}
+{"id": "b914-07a", "boundary": "9-14", "pair": "b914-07", "message": "отключите Везде как дома", "expect": "disable_service", "disputed": false, "note": ""}
+{"id": "b914-07b", "boundary": "9-14", "pair": "b914-07", "message": "подключите Везде как дома", "expect": "activate_service", "disputed": false, "note": "может уйти в роуминг"}
+{"id": "b82-01a", "boundary": "8-2", "pair": "b82-01", "message": "на каком я тарифе?", "expect": "tariff_info", "disputed": false, "note": ""}
+{"id": "b82-01b", "boundary": "8-2", "pair": "b82-01", "message": "на какой тариф мне лучше перейти?", "expect": "change_tariff", "disputed": false, "note": ""}
+{"id": "b82-02a", "boundary": "8-2", "pair": "b82-02", "message": "сколько стоит мой тариф", "expect": "tariff_info", "disputed": false, "note": ""}
+{"id": "b82-02b", "boundary": "8-2", "pair": "b82-02", "message": "есть тариф дешевле моего?", "expect": "change_tariff", "disputed": false, "note": ""}
+{"id": "b82-03a", "boundary": "8-2", "pair": "b82-03", "message": "что входит в мой тариф", "expect": "tariff_info", "disputed": false, "note": ""}
+{"id": "b82-03b", "boundary": "8-2", "pair": "b82-03", "message": "какой тариф подключить на смартфон для интернета и минимум звонков", "expect": "change_tariff", "disputed": true, "note": "m037: глагол подключить тянет в 14"}
+{"id": "b82-04a", "boundary": "8-2", "pair": "b82-04", "message": "расскажите про мой тариф", "expect": "tariff_info", "disputed": false, "note": ""}
+{"id": "b82-04b", "boundary": "8-2", "pair": "b82-04", "message": "расскажите про тариф с безлимитом, хочу на него", "expect": "change_tariff", "disputed": false, "note": ""}
+{"id": "b82-05a", "boundary": "8-2", "pair": "b82-05", "message": "напомните, сколько у меня минут и гигов в тарифе", "expect": "tariff_info", "disputed": false, "note": "пример из intents.md, может уйти в 13"}
+{"id": "b82-05b", "boundary": "8-2", "pair": "b82-05", "message": "хочу тариф, где гигов побольше", "expect": "change_tariff", "disputed": false, "note": ""}
+{"id": "b82-06a", "boundary": "8-2", "pair": "b82-06", "message": "tarif kakoi u menya", "expect": "tariff_info", "disputed": false, "note": "транслит"}
+{"id": "b82-06b", "boundary": "8-2", "pair": "b82-06", "message": "pomenyaite mne tarif", "expect": "change_tariff", "disputed": false, "note": "транслит"}
+{"id": "ctl-01", "boundary": "control", "pair": "", "message": "в Турции не работает сим", "expect": "roaming", "disputed": false, "note": ""}
+{"id": "ctl-02", "boundary": "control", "pair": "", "message": "сколько у меня на счету?", "expect": "check_balance", "disputed": false, "note": ""}
+{"id": "ctl-03", "boundary": "control", "pair": "", "message": "интернет не работает с утра, перезагружала", "expect": "internet_down", "disputed": false, "note": ""}
+{"id": "ctl-04", "boundary": "control", "pair": "", "message": "интернет еле ползет уже неделю", "expect": "slow_internet", "disputed": false, "note": ""}
+{"id": "ctl-05", "boundary": "control", "pair": "", "message": "какого числа снимают за тариф?", "expect": "charge_date", "disputed": false, "note": ""}
+{"id": "ctl-06", "boundary": "control", "pair": "", "message": "сколько гигов осталось?", "expect": "package_limit", "disputed": false, "note": ""}
+{"id": "ctl-07", "boundary": "control", "pair": "", "message": "перевела 300 рублей, на счет не пришли", "expect": "payment_missing", "disputed": false, "note": ""}
+{"id": "ctl-08", "boundary": "control", "pair": "", "message": "телефон украли, заблокируйте сим", "expect": "block_number", "disputed": false, "note": ""}
+{"id": "ctl-09", "boundary": "control", "pair": "", "message": "как раздать интернет на ноутбук?", "expect": "modem_settings", "disputed": false, "note": ""}
+{"id": "ctl-10", "boundary": "control", "pair": "", "message": "пишет только SOS, позвонить не могу", "expect": "no_connection", "disputed": false, "note": ""}
