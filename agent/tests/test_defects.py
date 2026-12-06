@@ -161,7 +161,7 @@ def test_refund_after_charges_goes_straight_to_operator():
     assert not any(e["type"] == "card" for e in evs)
     assert "Вот за что были списания" not in texts(evs)
     assert [e["type"] for e in evs] == ["message", "handoff"]
-    assert evs[0]["text"].startswith("Вернуть деньги я не могу — решение о возврате принимает оператор.")
+    assert evs[0]["text"].startswith("Решение о возврате принимает оператор.")
     h = evs[1]
     assert h["intent"] == "charge_dispute" and h["checked"] == ["детализация расходов"]
     assert "Итог: абонент требует возврат списания; детализация показана" in h["summary"]
