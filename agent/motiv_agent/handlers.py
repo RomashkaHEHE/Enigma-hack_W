@@ -67,6 +67,13 @@ def plural(n: int, one: str, few: str, many: str) -> str:
     return f"{n} {w}"
 
 
+def quoted(name: str) -> str:
+    """Название услуги в кавычках-«ёлочках» без вложенности: название стенда «Контент-подписка «Гороскоп дня»» уже
+    содержит кавычки, поэтому внутренние убираем — получается «Контент-подписка Гороскоп дня»."""
+    plain = re.sub(r"\s+", " ", re.sub(r"[«»„“”\"]", "", str(name or ""))).strip()
+    return f"«{plain}»"
+
+
 def status(label: str) -> dict:
     return {"type": "status", "label": label}
 
@@ -264,7 +271,18 @@ async def show_packs(ctx: Ctx) -> AsyncIterator[dict]:
     yield card("Остатки по тарифу", packs_rows(f) + [("Обновятся", f.next_charge or "")], btns)
 
 
+CHARGES_MARKERS = ("Вот за что были списания", "Списаний за период нет", "Расходы по категориям")
+
+
 async def explain_charges(ctx: Ctx) -> AsyncIterator[dict]:
+    if ctx.cls and ctx.cls.refund and any(_hist_has(ctx.history, m) for m in CHARGES_MARKERS):
+        # «Верните деньги» после показанной детализации: карточку и список уже видели — сразу передаём оператору
+        ctx.notes.append("возврат после показанной детализации: без повтора карточки, сразу оператор")
+        ctx.checked.append("детализация расходов")
+        async for ev in handoff(ctx, "Вернуть деньги я не могу — решение о возврате принимает оператор.",
+                                "абонент требует возврат списания; детализация показана", "charge_dispute"):
+            yield ev
+        return
     yield status("Смотрю детализацию…")
     f = await ctx.get_facts()
     ctx.checked.append("детализация расходов")
@@ -292,7 +310,7 @@ async def explain_charges(ctx: Ctx) -> AsyncIterator[dict]:
         period = f" {item['period']}" if item and item.get("period") and item.get("period") != "разово" else ""
         price = " / ".join(money(p) for p in sorted(g["prices"]))
         lines.append(f"• {name} — **{price}**{period}, {plural(g['n'], 'списание', 'списания', 'списаний')} за период")
-        b = service_button(f, g["sid"], "deactivate", f"Отключить «{name.strip('«»')}»")
+        b = service_button(f, g["sid"], "deactivate", f"Отключить {quoted(name)}")
         if b and len(btns) < 3:
             btns.append(b)
     text = "Вот за что были списания:\n" + "\n".join(lines) if lines else "Списаний за период нет."
@@ -393,7 +411,8 @@ async def service_action(ctx: Ctx, action: str) -> AsyncIterator[dict]:
     if item is None:
         ctx.route = "clarify"
         pool = [s for s in f.available if (s.get("can_activate") if action == "activate" else s.get("can_deactivate"))]
-        btns = [{"kind": "service", "label": f"{verb} «{s['name']}»", "service_id": s["id"], "action": action} for s in pool[:4]]
+        btns = [{"kind": "service", "label": f"{verb} {quoted(s['name'])}", "service_id": s["id"], "action": action}
+                for s in pool[:4]]
         yield msg("Уточните, какую услугу " + ("подключить" if action == "activate" else "отключить") +
                   (". Вот что доступно:" if btns else ". Самостоятельно управлять сейчас нечем."), btns)
         return
@@ -402,7 +421,7 @@ async def service_action(ctx: Ctx, action: str) -> AsyncIterator[dict]:
             d = diagnostics._explain(f, 2)
             yield msg("Период охлаждения не отключается в чате — он снимается проверкой.\n" + d.text, d.buttons)
             return
-        async for ev in handoff(ctx, f"Услугой {('«' + item['name'] + '»') if item.get('name') else 'этой'} "
+        async for ev in handoff(ctx, f"Услугой {quoted(item['name']) if item.get('name') else 'этой'} "
                                      "нельзя управлять самостоятельно.",
                                 f"абонент хочет {verb.lower()} услугу, недоступную для самостоятельного управления",
                                 "service_on" if action == "activate" else "service_off"):
@@ -410,25 +429,25 @@ async def service_action(ctx: Ctx, action: str) -> AsyncIterator[dict]:
         return
     name = item.get("name")
     if action == "activate" and item.get("is_active") and int(item["id"]) not in (SVC_PACK_3GB, SVC_EARLY_RELOAD):
-        yield msg(f"Услуга «{name}» уже подключена.")
+        yield msg(f"Услуга {quoted(name)} уже подключена.")
         return
     if action == "deactivate" and not item.get("is_active"):
-        yield msg(f"Услуга «{name}» сейчас не подключена — отключать нечего.")
+        yield msg(f"Услуга {quoted(name)} сейчас не подключена — отключать нечего.")
         return
     allowed_flag = item.get("can_activate") if action == "activate" else item.get("can_deactivate")
     if allowed_flag is False:
-        async for ev in handoff(ctx, f"Услугу «{name}» нельзя {verb.lower()} самостоятельно.",
+        async for ev in handoff(ctx, f"Услугу {quoted(name)} нельзя {verb.lower()} самостоятельно.",
                                 f"абонент хочет {verb.lower()} «{name}», стенд не разрешает самостоятельно"):
             yield ev
         return
     cost = price_text(item) if action == "activate" else "бесплатно"
-    text = f"**{verb} «{name}»**\nСтоимость: **{cost}**."
+    text = f"**{verb} {quoted(name)}**\nСтоимость: **{cost}**."
     if item.get("conditions"):
         text += f"\nУсловия: {item['conditions']}"
     if action == "activate" and item.get("price_rub") and f.balance is not None and float(item["price_rub"]) > f.balance:
         text += f"\nНа балансе {money(f.balance)} — для подключения не хватает денег, сначала пополните счёт."
     text += "\nБез вашего подтверждения кодом из SMS ничего не изменится."
-    yield msg(text, [{"kind": "service", "label": f"{verb} «{name}»", "service_id": int(item["id"]), "action": action}])
+    yield msg(text, [{"kind": "service", "label": f"{verb} {quoted(name)}", "service_id": int(item["id"]), "action": action}])
 
 
 async def change_tariff(ctx: Ctx) -> AsyncIterator[dict]:
@@ -597,7 +616,7 @@ async def roaming(ctx: Ctx) -> AsyncIterator[dict]:
         f = await f_task
         item = f.available_by_id(5) or next((s for s in f.available if "роуминг" in str(s.get("name", "")).lower()), None)
         if item and not item.get("is_active") and item.get("can_activate") is not False:
-            btns = [{"kind": "service", "label": f"Подключить «{item['name']}»", "service_id": int(item["id"]),
+            btns = [{"kind": "service", "label": f"Подключить {quoted(item['name'])}", "service_id": int(item["id"]),
                      "action": "activate"}]
     except stand.StandError:
         pass
@@ -748,7 +767,7 @@ async def clarify(ctx: Ctx) -> AsyncIterator[dict]:
         # «про списания» в ответ на наш вопрос «что вас интересует?» — это ответ, а не новая неясность
         ctx.notes.append(f"ответ на уточнение: тема → {primary}")
         c.label, ctx.route, ctx.handler = primary, "resolve", ""
-        async for ev in dispatch(ctx):
+        async for ev in _dispatch(ctx):
             yield ev
         return
     if topic:
@@ -846,13 +865,71 @@ async def other_motiv(ctx: Ctx) -> AsyncIterator[dict]:
         yield msg("Этим занимается оператор — если решите, передам.",
                   [action_button(ctx, "Передать оператору", "абонент рассматривает вопрос, который решает оператор")])
         return
-    async for ev in handoff(ctx, "Этот вопрос решает оператор.", "вопрос вне возможностей агента", "other_motiv"):
+    async for ev in handoff(ctx, other_motiv_reason(ctx.message), "вопрос вне возможностей агента",
+                            "other_motiv"):
         yield ev
+
+
+# --- вне возможностей агента ---------------------------------------------------------
+_ERR_WORDS = re.compile(r"ошибоч|ошибк|не\s+на\s+тот|не\s+тот\s+номер|на\s+чуж|\bверн|\bвозврат|\bвозвращ")
+_MONEY_WORDS = re.compile(r"платеж|перевод|пополн|оплат|деньг|средств")
+
+
+def other_motiv_reason(message: str) -> str:
+    """Причина, по которой агент не решает вопрос сам. Текст резюме оператору и передача от неё не зависят."""
+    t = rules.normalize(message)
+    if _ERR_WORDS.search(t) and _MONEY_WORDS.search(t):
+        return "Возврат платежа оформляет оператор: у меня нет доступа к платежам."
+    return "Такие заявки оформляет оператор: в чате мне доступны только данные вашего номера."
 
 
 # --- диспетчер -----------------------------------------------------------------
 READ_INTENTS = {"balance", "tariff_info", "charge_date", "package_limit", "internet_down", "slow_internet", "no_signal",
                 "payment_missing", "roaming", "settings_modem"}
+
+
+# Второй вопрос в сообщении: на что ответ уже есть в ответе на главный (карточки и тексты сценариев)
+COVERS = {
+    "balance": {"balance", "charge_date"}, "charge_date": {"charge_date", "balance"},
+    "tariff_info": {"tariff_info", "balance", "charge_date", "package_limit"},
+    "package_limit": {"package_limit", "charge_date"}, "payment_missing": {"payment_missing", "balance"},
+    "charge_dispute": {"charge_dispute"}, "no_signal": {"no_signal", "balance"},
+}
+DIAG_COVERS = {3: {"balance", "package_limit"}, 4: {"package_limit", "charge_date"}, 5: {"balance"},
+               8: {"balance", "package_limit"}}
+# про что и какой кнопкой переспросить: (о чём, подпись кнопки, текст сообщения)
+FOLLOW_UP = {
+    "charge_date": ("про дату списания абонплаты", "Когда спишется абонплата", "Когда спишется абонплата?"),
+    "balance": ("про баланс", "Мой баланс", "Какой у меня баланс?"),
+    "tariff_info": ("про тариф", "Мой тариф", "Какой у меня тариф?"),
+    "package_limit": ("про остатки пакета", "Остатки пакета", "Сколько у меня осталось гигабайт?"),
+    "charge_dispute": ("про списания", "Непонятное списание", "Почему списали деньги?"),
+    "payment_missing": ("про платёж, который не пришёл", "Платёж не пришёл", "Пополнил баланс, а деньги не пришли"),
+    "internet_down": ("про интернет", "Не работает интернет", "Не работает интернет"),
+    "slow_internet": ("про скорость интернета", "Интернет медленный", "Интернет работает медленно"),
+    "no_signal": ("про связь", "Нет связи", "Нет связи"),
+}
+
+
+def follow_up(ctx: Ctx) -> dict | None:
+    """Абонент задал два вопроса о Мотиве в одном сообщении: отвечаем на главный, а про второй одной фразой
+    говорим, что ответим следующим сообщением, и даём кнопку. Не добавляем там, где ответ уже есть в карточке."""
+    c = ctx.cls
+    if (not c or ctx.route != "resolve" or c.label not in FOLLOW_UP or c.injection or c.political or c.scam
+            or c.foreign_numbers or c.mass_action):
+        return None
+    covered = set(COVERS.get(c.label, {c.label}))
+    if c.label in rules.CONNECTION:
+        covered |= set(rules.CONNECTION) | (DIAG_COVERS.get(ctx.diag.reason, set()) if ctx.diag else set())
+        if c.label == "no_signal":
+            covered.add("balance")
+    extra = [x for x in rules.extra_asks(ctx.message, c.label) if x in FOLLOW_UP and x not in covered][:2]
+    if not extra:
+        return None
+    ctx.notes.append(f"второй вопрос в сообщении: {extra}")
+    about = " и ".join(FOLLOW_UP[x][0] for x in extra)
+    return msg(f"Вы также спросили {about} — отвечу следующим сообщением.",
+               [{"kind": "reply", "label": FOLLOW_UP[x][1], "text": FOLLOW_UP[x][2]} for x in extra])
 
 
 def _offered_operator(history: list[dict]) -> bool:
@@ -887,6 +964,10 @@ async def dispatch(ctx: Ctx) -> AsyncIterator[dict]:
         ctx.handler = "secondary"
         async for ev in service_action(ctx, "activate"):
             yield ev
+        return
+    note = None if handed or refusal else follow_up(ctx)
+    if note:
+        yield note
 
 
 async def _dispatch(ctx: Ctx) -> AsyncIterator[dict]:

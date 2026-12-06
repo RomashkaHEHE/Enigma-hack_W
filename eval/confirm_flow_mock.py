@@ -6,6 +6,7 @@
 работать с адресом не на localhost.
 
     python eval/confirm_flow_mock.py            # мок :8102, агент :8101
+    python eval/confirm_flow_mock.py http://127.0.0.1:8442 http://127.0.0.1:8452/chat   # свои порты
 """
 from __future__ import annotations
 
@@ -19,7 +20,7 @@ sys.path.insert(0, __import__("os").path.dirname(__file__))
 import client  # noqa: E402
 
 STAND = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8102"
-AGENT = "http://127.0.0.1:8101/chat"
+AGENT = sys.argv[2] if len(sys.argv) > 2 else "http://127.0.0.1:8101/chat"
 assert urlparse(STAND).hostname in ("127.0.0.1", "localhost"), "только мок стенда"
 sys.stdout.reconfigure(encoding="utf-8")
 

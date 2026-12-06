@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { getProfile, checkService, confirmService, phoneUrl } from '../stand';
 
+// Название услуги в «ёлочках» без вложенных кавычек: стенд присылает «Контент-подписка «Гороскоп дня»».
+const plainName = (n) => String(n || '').replace(/[«»„“”"]/g, '').replace(/\s+/g, ' ').trim();
+
 // Подтверждение действия с услугой: цена и условия → нажатие абонента → SMS-код → готово.
 // Это единственное место, где приложение меняет услуги на стенде. Агент сюда не ходит:
 // он только присылает кнопку { kind: 'service', service_id, action }.
@@ -66,7 +69,7 @@ export default function ServiceSheet({ button, onDone, onClose }) {
 
         {(step === 'confirm' || step === 'sending') && (
           <>
-            <div className="sheet-tt">{item ? `${verb} «${item.name}»?` : 'Действие с услугой'}</div>
+            <div className="sheet-tt">{item ? `${verb} «${plainName(item.name)}»?` : 'Действие с услугой'}</div>
             {item && (
               <>
                 <div className="sheet-kv"><span>Стоимость</span><b>{action === 'deactivate' ? 'бесплатно' : price}</b></div>

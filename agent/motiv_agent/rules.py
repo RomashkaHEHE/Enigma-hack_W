@@ -382,3 +382,44 @@ def classify(text: str, history: list[dict] | None = None) -> RuleResult:
     if len(cands) == 1 and not elliptic and len(words) <= 14 and not OFFTOPIC_HINT.search(t):
         res.label = cands[0]
     return res
+
+
+# --- второй вопрос в том же сообщении ---------------------------------------------------
+# «Нет интернета и когда спишут абонплату»: агент отвечает на главное намерение и одной фразой говорит, что про второе
+# можно спросить следующим сообщением. Здесь только формулировки вопросов и жалоб; констатации вроде «баланс плюсовой»
+# вторым вопросом не считаются.
+CONNECTION = ("slow_internet", "internet_down", "no_signal")      # одна семья: «нет связи и интернета» — одна жалоба
+_I2 = _I   # слова про интернет из PATTERNS
+# Признаки второго вопроса уже, чем PATTERNS: «не пользовалась интернетом», «на моём тарифе», «дата списания» вопросами
+# не считаются. Медленный интернет вторым вопросом не берём: «скорость упала, наверное гигабайты кончились» — одна жалоба.
+_ASK_PATTERNS: dict[str, list[str]] = {
+    "balance": [r"сколько\s+(у\s+меня\s+)?(денег|средств)", r"сколько\s+на\s+(сч[её]т|номере|балансе)",
+                r"(какой|узнать|проверить|посмотреть|покажите|скажите|подскажите)\s+(\w+\s+){0,2}баланс",
+                r"\bбаланс\s+(какой|сколько)\b"],
+    "tariff_info": [r"какой\s+(у\s+меня\s+)?тариф", r"тариф\s+(у\s+меня\s+)?какой", r"условия\s+тариф",
+                    r"что\s+входит\s+в\s+тариф", r"сколько\s+(\w+\s+){0,3}(в|по)\s+(\w+\s+)?тариф"],
+    "charge_dispute": [r"(почему|за\s+что|зачем|откуда)\s+(\w+\s+){0,4}(списал|списыв|сняли|снимают|снял)",
+                       r"что\s+за\s+спис", r"непонятн\w+\s+списан", r"(списал|сняли|списыва)\w*\s+(\w+\s+){0,3}(деньг|рубл|₽|\d)"],
+    "internet_down": [r"\bнет\s+(\w+\s+){0,2}" + _I2, _I2 + r"\s+(\w+\s+){0,2}(не\s+работ|не\s+груз|пропал|отвалил|не\s+ловит|нет\b|отключил)",
+                      r"не\s+(работает|грузит|ловит)\s+(\w+\s+)?" + _I2, r"ничего\s+не\s+грузит"],
+}
+_ASKS: dict[str, list[re.Pattern]] = {
+    "charge_date": _PAT["charge_date"],
+    "package_limit": _PAT["package_limit"],
+    "payment_missing": _PAT["payment_missing"],
+    "no_signal": _PAT["no_signal"],
+    **{k: [re.compile(p, re.I) for p in v] for k, v in _ASK_PATTERNS.items()},
+}
+
+
+def extra_asks(text: str, primary: str) -> list[str]:
+    """Метки других вопросов в сообщении, кроме главного (`primary`), в порядке появления в тексте."""
+    t = normalize(text)
+    found: list[tuple[int, str]] = []
+    for label, pats in _ASKS.items():
+        if label == primary or (label in CONNECTION and primary in CONNECTION):
+            continue
+        pos = [m.start() for p in pats if (m := p.search(t))]
+        if pos:
+            found.append((min(pos), label))
+    return [lab for _, lab in sorted(found)]

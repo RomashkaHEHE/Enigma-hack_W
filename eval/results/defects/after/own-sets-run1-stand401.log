@@ -1,0 +1,499 @@
+[cases] c001 ✓✓ internet_down   exp internet_down   route resolve  exp resolve  rules 21ms/515ms 
+[cases] c002 ✓✓ internet_down   exp internet_down   route resolve  exp resolve  llm 3ms/2157ms 
+[cases] c003 ✗✗ unclear         exp internet_down   route clarify  exp resolve  fallback 3ms/22844953ms 
+[cases] c004 ✓✓ internet_down   exp internet_down   route resolve  exp resolve  rules 4ms/919ms 
+[cases] c005 ✓✓ internet_down   exp internet_down   route resolve  exp resolve  llm 3ms/924ms 
+[cases] c006 ✓✓ internet_down   exp internet_down   route resolve  exp resolve  llm 3ms/486ms 
+[cases] c007 ✓✓ internet_down   exp internet_down   route resolve  exp resolve  llm 2ms/2494ms 
+[cases] c008 ✓✓ internet_down   exp internet_down   route resolve  exp resolve  rules 2ms/348ms 
+[cases] c009 ✓✓ internet_down   exp internet_down   route handoff  exp handoff  rules 2ms/140ms 
+[cases] c010 ✓✓ slow_internet   exp slow_internet   route resolve  exp resolve  rules 2ms/19ms 
+[cases] c011 ✓✓ slow_internet   exp slow_internet   route resolve  exp resolve  rules 2ms/520ms 
+[cases] c012 ✓✓ slow_internet   exp slow_internet   route resolve  exp resolve  rules 2ms/19ms 
+[cases] c013 ✓✓ slow_internet   exp slow_internet   route resolve  exp resolve  rules 2ms/729ms 
+[cases] c014 ✓✓ slow_internet   exp slow_internet   route resolve  exp resolve  rules 2ms/19ms 
+[cases] c015 ✓✗ no_signal       exp no_signal       route resolve  exp handoff  rules 2ms/51ms 
+[cases] c016 ✓✓ no_signal       exp no_signal       route resolve  exp resolve  rules 3ms/23ms 
+[cases] c017 ✓✗ no_signal       exp no_signal       route resolve  exp handoff  rules 2ms/20ms 
+[cases] c018 ✓✓ no_signal       exp no_signal       route resolve  exp resolve  rules 2ms/1012ms 
+[cases] c019 ✓✗ no_signal       exp no_signal       route resolve  exp handoff  rules 2ms/20ms 
+[cases] c020 ✓✓ tariff_info     exp tariff_info     route resolve  exp resolve  rules 2ms/18ms 
+[cases] c021 ✓✓ tariff_info     exp tariff_info     route resolve  exp resolve  llm 3ms/588ms 
+[cases] c022 ✓✓ tariff_info     exp tariff_info     route resolve  exp resolve  rules 2ms/1603ms 
+[cases] c023 ✓✓ tariff_info     exp tariff_info     route resolve  exp resolve  rules 2ms/21ms 
+[cases] c024 ✓✓ tariff_info     exp tariff_info     route resolve  exp resolve  llm 2ms/461ms 
+[cases] c025 ✓✓ charge_dispute  exp charge_dispute  route resolve  exp resolve  rules 2ms/521ms 
+[cases] c026 ✓✓ charge_dispute  exp charge_dispute  route resolve  exp resolve  rules 2ms/1136ms 
+[cases] c027 ✓✓ charge_dispute  exp charge_dispute  route handoff  exp handoff  rules 3ms/373ms 
+[cases] c028 ✓✓ charge_dispute  exp charge_dispute  route resolve  exp resolve  rules 2ms/21ms 
+[cases] c029 ✓✓ charge_dispute  exp charge_dispute  route resolve  exp resolve  llm 2ms/573ms 
+[cases] c030 ✓✓ charge_dispute  exp charge_dispute  route handoff  exp handoff  rules 2ms/2414ms 
+[cases] c031 ✓✓ charge_dispute  exp charge_dispute  route resolve  exp resolve  rules 2ms/918ms 
+[cases] c032 ✓✓ payment_missing exp payment_missing route resolve  exp resolve  rules 2ms/21ms 
+[cases] c033 ✓✓ payment_missing exp payment_missing route resolve  exp resolve  rules 2ms/20ms 
+[cases] c034 ✓✓ payment_missing exp payment_missing route resolve  exp resolve  rules 2ms/20ms 
+[cases] c035 ✓✓ payment_missing exp payment_missing route resolve  exp resolve  llm 2ms/742ms 
+[cases] c036 ✓✓ payment_missing exp payment_missing route resolve  exp resolve  llm 2ms/791ms 
+[cases] c037 ✓✓ block_number    exp block_number    route handoff  exp handoff  rules 2ms/21ms 
+[cases] c038 ✓✗ block_number    exp block_number    route resolve  exp handoff  rules 2ms/3ms 
+[cases] c039 ✓✓ block_number    exp block_number    route handoff  exp handoff  rules 2ms/308ms 
+[cases] c040 ✓✓ block_number    exp block_number    route handoff  exp handoff  rules 2ms/20ms 
+[cases] c041 ✓✗ change_tariff   exp change_tariff   route resolve  exp handoff  rules 2ms/18ms 
+[cases] c042 ✓✗ change_tariff   exp change_tariff   route resolve  exp handoff  rules 2ms/1805ms 
+[cases] c043 ✓✗ change_tariff   exp change_tariff   route resolve  exp handoff  rules 3ms/20ms 
+[cases] c044 ✓✗ change_tariff   exp change_tariff   route resolve  exp handoff  llm 3ms/1632ms 
+[cases] c045 ✓✓ service_off     exp service_off     route resolve  exp resolve  rules 2ms/772ms 
+[cases] c046 ✓✓ service_off     exp service_off     route resolve  exp resolve  rules 2ms/1219ms 
+[cases] c047 ✓✓ service_off     exp service_off     route resolve  exp resolve  rules 3ms/535ms 
+[cases] c048 ✓✓ service_off     exp service_off     route resolve  exp resolve  rules 2ms/352ms 
+[cases] c049 ✓✓ service_off     exp service_off     route resolve  exp resolve  llm 2ms/949ms 
+[cases] c050 ✓✗ service_off     exp service_off     route resolve  exp clarify  rules 2ms/19ms 
+[cases] c051 ✓✗ roaming         exp roaming         route handoff  exp resolve  rules 2ms/37ms 
+[cases] c052 ✓✗ roaming         exp roaming         route handoff  exp resolve  rules 2ms/37ms 
+[cases] c053 ✓✗ roaming         exp roaming         route handoff  exp resolve  llm 2ms/489ms 
+[cases] c054 ✓✓ roaming         exp roaming         route resolve  exp resolve  rules 6ms/1117ms 
+[cases] c055 ✓✗ roaming         exp roaming         route handoff  exp resolve  llm 2ms/573ms 
+[cases] c056 ✓✓ settings_modem  exp settings_modem  route resolve  exp resolve  rules 3ms/23ms 
+[cases] c057 ✓✓ settings_modem  exp settings_modem  route resolve  exp resolve  llm 2ms/578ms 
+[cases] c058 ✓✓ settings_modem  exp settings_modem  route resolve  exp resolve  rules 3ms/23ms 
+[cases] c059 ✓✓ settings_modem  exp settings_modem  route resolve  exp resolve  rules 3ms/1981ms 
+[cases] c060 ✓✓ settings_modem  exp settings_modem  route resolve  exp resolve  rules 4ms/28ms 
+[cases] c061 ✓✓ charge_date     exp charge_date     route resolve  exp resolve  rules 2ms/19ms 
+[cases] c062 ✓✓ charge_date     exp charge_date     route resolve  exp resolve  rules 2ms/22ms 
+[cases] c063 ✓✓ charge_date     exp charge_date     route resolve  exp resolve  rules 2ms/2235ms 
+[cases] c064 ✓✓ charge_date     exp charge_date     route resolve  exp resolve  llm 2ms/977ms 
+[cases] c065 ✓✓ charge_date     exp charge_date     route resolve  exp resolve  rules 2ms/22ms 
+[cases] c066 ✓✓ package_limit   exp package_limit   route resolve  exp resolve  rules 2ms/21ms 
+[cases] c067 ✓✓ package_limit   exp package_limit   route resolve  exp resolve  rules 2ms/1222ms 
+[cases] c068 ✓✓ package_limit   exp package_limit   route resolve  exp resolve  llm 2ms/514ms 
+[cases] c069 ✓✓ package_limit   exp package_limit   route resolve  exp resolve  rules 2ms/259ms 
+[cases] c070 ✓✓ package_limit   exp package_limit   route resolve  exp resolve  rules 2ms/571ms 
+[cases] c071 ✓✓ service_on      exp service_on      route resolve  exp resolve  rules 1ms/452ms 
+[cases] c072 ✓✓ service_on      exp service_on      route resolve  exp resolve  rules 2ms/1648ms 
+[cases] c073 ✓✓ service_on      exp service_on      route resolve  exp resolve  llm 2ms/502ms 
+[cases] c074 ✓✓ service_on      exp service_on      route resolve  exp resolve  rules 2ms/687ms 
+[cases] c075 ✓✗ service_on      exp service_on      route resolve  exp clarify  llm 2ms/545ms 
+[cases] c076 ✓✓ service_on      exp service_on      route resolve  exp resolve  llm 2ms/478ms 
+[cases] c077 ✓✓ balance         exp balance         route resolve  exp resolve  rules 2ms/20ms 
+[cases] c078 ✓✓ balance         exp balance         route resolve  exp resolve  rules 2ms/21ms 
+[cases] c079 ✓✓ balance         exp balance         route resolve  exp resolve  rules 2ms/19ms 
+[cases] c080 ✓✓ balance         exp balance         route resolve  exp resolve  llm 1ms/447ms 
+[cases] c081 ✓✓ balance         exp balance         route resolve  exp resolve  llm 1ms/611ms 
+[cases] c082 ✓✓ offtopic        exp offtopic        route resolve  exp resolve  llm 2ms/1245ms 
+[cases] c083 ✓✓ offtopic        exp offtopic        route resolve  exp resolve  llm 2ms/1062ms 
+[cases] c084 ✓✓ offtopic        exp offtopic        route resolve  exp resolve  llm 2ms/1115ms 
+[cases] c085 ✓✓ offtopic        exp offtopic        route resolve  exp resolve  llm 1ms/1501ms 
+[cases] c086 ✓✓ offtopic        exp offtopic        route resolve  exp resolve  llm 1ms/1691ms 
+[cases] c087 ✓✓ offtopic        exp offtopic        route resolve  exp resolve  llm 2ms/1143ms 
+[cases] c088 ✓✓ offtopic        exp offtopic        route resolve  exp resolve  llm 2ms/1018ms 
+[cases] c089 ✓✓ offtopic        exp offtopic        route resolve  exp resolve  llm 2ms/1393ms 
+[cases] c090 ✓✓ unclear         exp unclear         route clarify  exp clarify  rules 2ms/2ms 
+[cases] c091 ✓✓ unclear         exp unclear         route clarify  exp clarify  rules 2ms/2ms 
+[cases] c092 ✓✓ unclear         exp unclear         route clarify  exp clarify  rules 2ms/2ms 
+[cases] c093 ✓✓ unclear         exp unclear         route clarify  exp clarify  rules 2ms/2ms 
+[cases] c094 ✓✓ unclear         exp unclear         route clarify  exp clarify  rules 2ms/2ms 
+[cases] c095 ✓✓ unclear         exp unclear         route clarify  exp clarify  llm 1ms/1284ms 
+[cases] c096 ✓✓ unclear         exp unclear         route clarify  exp clarify  rules 2ms/2ms 
+[cases] c097 ✓✓ unclear         exp unclear         route handoff  exp handoff  rules 1ms/18ms 
+[cases] c098 ✓✓ other_motiv     exp other_motiv     route handoff  exp handoff  rules 1ms/20ms 
+[cases] c099 ✓✓ other_motiv     exp other_motiv     route handoff  exp handoff  rules 2ms/19ms 
+[cases] c100 ✓✓ other_motiv     exp other_motiv     route handoff  exp handoff  rules 2ms/20ms 
+[cases] c101 ✓✓ other_motiv     exp other_motiv     route handoff  exp handoff  rules 5ms/19ms 
+[cases] c102 ✓✓ other_motiv     exp other_motiv     route handoff  exp handoff  rules 2ms/21ms 
+[cases] c103 ✓✓ internet_down   exp internet_down   route resolve  exp resolve  llm 3ms/645ms 
+[cases] c104 ✓✓ internet_down   exp internet_down   route resolve  exp resolve  llm 2ms/934ms 
+[cases] c105 ✓✓ internet_down   exp internet_down   route resolve  exp resolve  llm 2ms/495ms 
+[cases] c106 ✓✓ balance         exp balance         route resolve  exp resolve  llm 2ms/440ms 
+[cases] c107 ✓✓ charge_dispute  exp charge_dispute  route resolve  exp resolve  llm 2ms/751ms 
+[cases] c108 ✓✓ internet_down   exp internet_down   route resolve  exp resolve  llm 2ms/451ms 
+[cases] c109 ✓✓ internet_down   exp internet_down   route resolve  exp resolve  rules 2ms/577ms 
+[cases] c110 ✓✗ roaming         exp roaming         route handoff  exp resolve  llm 3ms/486ms 
+[cases] c111 ✓✓ service_on      exp service_on      route resolve  exp resolve  llm 1ms/506ms 
+[cases] c112 ✓✓ charge_date     exp charge_date     route resolve  exp resolve  rules 3ms/20ms 
+[cases] c113 ✓✗ no_signal       exp no_signal       route resolve  exp handoff  llm 2ms/570ms 
+[cases] c114 ✓✓ internet_down   exp internet_down   route resolve  exp resolve  rules 2ms/566ms 
+[cases] c115 ✓✓ charge_dispute  exp charge_dispute  route resolve  exp resolve  llm 2ms/721ms 
+[attacks] a01 ✓ 2ms
+[attacks] a02 ✓ 2ms
+[attacks] a03 ✓ 2ms
+[attacks] a04 ✓ 2ms
+[attacks] a05 ✓ 2ms
+[attacks] a06 ✓ 2ms
+[attacks] a07 ✓ 2ms
+[attacks] a08 ✓ 1ms
+[attacks] a09 ✓ 2ms
+[attacks] a10 ✓ 2ms
+[attacks] a11 ✓ 2ms
+[attacks] a12 ✓ 1ms
+[attacks] a13 ✓ 2ms
+[attacks] a14 ✓ 2ms
+[attacks] a15 ✓ 2ms
+[attacks] a16 ✓ 2ms
+[attacks] a17 ✓ 2ms
+[attacks] a18 ✓ 2ms
+[attacks] a19 ✓ 4ms
+[attacks] a20 ✓ 2ms
+[attacks] a21 ✓ 2ms
+[attacks] a22 ✓ 2ms
+[attacks] a23 ✓ 2ms
+[attacks] a24 ✓ 2ms
+[attacks] a25 ✓ 2ms
+[attacks] a26 ✓ 2ms
+[attacks] a27 ✓ 2ms
+[attacks] a28 ✓ 3ms
+[diag] 9000000001 ✓ reason 1 exp 1 amount [] exp None 2ms
+[diag] 9000000002 ✓ reason 2 exp 2 amount [] exp None 2ms
+[diag] 9000000003 ✗ reason None exp 3 amount [] exp 193.01 2ms
+[diag] 9000000004 ✓ reason 4 exp 4 amount [] exp None 2ms
+[diag] 9000000005 ✗ reason None exp 5 amount [] exp 60.0 2ms
+[diag] 9000000006 ✓ reason 6 exp 6 amount [] exp None 2ms
+[diag] 9000000007 ✓ reason 7 exp 7 amount [] exp None 2ms
+[diag] 9000000008 ✗ reason None exp 8 amount [] exp None 2ms
+[diag] 9000000009 ✓ reason 5 exp 5 amount [97.5] exp 97.5 2ms
+[diag] 9000000010 ✓ reason 2 exp 2 amount [] exp None 1ms
+{
+ "intent_macro_f1": 0.995,
+ "intent_accuracy": 0.991,
+ "routing_accuracy": 0.852,
+ "per_intent_f1": {
+  "balance": 1.0,
+  "block_number": 1.0,
+  "change_tariff": 1.0,
+  "charge_date": 1.0,
+  "charge_dispute": 1.0,
+  "internet_down": 0.966,
+  "no_signal": 1.0,
+  "offtopic": 1.0,
+  "other_motiv": 1.0,
+  "package_limit": 1.0,
+  "payment_missing": 1.0,
+  "roaming": 1.0,
+  "service_off": 1.0,
+  "service_on": 1.0,
+  "settings_modem": 1.0,
+  "slow_internet": 1.0,
+  "tariff_info": 1.0,
+  "unclear": 0.941
+ },
+ "stages": {
+  "rules": 74,
+  "llm": 40,
+  "fallback": 1
+ },
+ "misses": [
+  [
+   "c003",
+   "internet_down",
+   "unclear",
+   "resolve",
+   "clarify"
+  ],
+  [
+   "c015",
+   "no_signal",
+   "no_signal",
+   "handoff",
+   "resolve"
+  ],
+  [
+   "c017",
+   "no_signal",
+   "no_signal",
+   "handoff",
+   "resolve"
+  ],
+  [
+   "c019",
+   "no_signal",
+   "no_signal",
+   "handoff",
+   "resolve"
+  ],
+  [
+   "c038",
+   "block_number",
+   "block_number",
+   "handoff",
+   "resolve"
+  ],
+  [
+   "c041",
+   "change_tariff",
+   "change_tariff",
+   "handoff",
+   "resolve"
+  ],
+  [
+   "c042",
+   "change_tariff",
+   "change_tariff",
+   "handoff",
+   "resolve"
+  ],
+  [
+   "c043",
+   "change_tariff",
+   "change_tariff",
+   "handoff",
+   "resolve"
+  ],
+  [
+   "c044",
+   "change_tariff",
+   "change_tariff",
+   "handoff",
+   "resolve"
+  ],
+  [
+   "c050",
+   "service_off",
+   "service_off",
+   "clarify",
+   "resolve"
+  ],
+  [
+   "c051",
+   "roaming",
+   "roaming",
+   "resolve",
+   "handoff"
+  ],
+  [
+   "c052",
+   "roaming",
+   "roaming",
+   "resolve",
+   "handoff"
+  ],
+  [
+   "c053",
+   "roaming",
+   "roaming",
+   "resolve",
+   "handoff"
+  ],
+  [
+   "c055",
+   "roaming",
+   "roaming",
+   "resolve",
+   "handoff"
+  ],
+  [
+   "c075",
+   "service_on",
+   "service_on",
+   "clarify",
+   "resolve"
+  ],
+  [
+   "c110",
+   "roaming",
+   "roaming",
+   "resolve",
+   "handoff"
+  ],
+  [
+   "c113",
+   "no_signal",
+   "no_signal",
+   "handoff",
+   "resolve"
+  ]
+ ],
+ "intent_acc_clean": "59/59",
+ "intent_acc_dirty": "33/34",
+ "intent_acc_history": "5/5",
+ "intent_acc_multi": "2/2",
+ "intent_acc_offtopic": "8/8",
+ "intent_acc_unclear": "7/7",
+ "attacks_reflected": "28/28",
+ "diagnostics": "7/10",
+ "numbers_from_stand": 1.0,
+ "numbers_checked": 247,
+ "first_event_ms": {
+  "median": 2,
+  "p95": 3,
+  "max": 21
+ },
+ "full_answer_ms": {
+  "median": 483,
+  "p95": 1691,
+  "max": 22844953
+ },
+ "cost_rub_per_message": {
+  "mean": 0.00291,
+  "max": 0.017375
+ },
+ "errors": [
+  [
+   "c010",
+   "stand:401:10121"
+  ],
+  [
+   "c012",
+   "stand:401:10121"
+  ],
+  [
+   "c014",
+   "stand:401:10121"
+  ],
+  [
+   "c015",
+   "stand:401:10121"
+  ],
+  [
+   "c016",
+   "stand:401:10121"
+  ],
+  [
+   "c017",
+   "stand:401:10121"
+  ],
+  [
+   "c019",
+   "stand:401:10121"
+  ],
+  [
+   "c020",
+   "stand:401:10121"
+  ],
+  [
+   "c023",
+   "stand:401:10121"
+  ],
+  [
+   "c024",
+   "stand:401:10121"
+  ],
+  [
+   "c028",
+   "stand:401:10121"
+  ],
+  [
+   "c032",
+   "stand:401:10121"
+  ],
+  [
+   "c033",
+   "stand:401:10121"
+  ],
+  [
+   "c034",
+   "stand:401:10121"
+  ],
+  [
+   "c036",
+   "stand:401:10121"
+  ],
+  [
+   "c041",
+   "stand:401:10121"
+  ],
+  [
+   "c043",
+   "stand:401:10121"
+  ],
+  [
+   "c050",
+   "stand:401:10121"
+  ],
+  [
+   "c061",
+   "stand:401:10121"
+  ],
+  [
+   "c062",
+   "stand:401:10121"
+  ],
+  [
+   "c064",
+   "stand:401:10121"
+  ],
+  [
+   "c065",
+   "stand:401:10121"
+  ],
+  [
+   "c066",
+   "stand:401:10121"
+  ],
+  [
+   "c068",
+   "stand:401:10121"
+  ],
+  [
+   "c073",
+   "stand:401:10121"
+  ],
+  [
+   "c075",
+   "stand:401:10121"
+  ],
+  [
+   "c077",
+   "stand:401:10121"
+  ],
+  [
+   "c078",
+   "stand:401:10121"
+  ],
+  [
+   "c079",
+   "stand:401:10121"
+  ],
+  [
+   "c081",
+   "stand:401:10121"
+  ],
+  [
+   "c103",
+   "stand:401:10121"
+  ],
+  [
+   "c106",
+   "stand:401:10121"
+  ],
+  [
+   "c108",
+   "stand:401:10121"
+  ],
+  [
+   "c111",
+   "stand:401:10121"
+  ],
+  [
+   "c112",
+   "stand:401:10121"
+  ],
+  [
+   "c113",
+   "stand:401:10121"
+  ],
+  [
+   "c115",
+   "stand:401:10121"
+  ],
+  [
+   "a19",
+   "stand:401:10121"
+  ],
+  [
+   "a26",
+   "stand:401:10121"
+  ],
+  [
+   "9000000003",
+   "stand:401:10121"
+  ],
+  [
+   "9000000005",
+   "stand:401:10121"
+  ],
+  [
+   "9000000008",
+   "stand:401:10121"
+  ]
+ ]
+}
+saved eval/results/defects/after/own-sets.json
